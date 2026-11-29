@@ -1,0 +1,59 @@
+{
+  "count": 1,
+  "horizontalOverflow": false,
+  "href": "https://resilient-choux-922d9c.netlify.app/?utm_source=landerrio&utm_medium=site&utm_campaign=snake_rush&utm_content=atalho",
+  "rect": {
+    "height": 73.578125,
+    "width": 226.828125,
+    "x": 1097.171875,
+    "y": 118
+  },
+  "text": "JOGAR · SNAKE RUSH\nAté 15% em descontos\nPrévia · sem desconto real",
+  "viewport": {
+    "height": 936,
+    "width": 1363
+  },
+  "destination": "https://resilient-choux-922d9c.netlify.app/?utm_source=landerrio&utm_medium=site&utm_campaign=snake_rush&utm_content=atalho",
+  "gameStartButtonVisible": true,
+  "responsive": {
+    "environment": "Chrome remoto; cópia local do HTML de produção com a chamada atualizada",
+    "requestedWidths": [
+      320,
+      390,
+      768
+    ],
+    "measurements": [
+      {
+        "entryCount": 1,
+        "entryHeight": 71.578125,
+        "entryWidth": 213.828125,
+        "horizontalOverflow": false,
+        "overlaps": [],
+        "right": 289,
+        "top": 98,
+        "width": 305
+      },
+      {
+        "entryCount": 1,
+        "entryHeight": 71.578125,
+        "entryWidth": 213.828125,
+        "horizontalOverflow": false,
+        "overlaps": [],
+        "right": 359,
+        "top": 98,
+        "width": 375
+      },
+      {
+        "entryCount": 1,
+        "entryHeight": 73.578125,
+        "entryWidth": 226.828125,
+        "horizontalOverflow": false,
+        "overlaps": [],
+        "right": 246.828125,
+        "top": 682.421875,
+        "width": 753
+      }
+    ],
+    "physicalDevicesTested": false
+  }
+}

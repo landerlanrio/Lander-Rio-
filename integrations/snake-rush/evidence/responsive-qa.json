@@ -1,0 +1,108 @@
+{
+  "privacyHidden": true,
+  "menuHidden": true,
+  "frames": [
+    {
+      "horizontalOverflow": false,
+      "overlaps": [
+        {
+          "overlap": false,
+          "selector": ".lr-header"
+        },
+        {
+          "overlap": false,
+          "selector": ".lfx-hero-actions"
+        },
+        {
+          "overlap": false,
+          "selector": ".v25-rox-launcher"
+        }
+      ],
+      "rect": {
+        "bottom": 152.1875,
+        "height": 54.1875,
+        "left": 152.515625,
+        "right": 289,
+        "top": 98,
+        "width": 136.484375,
+        "x": 152.515625,
+        "y": 98
+      },
+      "viewport": {
+        "height": 780,
+        "width": 320
+      },
+      "visible": true,
+      "withinViewport": true
+    },
+    {
+      "horizontalOverflow": false,
+      "overlaps": [
+        {
+          "overlap": false,
+          "selector": ".lr-header"
+        },
+        {
+          "overlap": false,
+          "selector": ".lfx-hero-actions"
+        },
+        {
+          "overlap": false,
+          "selector": ".v25-rox-launcher"
+        }
+      ],
+      "rect": {
+        "bottom": 152.1875,
+        "height": 54.1875,
+        "left": 222.515625,
+        "right": 359,
+        "top": 98,
+        "width": 136.484375,
+        "x": 222.515625,
+        "y": 98
+      },
+      "viewport": {
+        "height": 780,
+        "width": 390
+      },
+      "visible": true,
+      "withinViewport": true
+    },
+    {
+      "horizontalOverflow": false,
+      "overlaps": [
+        {
+          "overlap": false,
+          "selector": ".lr-header"
+        },
+        {
+          "overlap": false,
+          "selector": ".lfx-hero-actions"
+        },
+        {
+          "overlap": false,
+          "selector": ".v25-rox-launcher"
+        }
+      ],
+      "rect": {
+        "bottom": 756,
+        "height": 56.1875,
+        "left": 20,
+        "right": 169.484375,
+        "top": 699.8125,
+        "width": 149.484375,
+        "x": 20,
+        "y": 699.8125
+      },
+      "viewport": {
+        "height": 780,
+        "width": 768
+      },
+      "visible": true,
+      "withinViewport": true
+    }
+  ],
+  "testedAt": "2026-11-29T10:20:17.165Z",
+  "physicalDeviceTest": false,
+  "scope": "HTML de produção e snippet candidato em preview local, larguras reais de iframe no Chrome"
+}

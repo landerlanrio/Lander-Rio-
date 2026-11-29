@@ -1,0 +1,50 @@
+{
+  "version": "access-v1",
+  "main": {
+    "count": 1,
+    "horizontalOverflow": false,
+    "href": "https://resilient-choux-922d9c.netlify.app/?utm_source=landerrio&utm_medium=site&utm_campaign=snake_rush&utm_content=atalho",
+    "rect": {
+      "bottom": 174.1875,
+      "height": 56.1875,
+      "left": 1174.515625,
+      "right": 1324,
+      "top": 118,
+      "width": 149.484375,
+      "x": 1174.515625,
+      "y": 118
+    },
+    "viewport": {
+      "height": 936,
+      "width": 1363
+    },
+    "visible": "visible"
+  },
+  "retail": {
+    "count": 1,
+    "formPresent": true,
+    "horizontalOverflow": false,
+    "rect": {
+      "bottom": 912,
+      "height": 56.1875,
+      "left": 20,
+      "right": 169.484375,
+      "top": 855.8125,
+      "width": 149.484375,
+      "x": 20,
+      "y": 855.8125
+    },
+    "visible": "visible"
+  },
+  "flow": {
+    "main": "https://landerrio.com.br/",
+    "game": "https://resilient-choux-922d9c.netlify.app/?utm_source=landerrio&utm_medium=site&utm_campaign=snake_rush&utm_content=atalho",
+    "gameStarted": true,
+    "pauseReached": true,
+    "observedAt": "2026-11-29T10:24:29.392Z"
+  },
+  "menuHidesEntry": true,
+  "productionPublished": true,
+  "commercialRewardsMode": "demo",
+  "physicalDevicesTested": false
+}

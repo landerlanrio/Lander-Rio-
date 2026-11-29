@@ -12,7 +12,7 @@ Na Home, o atalho aparece no canto superior direito da apresentação, abaixo do
 
 Projeto existente: `lander-rio-oficial`, ID `1632727b-a57d-4edb-85f7-9fc99bc98842`.
 
-Em Project configuration → Developer settings → Post processing → Snippet injection, criar um único snippet chamado `LANDER RIO — Snake Rush / acesso v1`, inserir o conteúdo integral antes de `</body>` e salvar. Antes de criar, verificar se o snippet já existe; atualizar o existente para evitar duplicação.
+Em Project configuration → Developer settings → Snippet injection, manter um único snippet chamado `LANDER RIO — Snake Rush / acesso v2`, com o conteúdo integral antes de `</body>`. A versão v2 substituiu a v1 em 29/11/2026. A interface disponível permite adicionar/remover; a v1 foi removida após a nova versão ser salva, e a Home foi conferida com exatamente um atalho.
 
 O recurso oficial injeta o HTML ao servir as páginas e dispensa republicação do pacote. A base de produção observada é o deploy `6b035cfa449b9a4d9c9fb5fd`, que contém as funções `commercial-health` e `commercial-lead`. Esta integração não substitui esse pacote ou essas funções. A CSP existente permite estilo inline e não precisa ser alterada.
 
@@ -40,3 +40,11 @@ Rollback: remover somente o snippet identificado acima. Não é necessário rest
 ## Limite comercial
 
 O pedido do usuário estabelece teto de 15% para a experiência. A publicação deste acesso não ativa descontos reais. A planilha comercial consultada não contém custos/margens preenchidos, e os materiais acessíveis não forneceram lista positiva de SKUs nem regulamento específico aprovado. Os códigos continuam de demonstração até a parametrização comercial verificável.
+
+## Atualização v2 — chamada de benefícios
+
+O botão agora apresenta três linhas: “Jogar · Snake Rush”, “Até 15% em descontos” e “Prévia · sem desconto real”. O percentual recebe acento lime e o esclarecimento permanece visível em 12 pixels. O nome acessível também informa que é uma prévia sem desconto real. Não foram modificados jogo, backend ou condições comerciais.
+
+Conferência executada no Chrome remoto: Home publicada com um único atalho; clique real até a tela do jogo com “JOGAR AGORA”; ausência de transbordamento horizontal em 1363 × 936. Na cópia local do HTML de produção, quadros de 320 e 390 pixels para a Home e 768 pixels para o varejo mostraram a chamada sem transbordamento e sem interseção com os elementos de cabeçalho/título/CTAs verificados. Área útil dos quadros: 305, 375 e 753 pixels devido à barra de rolagem. Não houve teste em aparelho físico. Dados: `evidence/benefit-entry-v2-qa.json`.
+
+Para reverter apenas o texto, recuperar `netlify-snippet.html` do commit anterior à v2 e substituir o snippet atual; não alterar o pacote de produção principal.

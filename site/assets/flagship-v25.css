@@ -1,6 +1,6 @@
 /* LANDER RIO — Flagship Experience v25.0 | Art direction based on approved editorial references.
    Scoped to homepage only. No external libraries, animation dependencies or fabricated metrics. */
-body.flagship-v25{--ink:#090909;--paper:#f2f0eb;--lime:#c7ff28;--muted:#b8bbb5;--line:#353939;--dark:#17191b;--max:1390px;--v25-gutter:clamp(18px,4.6vw,78px);background:#090909;color:#f2f0eb;font-family:Geist,Arial,sans-serif}
+body.flagship-v25{--ink:#090909;--paper:#f2f0eb;--lime:#d4af66;--muted:#b8bbb5;--line:#353939;--dark:#17191b;--max:1390px;--v25-gutter:clamp(18px,4.6vw,78px);background:#090909;color:#f2f0eb;font-family:Geist,Arial,sans-serif}
 .flagship-v25 *{box-sizing:border-box}
 .flagship-v25 .wrap{width:min(var(--max),calc(100% - 2 * var(--v25-gutter)));margin-inline:auto}
 .flagship-v25 .site-head{position:sticky;top:0;z-index:40;background:#060707ed;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid #ffffff26}
@@ -13,7 +13,7 @@ body.flagship-v25{--ink:#090909;--paper:#f2f0eb;--lime:#c7ff28;--muted:#b8bbb5;-
 .flagship-v25 .main-nav a[aria-current=page]{color:var(--lime);border-bottom:2px solid var(--lime)}
 .flagship-v25 .main-nav a:hover{color:var(--lime);text-decoration:none}
 .flagship-v25 .head-contact{border:0;background:var(--lime);color:#050505;padding:12px 14px;min-height:45px;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:820;white-space:nowrap;border-radius:4px;text-decoration:none}
-.flagship-v25 .head-contact:hover{color:#060606;background:#deff7a;text-decoration:none}
+.flagship-v25 .head-contact:hover{color:#060606;background:#e3cb96;text-decoration:none}
 .flagship-v25 .head-contact .arrow{height:16px;width:16px;flex:0 0 16px}
 .flagship-v25 .menu-toggle{border-color:#575b55}
 .flagship-v25 .menu-toggle:focus-visible,.flagship-v25 :focus-visible{outline:3px solid var(--lime);outline-offset:4px}
@@ -31,7 +31,7 @@ body.flagship-v25{--ink:#090909;--paper:#f2f0eb;--lime:#c7ff28;--muted:#b8bbb5;-
 .flagship-v25 .v25-lead{margin:clamp(21px,2vw,32px) 0 0;max-width:40ch;font-size:clamp(16px,1.35vw,20px);line-height:1.5;color:#e0e1db;font-weight:450;text-wrap:pretty}
 .flagship-v25 .v25-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:29px}
 .flagship-v25 .v25-cta{display:inline-flex;min-height:53px;align-items:center;justify-content:space-between;gap:21px;padding:14px 19px;color:#080808;background:var(--lime);border:1px solid var(--lime);border-radius:5px;font-size:13px;font-weight:820;transition:background .18s,border-color .18s,transform .18s;text-decoration:none!important}
-.flagship-v25 .v25-cta:hover{background:#e0ff87;color:#080808;transform:translateY(-2px)}
+.flagship-v25 .v25-cta:hover{background:#e6d0a0;color:#080808;transform:translateY(-2px)}
 .flagship-v25 .v25-cta.v25-cta-ghost{background:#09090997;border:1px solid #f0f0e9a4;color:#fff;backdrop-filter:blur(8px)}
 .flagship-v25 .v25-cta.v25-cta-ghost:hover{background:#f2f0eb;color:#090909;border-color:#f2f0eb}
 .flagship-v25 .v25-hero-caption{display:flex;gap:clamp(16px,2.6vw,43px);flex-wrap:wrap;margin-top:clamp(28px,5vw,55px);color:#d0d3cc;font-size:10px;font-weight:720;letter-spacing:.11em;text-transform:uppercase}
@@ -57,7 +57,7 @@ body.flagship-v25{--ink:#090909;--paper:#f2f0eb;--lime:#c7ff28;--muted:#b8bbb5;-
 .flagship-v25 .v25-section-head>p{max-width:34ch;font-size:15px;line-height:1.7;color:#bcc2ba}
 .flagship-v25 .v25-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .flagship-v25 .v25-card{position:relative;min-height:345px;display:flex;align-items:end;overflow:hidden;border:1px solid #474b4b;border-radius:12px;background:#191a1a;isolation:isolate;transition:border-color .2s,transform .2s}
-.flagship-v25 .v25-card:hover{transform:translateY(-4px);border-color:#c7ff28;text-decoration:none}
+.flagship-v25 .v25-card:hover{transform:translateY(-4px);border-color:#d4af66;text-decoration:none}
 .flagship-v25 .v25-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;filter:saturate(.81) contrast(1.1);transition:transform .3s}
 .flagship-v25 .v25-card:hover img{transform:scale(1.045)}
 .flagship-v25 .v25-card:after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,#050606f8 0%,#050606b0 42%,#05060605 86%)}
@@ -66,8 +66,8 @@ body.flagship-v25{--ink:#090909;--paper:#f2f0eb;--lime:#c7ff28;--muted:#b8bbb5;-
 .flagship-v25 .v25-card strong{display:block;font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(27px,2.6vw,40px);letter-spacing:-.01em;font-weight:900;font-style:italic;line-height:1.1}
 .flagship-v25 .v25-card p{margin-top:10px;font-size:13px;color:#e2e4dd;line-height:1.45;min-height:57px}
 .flagship-v25 .v25-card-action{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--lime);border-radius:50%;font-size:22px;line-height:1;color:var(--lime);margin-top:17px}
-.flagship-v25 .v25-card--commercial{background:radial-gradient(ellipse at 88% 20%,#5f6633 0%,#1c2119 20%,#101112 75%)}
-.flagship-v25 .v25-card--commercial:before{content:"";position:absolute;z-index:-3;width:55%;height:46%;border:1px solid #a9b49b55;transform:rotate(-12deg);right:-15%;top:20%;background:linear-gradient(125deg,#292d29,#101112);box-shadow:20px 28px 35px #000a}
+.flagship-v25 .v25-card--commercial{background:radial-gradient(ellipse at 88% 20%,#665633 0%,#1c2119 20%,#101112 75%)}
+.flagship-v25 .v25-card--commercial:before{content:"";position:absolute;z-index:-3;width:55%;height:46%;border:1px solid #b4ac9b55;transform:rotate(-12deg);right:-15%;top:20%;background:linear-gradient(125deg,#292d29,#101112);box-shadow:20px 28px 35px #000a}
 .flagship-v25 .v25-science{position:relative;isolation:isolate;overflow:hidden;min-height:390px;display:flex;align-items:center;background:#141716;border-block:1px solid #373c37}
 .flagship-v25 .v25-science>img{position:absolute;inset:0 0 0 auto;width:50%;height:100%;object-fit:cover;object-position:center;z-index:-3;filter:saturate(.82)}
 .flagship-v25 .v25-science:after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#111413 0%,#111413f5 42%,#1114133b 76%)}
@@ -88,7 +88,7 @@ body.flagship-v25{--ink:#090909;--paper:#f2f0eb;--lime:#c7ff28;--muted:#b8bbb5;-
 .flagship-v25 .tool p{color:#bdc8bf}
 .flagship-v25 .tool-tag,.flagship-v25 .tool-free{color:var(--lime)}
 .flagship-v25 .tool .btn{background:var(--lime);color:#0a0c09;border-radius:5px;font-size:13px;font-weight:800}
-.flagship-v25 .tool .btn:hover{background:#dffc74}
+.flagship-v25 .tool .btn:hover{background:#e1c78f}
 .flagship-v25 .tools-note,.flagship-v25 .fine{color:#b9bdb7}
 .flagship-v25 #perfis{background:#111414!important;border-bottom:1px solid #353939}
 .flagship-v25 .profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -114,7 +114,7 @@ body.flagship-v25{--ink:#090909;--paper:#f2f0eb;--lime:#c7ff28;--muted:#b8bbb5;-
 /* ROX: offline FAQ demonstrator, user-controlled WhatsApp handoff. */
 .flagship-v25 .v25-rox-root{position:fixed;bottom:clamp(18px,2.8vw,38px);right:clamp(18px,2.8vw,38px);z-index:48}
 .flagship-v25 .v25-rox-launcher{height:60px;min-width:166px;display:flex;gap:12px;align-items:center;padding:6px 16px 6px 7px;border-radius:100px;border:1px solid var(--lime);background:#111611;color:#f2f0eb;font-size:14px;font-weight:850;box-shadow:0 18px 38px #000b}
-.flagship-v25 .v25-rox-launcher:hover{background:#252c1d}
+.flagship-v25 .v25-rox-launcher:hover{background:#2c271d}
 .flagship-v25 .v25-rox-avatar{height:45px;width:45px;flex:0 0 45px;display:grid;place-items:center;background:var(--lime);border-radius:50%;color:#10140d;font-family:Impact,sans-serif;font-size:20px;letter-spacing:-.02em}
 .flagship-v25 .v25-rox-dialog{position:absolute;bottom:74px;right:0;width:min(390px,calc(100vw - 24px));height:min(575px,calc(100dvh - 120px));display:flex;flex-direction:column;border:1px solid #596256;background:#151918;color:var(--paper);box-shadow:0 20px 75px #000b;border-radius:15px;overflow:hidden}
 .flagship-v25 .v25-rox-dialog[hidden]{display:none}
@@ -124,7 +124,7 @@ body.flagship-v25{--ink:#090909;--paper:#f2f0eb;--lime:#c7ff28;--muted:#b8bbb5;-
 .flagship-v25 .v25-rox-close{width:42px;height:42px;border:1px solid #596555;background:none;color:white;font-size:22px;border-radius:50%}
 .flagship-v25 .v25-rox-log{padding:19px;display:flex;flex:1;min-height:0;flex-direction:column;overflow-y:auto;gap:10px;overscroll-behavior:contain}
 .flagship-v25 .v25-rox-msg{display:block;padding:11px 14px;border-radius:11px 11px 11px 3px;background:#303931;border:1px solid #465145;color:#f0f4ea;max-width:96%;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.flagship-v25 .v25-rox-msg[data-who="user"]{background:#c7ff28;color:#090909;border:0;align-self:end;border-radius:11px 11px 3px 11px}
+.flagship-v25 .v25-rox-msg[data-who="user"]{background:#d4af66;color:#090909;border:0;align-self:end;border-radius:11px 11px 3px 11px}
 .flagship-v25 .v25-rox-quick{display:flex;flex-wrap:wrap;gap:7px}
 .flagship-v25 .v25-rox-quick button{min-height:44px;border-radius:20px;border:1px solid #768370;background:none;color:#f1f5ee;padding:7px 12px;font-size:12px}
 .flagship-v25 .v25-rox-quick button:hover{border-color:var(--lime)}

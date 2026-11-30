@@ -1,9 +1,9 @@
 /* Accessibility corrections preserve the training engine and the access gate. */
 .tb-progress .tb-steps li{opacity:1}
-.tb-progress .tb-steps li:not(.active):not(.complete)>span{color:#abb8a5;border-color:#687762}
+.tb-progress .tb-steps li:not(.active):not(.complete)>span{color:#abb8a5;border-color:#777062}
 .tb-progress .tb-steps li:not(.active):not(.complete) strong{color:#b7c5b2}
 .tb-cardio-summary p:not(.tb-eyebrow){color:#b4c4ae}
-.tb-day-tab[aria-pressed=true]{color:#111b0d;background:#d1ed69;border-color:#a6bf6f}
+.tb-day-tab[aria-pressed=true]{color:#111b0d;background:#d4af66;border-color:#bfa66f}
 .diet-coach-page .shell,.diet-coach-page main,.diet-coach-page section,.diet-coach-page .panel{min-width:0;max-width:100%}
 .diet-coach-page .seo-header-inner{flex-wrap:wrap;min-width:0}
 .diet-coach-page .seo-nav{flex-wrap:wrap;min-width:0}

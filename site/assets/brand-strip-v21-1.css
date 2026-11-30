@@ -5,13 +5,13 @@
 .brand-strip-controls{display:flex;gap:8px;flex-shrink:0}
 .brand-strip-controls[hidden]{display:none}
 .brand-strip-controls button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #4b5149;border-radius:50%;background:transparent;color:var(--paper);transition:background .2s,border-color .2s}
-.brand-strip-controls button:hover:not([aria-disabled="true"]){background:#252b20;border-color:var(--lime)}
+.brand-strip-controls button:hover:not([aria-disabled="true"]){background:#2b2820;border-color:var(--lime)}
 .brand-strip-controls button[aria-disabled="true"]{opacity:.35;cursor:default}
 .brand-strip-controls svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none}
-.brand-track{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;list-style:none;margin:0;padding:0 0 16px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#8c9f57 #252b23;-webkit-overflow-scrolling:touch}
+.brand-track{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;list-style:none;margin:0;padding:0 0 16px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#9f8857 #252b23;-webkit-overflow-scrolling:touch}
 .brand-track::-webkit-scrollbar{height:4px}
 .brand-track::-webkit-scrollbar-track{background:#252b23;border-radius:9px}
-.brand-track::-webkit-scrollbar-thumb{background:#8c9f57;border-radius:9px}
+.brand-track::-webkit-scrollbar-thumb{background:#9f8857;border-radius:9px}
 .brand-track:focus-visible{outline:2px solid var(--lime);outline-offset:6px}
 .brand-card{flex:0 0 220px;min-width:0;scroll-snap-align:start;background:#131513;border:1px solid #30352f;border-radius:8px;overflow:hidden}
 .brand-card figure{margin:0}

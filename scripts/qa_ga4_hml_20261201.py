@@ -18,7 +18,7 @@ KEY="lr_measurement_consent_v20"
 HTML='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Synthetic QA</title></head><body><main>QA fixture</main><footer><a href="#" data-privacy-open>Privacy</a></footer>'+''.join('<script src="/assets/'+f+'"></script>' for f in ['measurement-v23-2.js','ga4-config.js','ga4-intent.js'])+'</body></html>'
 
 def evaluate(page):
- return page.evaluate("Array.from(window.dataLayer||[], x=>Array.from(x))")
+ return json.loads(page.evaluate("JSON.stringify(Array.from(window.dataLayer||[], x=>Array.from(x)))"))
 def events(page,name):
  return [x[2] for x in evaluate(page) if x[0]=="event" and x[1]==name]
 def config(page):

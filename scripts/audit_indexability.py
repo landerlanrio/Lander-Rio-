@@ -69,8 +69,54 @@ def netlify_headers(text, route):
 
 def sitemap_urls(text):
     root = ET.fromstring(text)
-    return [node.text.strip() for node in root.iter()
-            if node.tag.split('}')[-1] == 'loc' and node.text]
+    if root.tag not in ('urlset', '{http://www.sitemaps.org/schemas/sitemap/0.9}urlset'):
+        raise ValueError('expected sitemap urlset; sitemap indexes require explicit policy review')
+    namespace = root.tag[:-len('urlset')]
+    urls = []
+    for node in root.findall(namespace + 'url'):
+        locations = node.findall(namespace + 'loc')
+        if len(locations) != 1 or not (locations[0].text or '').strip():
+            raise ValueError('sitemap url must have exactly one nonempty loc')
+        urls.append(locations[0].text.strip())
+    return urls
+
+
+def sitemap_declarations(text):
+    declarations = set()
+    for line in text.splitlines():
+        key, separator, value = line.split('#', 1)[0].partition(':')
+        if separator and key.strip().lower() == 'sitemap':
+            declarations.add(value.strip())
+    return declarations
+
+
+def audit_auxiliary_sitemaps(site, origin, auxiliary, expected_urls, live):
+    errors = []
+    for path in auxiliary:
+        route = path.relative_to(site).as_posix()
+        url = origin + '/' + route
+        try:
+            local_urls = sitemap_urls(path.read_text())
+            urls = local_urls
+            if live:
+                status, body, _, final_url = fetch(url)
+                if status != 200 or final_url != url:
+                    errors.append({'auxiliary_sitemap_http': {'url': url, 'status': status,
+                                                             'final_url': final_url}})
+                    continue
+                urls = sitemap_urls(body)
+            extra = sorted(set(urls) - expected_urls)
+            duplicates = len(urls) - len(set(urls))
+            missing = sorted(set(local_urls) - set(urls))
+            unexpected = sorted(set(urls) - set(local_urls))
+            if extra or duplicates or missing or unexpected:
+                errors.append({'auxiliary_sitemap_mismatch': {'url': url, 'unapproved': extra,
+                                                               'duplicates': duplicates,
+                                                               'missing_from_live': missing,
+                                                               'unexpected_in_live': unexpected}})
+        except (OSError, ValueError, ET.ParseError) as error:
+            errors.append({'auxiliary_sitemap_unavailable': {'url': url, 'detail': str(error)[:200]}})
+    return errors
 
 
 def inspect(row, text, headers, status, robots, sitemap, final_url=None):
@@ -119,10 +165,12 @@ def audit(site, policy, live=False):
                                             'missing': sorted(declared - actual)}})
     origin = policy['origin']
     if live:
-        status_r, robots_text, _, _ = fetch(origin + '/robots.txt')
-        status_s, sitemap_text, _, _ = fetch(origin + '/sitemap.xml')
+        status_r, robots_text, _, final_r = fetch(origin + '/robots.txt')
+        status_s, sitemap_text, _, final_s = fetch(origin + '/sitemap.xml')
         if status_r != 200 or status_s != 200:
             errors.append({'control_file_status': [status_r, status_s]})
+        if final_r != origin + '/robots.txt' or final_s != origin + '/sitemap.xml':
+            errors.append({'control_file_redirect': {'robots': final_r, 'sitemap': final_s}})
     else:
         robots_text = (site / 'robots.txt').read_text()
         sitemap_text = (site / 'sitemap.xml').read_text()
@@ -132,6 +180,15 @@ def audit(site, policy, live=False):
         errors.append({'sitemap_inventory_mismatch': {'extra': sorted(set(urls) - expected_urls),
                                                      'missing': sorted(expected_urls - set(urls)),
                                                      'duplicates': len(urls) - len(set(urls))}})
+    auxiliary = sorted(path for path in site.rglob('*sitemap*.xml') if path != site / 'sitemap.xml')
+    primary_url = origin + '/sitemap.xml'
+    known_sitemaps = {primary_url} | {origin + '/' + path.relative_to(site).as_posix() for path in auxiliary}
+    declared_sitemaps = sitemap_declarations(robots_text)
+    if primary_url not in declared_sitemaps:
+        errors.append({'missing_sitemap_declaration': primary_url})
+    if declared_sitemaps - known_sitemaps:
+        errors.append({'unknown_sitemap_declarations': sorted(declared_sitemaps - known_sitemaps)})
+    errors.extend(audit_auxiliary_sitemaps(site, origin, auxiliary, expected_urls, live))
     robots = RobotFileParser(); robots.parse(robots_text.splitlines())
     header_text = (site / '_headers').read_text()
 

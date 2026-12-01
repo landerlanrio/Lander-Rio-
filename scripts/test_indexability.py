@@ -3,11 +3,12 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
 from audit_indexability import (
-    ROOT, Page, inspect, netlify_headers, header_directives, sitemap_urls, audit,
+    ROOT, Page, inspect, netlify_headers, header_directives, sitemap_urls, sitemap_declarations, audit,
 )
 
 
@@ -60,12 +61,76 @@ class Indexability(unittest.TestCase):
             site = Path(d)
             (site / 'index.html').write_text(self.text)
             (site / 'new.html').write_text(self.text)
-            (site / 'robots.txt').write_text('User-agent: *\nAllow: /\n')
+            (site / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://landerrio.com.br/sitemap.xml\n')
             (site / '_headers').write_text('/*\n  X-Content-Type-Options: nosniff\n')
             (site / 'sitemap.xml').write_text('<urlset><url><loc>https://landerrio.com.br/</loc></url><url><loc>https://landerrio.com.br/</loc></url></urlset>')
             result = audit(site, {'origin': 'https://landerrio.com.br', 'baseline_commit': 'fixture', 'pages': [self.row]})
             self.assertEqual(result['status'], 'FAIL')
             self.assertEqual(len(result['errors']), 2)
+
+    def sitemap_fixture(self, site):
+        (site / 'index.html').write_text(self.text)
+        (site / '_headers').write_text('/*\n  X-Content-Type-Options: nosniff\n')
+        (site / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://landerrio.com.br/sitemap.xml\n')
+        (site / 'sitemap.xml').write_text('<urlset><url><loc>https://landerrio.com.br/</loc></url></urlset>')
+        (site / 'editorial-sitemap.xml').write_text((site / 'sitemap.xml').read_text())
+        return {'origin': 'https://landerrio.com.br', 'baseline_commit': 'fixture', 'pages': [self.row]}
+
+    def test_sitemap_declaration_parsing_and_missing_primary(self):
+        self.assertEqual(sitemap_declarations('  sItEmAp : https://landerrio.com.br/sitemap.xml # note\n# Sitemap: ignored'), {'https://landerrio.com.br/sitemap.xml'})
+        with tempfile.TemporaryDirectory() as d:
+            site = Path(d)
+            policy = self.sitemap_fixture(site)
+            self.assertEqual(audit(site, policy)['status'], 'PASS')
+            (site / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n')
+            result = audit(site, policy)
+            self.assertEqual(result['status'], 'FAIL')
+            self.assertTrue(any('missing_sitemap_declaration' in error for error in result['errors']))
+            self.assertTrue(any('unknown_sitemap_declarations' in error for error in result['errors']))
+
+    def test_sitemap_xml_rejects_invalid_root_and_missing_loc(self):
+        for xml in ('<html><loc>https://landerrio.com.br/</loc></html>',
+                    '<sitemapindex><sitemap><loc>https://landerrio.com.br/sitemap.xml</loc></sitemap></sitemapindex>',
+                    '<urlset><url/></urlset>', '<urlset><url><loc> </loc></url></urlset>',
+                    '<urlset><url><loc>a</loc><loc>b</loc></url></urlset>'):
+            with self.subTest(xml=xml), self.assertRaises(ValueError):
+                sitemap_urls(xml)
+        self.assertEqual(sitemap_urls('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url><loc>https://landerrio.com.br/</loc><image:image><image:loc>https://landerrio.com.br/image.jpg</image:loc></image:image></url></urlset>'), ['https://landerrio.com.br/'])
+
+    def test_local_auxiliary_sitemap_duplicates_and_unapproved_urls(self):
+        with tempfile.TemporaryDirectory() as d:
+            site = Path(d)
+            policy = self.sitemap_fixture(site)
+            (site / 'editorial-sitemap.xml').write_text('<urlset><url><loc>https://landerrio.com.br/private/</loc></url><url><loc>https://landerrio.com.br/private/</loc></url></urlset>')
+            result = audit(site, policy)
+            self.assertEqual(result['status'], 'FAIL')
+            issue = next(error['auxiliary_sitemap_mismatch'] for error in result['errors'] if 'auxiliary_sitemap_mismatch' in error)
+            self.assertEqual(issue['duplicates'], 1)
+            self.assertEqual(issue['unapproved'], ['https://landerrio.com.br/private/'])
+
+    def test_live_auxiliary_sitemap_missing_url_or_http_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            site = Path(d)
+            policy = self.sitemap_fixture(site)
+            origin = policy['origin']
+            control = {origin + '/robots.txt': (200, (site / 'robots.txt').read_text(), [], origin + '/robots.txt'),
+                       origin + '/sitemap.xml': (200, (site / 'sitemap.xml').read_text(), [], origin + '/sitemap.xml'),
+                       origin + '/': (200, self.text, [], origin + '/')}
+            aux_url = origin + '/editorial-sitemap.xml'
+            scenarios = [(200, (site / 'editorial-sitemap.xml').read_text(), [], aux_url),
+                         (200, '<urlset/>', [], aux_url),
+                         (503, '', [], aux_url),
+                         (200, (site / 'editorial-sitemap.xml').read_text(), [], origin + '/other.xml')]
+            for index, response in enumerate(scenarios):
+                with self.subTest(response=index):
+                    with patch('audit_indexability.fetch', side_effect=lambda url: {**control, aux_url: response}[url]) as fetch_mock:
+                        result = audit(site, policy, live=True)
+                    self.assertIn(aux_url, [call.args[0] for call in fetch_mock.call_args_list])
+                    self.assertEqual(result['status'], 'PASS' if index == 0 else 'FAIL')
+                    if index == 1:
+                        self.assertTrue(any('auxiliary_sitemap_mismatch' in error for error in result['errors']))
+                    elif index > 1:
+                        self.assertTrue(any('auxiliary_sitemap_http' in error for error in result['errors']))
 
     def test_auxiliary_sitemaps_exclude_noindex_pages(self):
         site = ROOT / 'site'

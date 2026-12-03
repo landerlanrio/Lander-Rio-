@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "version": "website-audit-20261203",
+  "manifest_verified_sha256": 320,
+  "html_pages": 106,
+  "html_local_references_checked": 5124,
+  "json_files_checked": 35,
+  "sitemap_urls": 59,
+  "css_asset_references_checked": 19,
+  "issues": [],
+  "warnings": []
+}

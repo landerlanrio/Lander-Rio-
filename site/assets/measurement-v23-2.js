@@ -9,7 +9,14 @@ Object.assign(pages,{'/ferramentas/':'tools','/treino/':'training','/dieta/':'nu
 const path=location.pathname,guideId=document.body.dataset.guide;const page=pages[path]||(/^seo-[0-9]{2}$/.test(guideId||'')?'guide':null),sensitive=!page,toolPage=['training','nutrition'].includes(page);let milestones=new Set(),utilityRegistrationRecorded=false;let consent=null,session=null,visited=false,events=[],preferenceTrigger=null;
 const get=(store,k)=>{try{return window[store].getItem(k)}catch{return null}};const set=(store,k,v)=>{try{window[store].setItem(k,v)}catch{}};const remove=(store,k)=>{try{window[store].removeItem(k)}catch{}};
 const validConsent=value=>['granted','denied'].includes(value)?value:null;
+function clearMeasurementSession(){
+ session=null;
+ remove('sessionStorage',SID);
+ remove('sessionStorage',ATTR);
+}
 consent=validConsent(get('localStorage',KEY));
+// Another tab may have revoked consent while this document was closed.
+if(consent!=='granted')clearMeasurementSession();
 const hasConsent=()=>consent==='granted'&&get('localStorage',KEY)==='granted';
 function identity(){if(!session){session=get('sessionStorage',SID);if(!session){session=crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);set('sessionStorage',SID,session);}}return session;}
 function attribution(){
@@ -30,7 +37,7 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
  if(event==='commercial_request_saved'&&p.backend_confirmed!==true)return false;
  if(event==='utility_registration_confirmed'&&(!toolPage||p.backend_confirmed!==true||utilityRegistrationRecorded))return false;
  if(event==='web_vital'&&(!['LCP','CLS','INP'].includes(p.metric)||!Number.isFinite(p.value)||p.value<0||p.value>600000||!['good','needs-improvement','poor'].includes(p.rating)))return false;
- const data={page,release:'digital-flagship-2026-rc14.2',...attribution()};if(['geral','atacado','varejo','suporte'].includes(p.profile))data.profile=p.profile;
+ const data={page,release:'website-audit-20261203',...attribution()};if(['geral','atacado','varejo','suporte'].includes(p.profile))data.profile=p.profile;
  if(['hero','header','profile-card','optional-context','closing','mobile-sticky','fallback','content','rox','brand-directory'].includes(p.placement))data.placement=p.placement;
  if(['whatsapp','choose-profile','subject_changed','tool-training','tool-nutrition','tools-nav','tools-hero','download-diario-de-treino-csv','download-lista-de-compras-semanal-csv'].includes(p.action))data.action=p.action;
  if(['offline','unknown','handoff','privacy','clinical'].includes(p.mode))data.rox_mode=p.mode;
@@ -46,7 +53,7 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
  return true;}
 function getContactReference(){if(!hasConsent()||sensitive||toolPage)return null;return 'LR-'+identity().replace(/[^a-z0-9]/gi,'').slice(0,12).toUpperCase();}
 function visit(){if(!visited&&hasConsent()&&!sensitive){visited=true;push('site_visit')}}
-function applyConsent(value){consent=validConsent(value);document.querySelector('#lr-privacy')?.remove();if(consent!=='granted'){session=null;events=[];visited=false;milestones.clear();remove('sessionStorage',SID);remove('sessionStorage',ATTR);}else visit();window.dispatchEvent(new CustomEvent('lander:consent',{detail:{consent}}));}
+function applyConsent(value){consent=validConsent(value);document.querySelector('#lr-privacy')?.remove();if(consent!=='granted'){clearMeasurementSession();events=[];visited=false;milestones.clear();}else visit();window.dispatchEvent(new CustomEvent('lander:consent',{detail:{consent}}));}
 function choose(value){const focusedInBanner=document.querySelector('#lr-privacy')?.contains(document.activeElement);set('localStorage',KEY,value);applyConsent(value);if(focusedInBanner){const target=preferenceTrigger?.isConnected?preferenceTrigger:document.querySelector('[data-privacy-open]');target?.focus({preventScroll:true});}preferenceTrigger=null;}
 window.addEventListener('storage',event=>{if(event.key===KEY||event.key===null){applyConsent(get('localStorage',KEY));if(!consent&&!sensitive)show();}});
 function show(){if(document.querySelector('#lr-privacy'))return;const box=document.createElement('aside');box.id='lr-privacy';box.className='privacy-bar';box.setAttribute('aria-label','Preferências de privacidade');box.innerHTML='<div class="wrap privacy-inner"><p><strong>Você escolhe a medição.</strong> Podemos medir visitas, cliques e desempenho para melhorar o site? Não enviamos os dados dos formulários ao analytics. <a href="/privacidade">Saiba mais</a>.</p><div class="privacy-actions"><button type="button" data-choice="denied">Somente necessário</button><button type="button" data-choice="granted">Permitir medição</button></div></div>';

@@ -1,0 +1,212 @@
+{
+  "baseline": {
+    "fixture": {
+      "database": "PostgreSQL17 disposable local container",
+      "gateway": "PostgREST13.0.4 disposable local container",
+      "function": "Actual Netlify bundle with server-only imports",
+      "browserBackend": "Loopback bridge -> compiled handler -> authenticated HTTP RPC -> PostgreSQL",
+      "externalDestinations": [],
+      "usesProductionCredentials": false,
+      "requiresPaidHostedResources": false
+    },
+    "backend": {
+      "tests": 55,
+      "pass": 55,
+      "fail": 0,
+      "skipped": 0
+    },
+    "browser": {
+      "browserVersion": "156.0.8078.79",
+      "playwrightVersion": "1.58.2",
+      "nodeVersion": "v24.22.3",
+      "passed": 19,
+      "failed": 0
+    },
+    "cases": [
+      {
+        "name": "normal-360-varejo",
+        "pass": true
+      },
+      {
+        "name": "normal-360-atacado",
+        "pass": true
+      },
+      {
+        "name": "normal-390-varejo",
+        "pass": true
+      },
+      {
+        "name": "normal-390-atacado",
+        "pass": true
+      },
+      {
+        "name": "normal-1440-varejo",
+        "pass": true
+      },
+      {
+        "name": "normal-1440-atacado",
+        "pass": true
+      },
+      {
+        "name": "no-javascript-contact-varejo",
+        "pass": true
+      },
+      {
+        "name": "no-javascript-contact-atacado",
+        "pass": true
+      },
+      {
+        "name": "unusable-session-data-can-start-a-request",
+        "pass": true
+      },
+      {
+        "name": "correct-rejected-fields-without-restarting",
+        "pass": true
+      },
+      {
+        "name": "receipt-survives-measurement-failure",
+        "pass": true
+      },
+      {
+        "name": "unconfirmed-receipt-can-retry",
+        "pass": true
+      },
+      {
+        "name": "double-click-before-persistence",
+        "pass": true
+      },
+      {
+        "name": "saved-response-timeout-retry",
+        "pass": true
+      },
+      {
+        "name": "database-unavailable-then-recovery",
+        "pass": true
+      },
+      {
+        "name": "reload-conflict-then-original-recovery",
+        "pass": true
+      },
+      {
+        "name": "consented-saved-event-no-personal-data",
+        "pass": true
+      },
+      {
+        "name": "hero-measurement-varejo",
+        "pass": true
+      },
+      {
+        "name": "hero-measurement-atacado",
+        "pass": true
+      }
+    ],
+    "resourcesStopped": true
+  },
+  "candidate": {
+    "fixture": {
+      "database": "PostgreSQL17 disposable local container",
+      "gateway": "PostgREST13.0.4 disposable local container",
+      "function": "Actual Netlify bundle with server-only imports",
+      "browserBackend": "Loopback bridge -> compiled handler -> authenticated HTTP RPC -> PostgreSQL",
+      "externalDestinations": [],
+      "usesProductionCredentials": false,
+      "requiresPaidHostedResources": false
+    },
+    "backend": {
+      "tests": 56,
+      "pass": 56,
+      "fail": 0,
+      "skipped": 0
+    },
+    "browser": {
+      "browserVersion": "156.0.8078.79",
+      "playwrightVersion": "1.58.2",
+      "nodeVersion": "v24.22.3",
+      "passed": 20,
+      "failed": 0
+    },
+    "cases": [
+      {
+        "name": "mobile-menu-keyboard-exit",
+        "pass": true
+      },
+      {
+        "name": "normal-360-varejo",
+        "pass": true
+      },
+      {
+        "name": "normal-360-atacado",
+        "pass": true
+      },
+      {
+        "name": "normal-390-varejo",
+        "pass": true
+      },
+      {
+        "name": "normal-390-atacado",
+        "pass": true
+      },
+      {
+        "name": "normal-1440-varejo",
+        "pass": true
+      },
+      {
+        "name": "normal-1440-atacado",
+        "pass": true
+      },
+      {
+        "name": "no-javascript-contact-varejo",
+        "pass": true
+      },
+      {
+        "name": "no-javascript-contact-atacado",
+        "pass": true
+      },
+      {
+        "name": "unusable-session-data-can-start-a-request",
+        "pass": true
+      },
+      {
+        "name": "correct-rejected-fields-without-restarting",
+        "pass": true
+      },
+      {
+        "name": "receipt-survives-measurement-failure",
+        "pass": true
+      },
+      {
+        "name": "unconfirmed-receipt-can-retry",
+        "pass": true
+      },
+      {
+        "name": "double-click-before-persistence",
+        "pass": true
+      },
+      {
+        "name": "saved-response-timeout-retry",
+        "pass": true
+      },
+      {
+        "name": "database-unavailable-then-recovery",
+        "pass": true
+      },
+      {
+        "name": "reload-conflict-then-original-recovery",
+        "pass": true
+      },
+      {
+        "name": "consented-saved-event-no-personal-data",
+        "pass": true
+      },
+      {
+        "name": "hero-measurement-varejo",
+        "pass": true
+      },
+      {
+        "name": "hero-measurement-atacado",
+        "pass": true
+      }
+    ],
+    "resourcesStopped": true
+  }
+}

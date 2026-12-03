@@ -1,0 +1,394 @@
+[
+  {
+    "route": "/",
+    "width": 320,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/",
+    "width": 375,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "http": 200,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "route": "/",
+    "width": 430,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/",
+    "width": 768,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/",
+    "width": 1024,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/",
+    "width": 1440,
+    "http": 200,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "route": "/",
+    "width": 1920,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/",
+    "width": 2560,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/varejo/",
+    "width": 320,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/varejo/",
+    "width": 375,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/varejo/",
+    "width": 390,
+    "http": 200,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "route": "/varejo/",
+    "width": 430,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/varejo/",
+    "width": 768,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/varejo/",
+    "width": 1024,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/varejo/",
+    "width": 1440,
+    "http": 200,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "route": "/varejo/",
+    "width": 1920,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/varejo/",
+    "width": 2560,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/atacado/",
+    "width": 320,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/atacado/",
+    "width": 375,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/atacado/",
+    "width": 390,
+    "http": 200,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "route": "/atacado/",
+    "width": 430,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/atacado/",
+    "width": 768,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/atacado/",
+    "width": 1024,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/atacado/",
+    "width": 1440,
+    "http": 200,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "route": "/atacado/",
+    "width": 1920,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/atacado/",
+    "width": 2560,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/treino/",
+    "width": 320,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/treino/",
+    "width": 375,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/treino/",
+    "width": 390,
+    "http": 200,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "route": "/treino/",
+    "width": 430,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/treino/",
+    "width": 768,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/treino/",
+    "width": 1024,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/treino/",
+    "width": 1440,
+    "http": 200,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "route": "/treino/",
+    "width": 1920,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/treino/",
+    "width": 2560,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/dieta/",
+    "width": 320,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/dieta/",
+    "width": 375,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/dieta/",
+    "width": 390,
+    "http": 200,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "route": "/dieta/",
+    "width": 430,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/dieta/",
+    "width": 768,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/dieta/",
+    "width": 1024,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/dieta/",
+    "width": 1440,
+    "http": 200,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "route": "/dieta/",
+    "width": 1920,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/dieta/",
+    "width": 2560,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/enciclopedia/",
+    "width": 320,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/enciclopedia/",
+    "width": 375,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/enciclopedia/",
+    "width": 390,
+    "http": 200,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "route": "/enciclopedia/",
+    "width": 430,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/enciclopedia/",
+    "width": 768,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/enciclopedia/",
+    "width": 1024,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/enciclopedia/",
+    "width": 1440,
+    "http": 200,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "route": "/enciclopedia/",
+    "width": 1920,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/enciclopedia/",
+    "width": 2560,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/contato/",
+    "width": 320,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/contato/",
+    "width": 375,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/contato/",
+    "width": 390,
+    "http": 200,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "route": "/contato/",
+    "width": 430,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/contato/",
+    "width": 768,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/contato/",
+    "width": 1024,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/contato/",
+    "width": 1440,
+    "http": 200,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "route": "/contato/",
+    "width": 1920,
+    "http": 200,
+    "overflow": 0
+  },
+  {
+    "route": "/contato/",
+    "width": 2560,
+    "http": 200,
+    "overflow": 0
+  }
+]

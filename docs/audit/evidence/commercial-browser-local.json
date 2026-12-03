@@ -1,0 +1,116 @@
+{
+  "environment": "isolated loopback fixture; fictitious contacts; no external browser requests",
+  "browserVersion": "156.0.8078.79",
+  "nodeVersion": "v24.22.3",
+  "playwrightVersion": "1.58.2",
+  "passed": 20,
+  "failed": 0,
+  "backend": "sqlite",
+  "cases": [
+    {
+      "case": "mobile-menu-keyboard-exit",
+      "pass": true,
+      "routes": [
+        "/",
+        "/varejo/",
+        "/atacado/",
+        "/enciclopedia/"
+      ],
+      "width": 320
+    },
+    {
+      "case": "normal-360-varejo",
+      "pass": true,
+      "width": 360,
+      "externalRequests": 0,
+      "pageErrors": 0
+    },
+    {
+      "case": "normal-360-atacado",
+      "pass": true,
+      "width": 360,
+      "externalRequests": 0,
+      "pageErrors": 0
+    },
+    {
+      "case": "normal-390-varejo",
+      "pass": true,
+      "width": 390,
+      "externalRequests": 0,
+      "pageErrors": 0
+    },
+    {
+      "case": "normal-390-atacado",
+      "pass": true,
+      "width": 390,
+      "externalRequests": 0,
+      "pageErrors": 0
+    },
+    {
+      "case": "normal-1440-varejo",
+      "pass": true,
+      "width": 1440,
+      "externalRequests": 0,
+      "pageErrors": 0
+    },
+    {
+      "case": "normal-1440-atacado",
+      "pass": true,
+      "width": 1440,
+      "externalRequests": 0,
+      "pageErrors": 0
+    },
+    {
+      "case": "no-javascript-contact-varejo",
+      "pass": true
+    },
+    {
+      "case": "no-javascript-contact-atacado",
+      "pass": true
+    },
+    {
+      "case": "unusable-session-data-can-start-a-request",
+      "pass": true
+    },
+    {
+      "case": "correct-rejected-fields-without-restarting",
+      "pass": true
+    },
+    {
+      "case": "receipt-survives-measurement-failure",
+      "pass": true
+    },
+    {
+      "case": "unconfirmed-receipt-can-retry",
+      "pass": true
+    },
+    {
+      "case": "double-click-before-persistence",
+      "pass": true
+    },
+    {
+      "case": "saved-response-timeout-retry",
+      "pass": true
+    },
+    {
+      "case": "database-unavailable-then-recovery",
+      "pass": true
+    },
+    {
+      "case": "reload-conflict-then-original-recovery",
+      "pass": true
+    },
+    {
+      "case": "consented-saved-event-no-personal-data",
+      "pass": true
+    },
+    {
+      "case": "hero-measurement-varejo",
+      "pass": true
+    },
+    {
+      "case": "hero-measurement-atacado",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "node": {
+    "reported": 245,
+    "passed": 238,
+    "skipped": 7,
+    "failed": 0
+  },
+  "python": {
+    "1": {
+      "run": 13,
+      "test_output": [
+        "test_brands_are_informational_and_not_checkout_links (test_flagship_2026.Flagship.test_brands_are_informational_and_not_checkout_links) ... ok",
+        "test_commercial_precedes_tools (test_flagship_2026.Flagship.test_commercial_precedes_tools) ... ok",
+        "test_document_semantics (test_flagship_2026.Flagship.test_document_semantics) ... ok",
+        "test_hero_brand_logos_removed (test_flagship_2026.Flagship.test_hero_brand_logos_removed) ... ok",
+        "test_images_have_dimensions_and_local_sources (test_flagship_2026.Flagship.test_images_have_dimensions_and_local_sources) ... ok",
+        "test_original_routes_preserved (test_flagship_2026.Flagship.test_original_routes_preserved) ... ok",
+        "test_progressive_enhancement_and_motion_fallback (test_flagship_2026.Flagship.test_progressive_enhancement_and_motion_fallback) ... ok",
+        "test_release_manifest_covers_new_assets (test_flagship_2026.Flagship.test_release_manifest_covers_new_assets) ... ok",
+        "test_rox_external_transport_stays_disabled (test_flagship_2026.Flagship.test_rox_external_transport_stays_disabled) ... ok",
+        "test_search_is_local_and_does_not_persist_input (test_flagship_2026.Flagship.test_search_is_local_and_does_not_persist_input) ... ok",
+        "test_selected_logo_set_is_complete_and_pinned (test_flagship_2026.Flagship.test_selected_logo_set_is_complete_and_pinned) ... ok",
+        "test_supplied_hero_has_portrait_and_landscape_fallbacks (test_flagship_2026.Flagship.test_supplied_hero_has_portrait_and_landscape_fallbacks) ... ok",
+        "test_whatsapp_profiles_and_safe_targets (test_flagship_2026.Flagship.test_whatsapp_profiles_and_safe_targets) ... ok"
+      ]
+    },
+    "2": {
+      "run": 4,
+      "test_output": [
+        "test_all_88_pages_have_unique_metadata_and_ordered_headings (__main__.Integrity.test_all_88_pages_have_unique_metadata_and_ordered_headings) ... ok",
+        "test_binary_webp_does_not_enter_text_secret_scanner (__main__.Integrity.test_binary_webp_does_not_enter_text_secret_scanner) ... ok",
+        "test_overlay_checks_bytes_and_does_not_bless_tampering (__main__.Integrity.test_overlay_checks_bytes_and_does_not_bless_tampering) ... ok",
+        "test_srcset_data_url_with_one_or_multiple_candidates (__main__.Integrity.test_srcset_data_url_with_one_or_multiple_candidates) ... ok"
+      ]
+    },
+    "3": {
+      "run": 11,
+      "test_output": [
+        "test_auxiliary_sitemaps_exclude_noindex_pages (__main__.Indexability.test_auxiliary_sitemaps_exclude_noindex_pages) ... ok",
+        "test_baseline_is_allowed (__main__.Indexability.test_baseline_is_allowed) ... ok",
+        "test_canonical_and_redirect_changes_are_blocked (__main__.Indexability.test_canonical_and_redirect_changes_are_blocked) ... ok",
+        "test_confirmation_pages_keep_their_crawl_exclusions (__main__.Indexability.test_confirmation_pages_keep_their_crawl_exclusions) ... ok",
+        "test_intentional_noindex_cannot_be_removed (__main__.Indexability.test_intentional_noindex_cannot_be_removed) ... ok",
+        "test_noindex_injected_into_indexable_page_is_blocked (__main__.Indexability.test_noindex_injected_into_indexable_page_is_blocked) ... ok",
+        "test_none_directive_and_header_override_are_blocked (__main__.Indexability.test_none_directive_and_header_override_are_blocked) ... ok",
+        "test_robots_block_is_detected (__main__.Indexability.test_robots_block_is_detected) ... ok",
+        "test_scoped_netlify_headers (__main__.Indexability.test_scoped_netlify_headers) ... ok",
+        "test_sitemap_and_http_failures_are_not_passes (__main__.Indexability.test_sitemap_and_http_failures_are_not_passes) ... ok",
+        "test_undeclared_pages_and_duplicate_sitemap_fail (__main__.Indexability.test_undeclared_pages_and_duplicate_sitemap_fail) ... ok"
+      ]
+    },
+    "4": {
+      "run": 11,
+      "test_output": [
+        "test_approved_hero_photo_title_and_destinations_are_preserved (__main__.Universe.test_approved_hero_photo_title_and_destinations_are_preserved) ... ok",
+        "test_brands_are_unique_specific_and_sourced (__main__.Universe.test_brands_are_unique_specific_and_sourced) ... ok",
+        "test_caderno_article_matches_the_visible_headline_and_sources (__main__.Universe.test_caderno_article_matches_the_visible_headline_and_sources) ... ok",
+        "test_directory_without_javascript_has_all_destinations (__main__.Universe.test_directory_without_javascript_has_all_destinations) ... ok",
+        "test_encyclopedia_hubs_are_websites_for_social_sharing (__main__.Universe.test_encyclopedia_hubs_are_websites_for_social_sharing) ... ok",
+        "test_indexable_sitemap_matches_robots_and_canonical (__main__.Universe.test_indexable_sitemap_matches_robots_and_canonical) ... ok",
+        "test_local_links_and_fragments_across_all_pages (__main__.Universe.test_local_links_and_fragments_across_all_pages) ... ok",
+        "test_preview_harness_is_not_in_release (__main__.Universe.test_preview_harness_is_not_in_release) ... ok",
+        "test_radar_is_reachable_from_the_editorial_hub_and_its_generator (__main__.Universe.test_radar_is_reachable_from_the_editorial_hub_and_its_generator) ... ok",
+        "test_review_dates_match_the_visible_guides (__main__.Universe.test_review_dates_match_the_visible_guides) ... ok",
+        "test_structured_data_is_consistent_with_page (__main__.Universe.test_structured_data_is_consistent_with_page) ... ok"
+      ]
+    },
+    "5": {
+      "run": 5,
+      "test_output": [
+        "test_article_reachable_sourced_and_has_no_sales_links (__main__.RC10.test_article_reachable_sourced_and_has_no_sales_links) ... ok",
+        "test_csp_preserves_only_captured_google_destinations (__main__.RC10.test_csp_preserves_only_captured_google_destinations) ... ok",
+        "test_google_bridge_matches_reconciled_production_or_versioned_replacement (__main__.RC10.test_google_bridge_matches_reconciled_production_or_versioned_replacement) ... ok",
+        "test_google_scripts_are_singletons_and_ordered (__main__.RC10.test_google_scripts_are_singletons_and_ordered) ... ok",
+        "test_private_preview_strips_collection_and_stays_noindex (__main__.RC10.test_private_preview_strips_collection_and_stays_noindex) ... ok"
+      ]
+    },
+    "6": {
+      "run": 8,
+      "test_output": [
+        "test_all_original_routes_still_exist (__main__.Brands.test_all_original_routes_still_exist) ... ok",
+        "test_every_gallery_card_reaches_its_own_brand (__main__.Brands.test_every_gallery_card_reaches_its_own_brand) ... ok",
+        "test_indufar_lot_guidance_points_to_manufacturer (__main__.Brands.test_indufar_lot_guidance_points_to_manufacturer) ... ok",
+        "test_logo_binary_provenance_is_unchanged (__main__.Brands.test_logo_binary_provenance_is_unchanged) ... ok",
+        "test_new_routes_are_in_sitemap (__main__.Brands.test_new_routes_are_in_sitemap) ... ok",
+        "test_product_references_have_an_attributed_source (__main__.Brands.test_product_references_have_an_attributed_source) ... ok",
+        "test_profiles_match_their_brand_and_own_logo (__main__.Brands.test_profiles_match_their_brand_and_own_logo) ... ok",
+        "test_unknown_catalogs_are_explicit_and_not_conflated (__main__.Brands.test_unknown_catalogs_are_explicit_and_not_conflated) ... ok"
+      ]
+    },
+    "7": {
+      "run": 7,
+      "test_output": [
+        "test_carrier_uncertainty_cannot_be_replaced_with_a_line_wide_claim (__main__.Editorial.test_carrier_uncertainty_cannot_be_replaced_with_a_line_wide_claim) ... ok",
+        "test_comparator_is_bounded_to_durateston_plus (__main__.Editorial.test_comparator_is_bounded_to_durateston_plus) ... ok",
+        "test_manufacturer_images_and_no_commercial_handoff (__main__.Editorial.test_manufacturer_images_and_no_commercial_handoff) ... ok",
+        "test_page_anchors_metadata_and_schema (__main__.Editorial.test_page_anchors_metadata_and_schema) ... ok",
+        "test_prior_manifest_bytes_are_preserved (__main__.Editorial.test_prior_manifest_bytes_are_preserved) ... skipped 'Historic hashes are checked by verify_site instead'",
+        "test_six_references_have_individual_primary_sources (__main__.Editorial.test_six_references_have_individual_primary_sources) ... ok",
+        "test_source_url_typoes_do_not_change_the_presentation (__main__.Editorial.test_source_url_typoes_do_not_change_the_presentation) ... ok"
+      ]
+    },
+    "8": {
+      "run": 4,
+      "test_output": [
+        "test_safe_paths (test_build_rc14_review.ReviewPackageTests.test_safe_paths) ... ok",
+        "test_source_only_files_are_not_ignored (test_build_rc14_review.ReviewPackageTests.test_source_only_files_are_not_ignored) ... ok",
+        "test_traversal_zip_rejected (test_build_rc14_review.ReviewPackageTests.test_traversal_zip_rejected) ... ok",
+        "test_zip_exact_bytes (test_build_rc14_review.ReviewPackageTests.test_zip_exact_bytes) ... ok"
+      ]
+    },
+    "9": {
+      "run": 7,
+      "test_output": [
+        "test_binary_payload_does_not_crash (scripts.test_public_repository_audit.PublicRepositorySecurityTests.test_binary_payload_does_not_crash) ... ok",
+        "test_env_file_is_blocked_even_when_empty (scripts.test_public_repository_audit.PublicRepositorySecurityTests.test_env_file_is_blocked_even_when_empty) ... ok",
+        "test_github_token_is_blocked (scripts.test_public_repository_audit.PublicRepositorySecurityTests.test_github_token_is_blocked) ... ok",
+        "test_google_service_account_json_is_blocked (scripts.test_public_repository_audit.PublicRepositorySecurityTests.test_google_service_account_json_is_blocked) ... ok",
+        "test_hardcoded_openai_key_is_blocked_without_revealing_value (scripts.test_public_repository_audit.PublicRepositorySecurityTests.test_hardcoded_openai_key_is_blocked_without_revealing_value) ... ok",
+        "test_public_analytics_tokens_and_variable_names_are_allowed (scripts.test_public_repository_audit.PublicRepositorySecurityTests.test_public_analytics_tokens_and_variable_names_are_allowed) ... ok",
+        "test_service_role_jwt_blocked_anon_jwt_allowed (scripts.test_public_repository_audit.PublicRepositorySecurityTests.test_service_role_jwt_blocked_anon_jwt_allowed) ... ok"
+      ]
+    }
+  }
+}

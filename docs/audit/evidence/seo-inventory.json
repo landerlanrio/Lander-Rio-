@@ -1,0 +1,1612 @@
+{
+  "source": "HTML local, links a[href] e JSON-LD",
+  "indexable_unreachable_from_home": [],
+  "cadernos": [
+    {
+      "route": "/enciclopedia/cadernos/alavancas-no-agachamento/",
+      "citations": 1,
+      "author": false
+    },
+    {
+      "route": "/enciclopedia/cadernos/carboidrato-e-sessao-de-forca/",
+      "citations": 1,
+      "author": false
+    },
+    {
+      "route": "/enciclopedia/cadernos/confiabilidade-do-teste-de-forca/",
+      "citations": 1,
+      "author": false
+    },
+    {
+      "route": "/enciclopedia/cadernos/forca-e-longevidade/",
+      "citations": 1,
+      "author": false
+    },
+    {
+      "route": "/enciclopedia/cadernos/hipertrofia-regional/",
+      "citations": 1,
+      "author": false
+    },
+    {
+      "route": "/enciclopedia/cadernos/imc-e-composicao-corporal/",
+      "citations": 1,
+      "author": false
+    },
+    {
+      "route": "/enciclopedia/cadernos/pausas-no-tempo-sentado/",
+      "citations": 1,
+      "author": false
+    },
+    {
+      "route": "/enciclopedia/cadernos/percepcao-de-recuperacao/",
+      "citations": 1,
+      "author": false
+    },
+    {
+      "route": "/enciclopedia/cadernos/relogio-e-calorias/",
+      "citations": 1,
+      "author": false
+    },
+    {
+      "route": "/enciclopedia/cadernos/retorno-ao-esporte/",
+      "citations": 1,
+      "author": false
+    },
+    {
+      "route": "/enciclopedia/cadernos/sono-em-viagem/",
+      "citations": 1,
+      "author": false
+    },
+    {
+      "route": "/enciclopedia/cadernos/unidades-motoras/",
+      "citations": 1,
+      "author": false
+    }
+  ],
+  "pages": [
+    {
+      "route": "/404",
+      "indexable": false,
+      "internal_html_destinations": 16,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/atacado/",
+      "indexable": true,
+      "internal_html_destinations": 16,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/autenticidade/",
+      "indexable": true,
+      "internal_html_destinations": 16,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/business-desk/",
+      "indexable": true,
+      "internal_html_destinations": 16,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/business-desk/recebido/",
+      "indexable": false,
+      "internal_html_destinations": 16,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/contato/",
+      "indexable": true,
+      "internal_html_destinations": 16,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/conteudos/academia-lotada-organizar-treino/",
+      "indexable": true,
+      "internal_html_destinations": 19,
+      "jsonld_types": [
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/conteudos/acompanhar-progresso-treino/",
+      "indexable": true,
+      "internal_html_destinations": 19,
+      "jsonld_types": [
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/conteudos/alimento-cru-cozido-registro/",
+      "indexable": true,
+      "internal_html_destinations": 18,
+      "jsonld_types": [
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/conteudos/atacado-rio-como-avaliar-fornecedor/",
+      "indexable": true,
+      "internal_html_destinations": 15,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/conteudos/como-consultar-disponibilidade-marcas/",
+      "indexable": true,
+      "internal_html_destinations": 13,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/conteudos/como-ler-ficha-treino/",
+      "indexable": true,
+      "internal_html_destinations": 19,
+      "jsonld_types": [
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/conteudos/como-organizar-semana-treino/",
+      "indexable": true,
+      "internal_html_destinations": 19,
+      "jsonld_types": [
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/conteudos/como-verificar-procedencia-canais-oficiais/",
+      "indexable": true,
+      "internal_html_destinations": 14,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/conteudos/descanso-entre-series-hipertrofia/",
+      "indexable": true,
+      "internal_html_destinations": 15,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/conteudos/diario-de-treino-como-registrar/",
+      "indexable": true,
+      "internal_html_destinations": 20,
+      "jsonld_types": [
+        "Article",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/conteudos/",
+      "indexable": true,
+      "internal_html_destinations": 29,
+      "jsonld_types": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/conteudos/peptideos-o-que-sao/",
+      "indexable": true,
+      "internal_html_destinations": 15,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/conteudos/planejar-compras-refeicoes-semana/",
+      "indexable": true,
+      "internal_html_destinations": 18,
+      "jsonld_types": [
+        "Article",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/conteudos/rir-o-que-significa/",
+      "indexable": true,
+      "internal_html_destinations": 19,
+      "jsonld_types": [
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/dieta/",
+      "indexable": true,
+      "internal_html_destinations": 18,
+      "jsonld_types": [
+        "WebApplication",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/guias/endocrino/",
+      "indexable": false,
+      "internal_html_destinations": 7,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/guias/",
+      "indexable": false,
+      "internal_html_destinations": 43,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/guias/nutricao/",
+      "indexable": false,
+      "internal_html_destinations": 5,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/guias/recuperacao/",
+      "indexable": false,
+      "internal_html_destinations": 5,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/guias/treino/",
+      "indexable": false,
+      "internal_html_destinations": 5,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/",
+      "indexable": true,
+      "internal_html_destinations": 49,
+      "jsonld_types": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/metodologia/",
+      "indexable": true,
+      "internal_html_destinations": 12,
+      "jsonld_types": [
+        "AboutPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/anastrozol/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/boldenona/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/clenbuterol/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/clomifeno/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/drostanolona/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/estanozolol-injetavel/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/estanozolol-oral/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/fluoximesterona/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/ghrp-6/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/hcg/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/igf-1/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/insulina/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/ipamorelina/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/letrozol/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/levotiroxina-t4/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/liotironina-t3/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/mesterolona/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/metandienona/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/metenolona-injetavel/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/nandrolona/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/oxandrolona/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/oximetolona/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/retatrutida/",
+      "indexable": false,
+      "internal_html_destinations": 16,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/somatropina-gh/",
+      "indexable": false,
+      "internal_html_destinations": 18,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/tamoxifeno/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/testosterona-cipionato/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/testosterona-enantato/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/testosterona-mistura-esteres/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/testosterona-propionato/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/testosterona-suspensao/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/testosterona-undecanoato-oral/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/tirzepatida/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/trembolona-acetato/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/trembolona-enantato/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/substancias/turinabol/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "MedicalWebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/entregas/",
+      "indexable": true,
+      "internal_html_destinations": 15,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/equipe/",
+      "indexable": true,
+      "internal_html_destinations": 12,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/ferramentas/",
+      "indexable": true,
+      "internal_html_destinations": 19,
+      "jsonld_types": [
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/",
+      "indexable": true,
+      "internal_html_destinations": 36,
+      "jsonld_types": [
+        "Organization"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/marcas/alpha-laboratory/",
+      "indexable": false,
+      "internal_html_destinations": 16,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/marcas/alpha-x-prime/",
+      "indexable": false,
+      "internal_html_destinations": 15,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/marcas/cooper-pharma/",
+      "indexable": true,
+      "internal_html_destinations": 15,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/marcas/eminence-labs/",
+      "indexable": true,
+      "internal_html_destinations": 15,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/marcas/eticos/",
+      "indexable": true,
+      "internal_html_destinations": 16,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/marcas/geniqs-pharma/",
+      "indexable": true,
+      "internal_html_destinations": 15,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/marcas/",
+      "indexable": true,
+      "internal_html_destinations": 29,
+      "jsonld_types": [
+        "CollectionPage",
+        "BreadcrumbList",
+        "ItemList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/marcas/indufar/",
+      "indexable": true,
+      "internal_html_destinations": 16,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/marcas/landerlan-gold/",
+      "indexable": true,
+      "internal_html_destinations": 16,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/marcas/landerlan/",
+      "indexable": true,
+      "internal_html_destinations": 16,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/marcas/life-peptideos/",
+      "indexable": true,
+      "internal_html_destinations": 16,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/marcas/muscle-labs-india/",
+      "indexable": true,
+      "internal_html_destinations": 16,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/marcas/oxygen-kw-pharma/",
+      "indexable": true,
+      "internal_html_destinations": 16,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/marcas/quimfa/",
+      "indexable": true,
+      "internal_html_destinations": 15,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/marcas/synedica/",
+      "indexable": false,
+      "internal_html_destinations": 16,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/marcas/topharma/",
+      "indexable": true,
+      "internal_html_destinations": 15,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/marcas/zphc/",
+      "indexable": false,
+      "internal_html_destinations": 15,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/perguntas-frequentes/",
+      "indexable": true,
+      "internal_html_destinations": 16,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/politica-editorial/",
+      "indexable": true,
+      "internal_html_destinations": 13,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/privacidade",
+      "indexable": true,
+      "internal_html_destinations": 15,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/radar-performance/",
+      "indexable": true,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "WebPage"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/radar-performance/recebido/",
+      "indexable": false,
+      "internal_html_destinations": 17,
+      "jsonld_types": [
+        "WebPage"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/sobre/",
+      "indexable": true,
+      "internal_html_destinations": 15,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/termos",
+      "indexable": true,
+      "internal_html_destinations": 15,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/treino/",
+      "indexable": true,
+      "internal_html_destinations": 19,
+      "jsonld_types": [
+        "WebApplication",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/varejo/",
+      "indexable": true,
+      "internal_html_destinations": 15,
+      "jsonld_types": [],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/cadernos/",
+      "indexable": true,
+      "internal_html_destinations": 16,
+      "jsonld_types": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/cadernos/alavancas-no-agachamento/",
+      "indexable": true,
+      "internal_html_destinations": 7,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/cadernos/carboidrato-e-sessao-de-forca/",
+      "indexable": true,
+      "internal_html_destinations": 7,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/cadernos/confiabilidade-do-teste-de-forca/",
+      "indexable": true,
+      "internal_html_destinations": 7,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/cadernos/forca-e-longevidade/",
+      "indexable": true,
+      "internal_html_destinations": 7,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/cadernos/hipertrofia-regional/",
+      "indexable": true,
+      "internal_html_destinations": 7,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/cadernos/imc-e-composicao-corporal/",
+      "indexable": true,
+      "internal_html_destinations": 7,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/cadernos/pausas-no-tempo-sentado/",
+      "indexable": true,
+      "internal_html_destinations": 7,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/cadernos/percepcao-de-recuperacao/",
+      "indexable": true,
+      "internal_html_destinations": 7,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/cadernos/relogio-e-calorias/",
+      "indexable": true,
+      "internal_html_destinations": 7,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/cadernos/retorno-ao-esporte/",
+      "indexable": true,
+      "internal_html_destinations": 7,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/cadernos/sono-em-viagem/",
+      "indexable": true,
+      "internal_html_destinations": 7,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "route": "/enciclopedia/cadernos/unidades-motoras/",
+      "indexable": true,
+      "internal_html_destinations": 7,
+      "jsonld_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "images_without_alt": 0,
+      "og_url_matches": true,
+      "twitter_card": [
+        "summary_large_image"
+      ],
+      "lang": "pt-BR"
+    }
+  ]
+}

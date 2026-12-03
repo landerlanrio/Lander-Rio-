@@ -68,6 +68,27 @@ class Universe(unittest.TestCase):
             self.assertEqual(crumb[-1]['item'],url)
             self.assertEqual([c['position'] for c in crumb],list(range(1,len(crumb)+1)))
             self.assertFalse(any(n['@type'] in ('Product','Offer','AggregateRating') for n in nodes))
+    def test_review_dates_match_the_visible_guides(self):
+        from datetime import date
+
+        guides = sorted((S / 'conteudos').glob('*/index.html'))
+        reviewed = 0
+        for guide in guides:
+            source = guide.read_text()
+            if 'Revisão editorial · ' not in source:
+                continue
+            reviewed += 1
+            with self.subTest(guide=guide.parent.name):
+                label = re.search(r'Revisão editorial · <time datetime="([^"]+)">([^<]+)</time>', source)
+                self.assertIsNotNone(label)
+                day = date.fromisoformat(label[1])
+                self.assertEqual(label[2], day.strftime('%d/%m/%Y'))
+                blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)
+                nodes = [node for block in map(json.loads, blocks) for node in block.get('@graph', [block])]
+                article, = [node for node in nodes if node.get('@type') == 'Article']
+                self.assertEqual(article['dateModified'], label[1])
+        self.assertGreater(reviewed, 0)
+
     def test_caderno_article_matches_the_visible_headline_and_sources(self):
         entries = sorted((S / 'enciclopedia/cadernos').glob('*/index.html'))
         self.assertTrue(entries)

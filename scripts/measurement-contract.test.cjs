@@ -5,13 +5,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function setup(pathname='/', consent='granted', search='') {
+function setup(pathname='/', consent='granted', search='', previousSession={}) {
   const memory = (initial={}) => {
     const values = new Map(Object.entries(initial));
     return { getItem:k=>values.get(k)??null, setItem:(k,v)=>values.set(k,v), removeItem:k=>values.delete(k) };
   };
   const listeners = new Map(), requests=[], scriptLoads=[];
-  const window = {localStorage:memory({lr_measurement_consent_v20:consent}), sessionStorage:memory(),
+  const window = {localStorage:memory({lr_measurement_consent_v20:consent}), sessionStorage:memory(previousSession),
     addEventListener(n,f){const a=listeners.get(n)||[];a.push(f);listeners.set(n,a);},
     dispatchEvent(e){for(const f of listeners.get(e.type)||[]) f(e);}};
   const document={body:{dataset:{}},head:{appendChild:s=>scriptLoads.push(s)},createElement:()=>({}),querySelector:()=>null,addEventListener(){}};
@@ -101,4 +101,23 @@ test('cadastro direto validado e listener compartilham deduplicação',()=>{
   const p=setup('/dieta/');assert.equal(p.api.push('utility_registration_confirmed',{backend_confirmed:true}),true);
   p.event('lander:registration-confirmed',{backend_confirmed:true});
   assert.equal(p.events('generate_lead').length,1);
+});
+
+test('uma página aberta após revogação descarta a sessão e a atribuição anteriores', () => {
+  // A different tab revoked consent while this tab was on an uninstrumented page.
+  const p = setup('/', 'denied', '', {
+    lr_measurement_session_v20: 'old-session',
+    lr_attribution_v20: JSON.stringify({source: 'instagram', medium: 'social'})
+  });
+  assert.equal(p.window.sessionStorage.getItem('lr_measurement_session_v20'), null);
+  assert.equal(p.window.sessionStorage.getItem('lr_attribution_v20'), null);
+  assert.equal(p.requests.length, 0);
+
+  p.window.localStorage.setItem('lr_measurement_consent_v20', 'granted');
+  p.window.dispatchEvent({type: 'storage', key: 'lr_measurement_consent_v20'});
+  const visits = p.requests.filter(request => request.body.event === 'site_visit');
+  assert.equal(visits.length, 1);
+  assert.equal(visits[0].body.properties.distinct_id, 'synthetic-session');
+  assert.equal(visits[0].body.properties.source, undefined);
+  assert.equal(visits[0].body.properties.medium, undefined);
 });

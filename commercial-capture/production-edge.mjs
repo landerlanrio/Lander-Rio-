@@ -1,5 +1,5 @@
 import {createHmac} from 'node:crypto';
-import {CaptureError,createCaptureHandler,normalize} from './core.mjs';
+import {CaptureError,createCaptureHandler,normalize,readJsonBody} from './core.mjs';
 import {createSupabaseStore} from './supabase-store.mjs';
 export const PRODUCTION_PROJECT_URL='https://artcokrtuqppgtawuczq.supabase.co';
 export const PRODUCTION_ALLOWED_ORIGINS=['https://landerrio.com.br','https://www.landerrio.com.br'];
@@ -14,21 +14,19 @@ export function createProductionCaptureHandler({env,fetchImpl=fetch}){
    if(url!==PRODUCTION_PROJECT_URL||!key)return reply({ok:false,error:'capture_not_configured'},503);
    if(!PRODUCTION_ALLOWED_ORIGINS.includes(request.headers.get('origin')))return reply({ok:false,error:'origin_not_allowed'},403);
    if(request.method==='GET'&&new URL(request.url).pathname.endsWith('/health')){
-    const probe=await fetchImpl(url+'/rest/v1/commercial_requests?select=request_id&limit=0',{headers:{apikey:key,Authorization:'Bearer '+key},signal:AbortSignal.timeout(8000)});
+    const probe=await fetchImpl(url+'/rest/v1/commercial_requests?select=request_id&limit=0',{headers:{apikey:key,Authorization:'Bearer '+key},redirect:'error',signal:AbortSignal.timeout(8000)});
     if(!probe.ok)return reply({ok:false,error:'temporarily_unavailable'},503);
     return reply({environment:'production',supabase_project_id:'artcokrtuqppgtawuczq',storage_ready:true,crm_sync_enabled:false,outbound_enabled:false,capture_path:'/api/commercial/lead',version:PRODUCTION_CAPTURE_VERSION},200);
    }
    if(request.method!=='POST')return reply({ok:false,error:'method_not_allowed'},405);
-   if(!request.headers.get('content-type')?.startsWith('application/json'))return reply({ok:false,error:'invalid_content_type'},415);
-   if(Number(request.headers.get('content-length'))>8192)return reply({ok:false,error:'payload_too_large'},413);
-   const text=await request.text();if(text.length>8192)return reply({ok:false,error:'payload_too_large'},413);
+   const text = await readJsonBody(request);
    let input;try{input=JSON.parse(text);}catch{return reply({ok:false,error:'invalid_json'},400);}
    const record=normalize(input);
    const rawIP=(request.headers.get('x-forwarded-for')||'').split(',')[0].trim();
    const ip=/^[a-f0-9:.]{3,80}$/i.test(rawIP)?rawIP:'unknown';
    // Never retain or log a raw IP. The global bucket also bounds requests if IP headers vary.
    const bucket=createHmac('sha256',key).update('commercial-capture|'+ip).digest('hex');
-   const limited=await fetchImpl(url+'/rest/v1/rpc/allow_commercial_capture_request',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'content-type':'application/json'},body:JSON.stringify({p_key:bucket}),signal:AbortSignal.timeout(8000)});
+   const limited=await fetchImpl(url+'/rest/v1/rpc/allow_commercial_capture_request',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'content-type':'application/json'},body:JSON.stringify({p_key:bucket}),redirect:'error',signal:AbortSignal.timeout(8000)});
    if(!limited.ok)return reply({ok:false,error:'temporarily_unavailable'},503);
    const allowance=await limited.json();
    if(allowance?.allowed!==true)return reply({ok:false,error:'rate_limited'},429,{'retry-after':String(Math.max(1,Math.min(60,Number(allowance?.retry_after)||60)))});

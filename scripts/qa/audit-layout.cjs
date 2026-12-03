@@ -1,5 +1,5 @@
 /* Run from the repository root with the local SQLite QA server on port 3100. */
-const { chromium } = require('playwright');
+const { chromium, firefox, webkit } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -12,7 +12,11 @@ async function run() {
   const output = process.argv[2];
   assert.ok(output, 'Pass an output directory');
   fs.mkdirSync(output, { recursive: true });
-  const browser = await chromium.launch({ executablePath: process.env.LR_QA_CHROMIUM_EXECUTABLE });
+  const engine = process.argv[3] || 'chromium';
+  const browsers = { chromium, firefox, webkit };
+  assert.ok(Object.hasOwn(browsers, engine), 'Choose chromium, firefox or webkit');
+  const options = engine === 'chromium' ? { executablePath: process.env.LR_QA_CHROMIUM_EXECUTABLE } : {};
+  const browser = await browsers[engine].launch(options);
   try {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
     await context.route('**/*', route =>
@@ -29,7 +33,7 @@ async function run() {
         const response = await page.goto(origin + route);
         await page.evaluate(() => document.fonts.ready.then(() => true));
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-        const row = { route, width, http: response.status(), overflow };
+        const row = { engine, version: browser.version(), route, width, http: response.status(), overflow };
         if ([390, 1440].includes(width)) {
           const name = route.replaceAll('/', '') || 'home';
           await page.screenshot({ path: path.join(output, name + '-' + width + '.png') });

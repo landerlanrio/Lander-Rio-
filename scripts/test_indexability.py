@@ -92,6 +92,18 @@ class Indexability(unittest.TestCase):
         rules = [line.split() for line in lines if line.startswith('/performance-lab/')]
         self.assertEqual(rules, [['/performance-lab/', '/treino/', '301!']])
 
+    def test_legal_aliases_override_existing_html_files(self):
+        site = ROOT / 'site'
+        rules = [line.split() for line in (site / '_redirects').read_text().splitlines()
+                 if line.strip() and not line.lstrip().startswith('#')]
+        for route in ('/privacidade', '/termos'):
+            with self.subTest(route=route):
+                alias = route + '.html'
+                self.assertEqual([r for r in rules if r[0] in (alias, route)],
+                                 [[alias, route, '301!']])
+                page = Page((site / alias.lstrip('/')).read_text())
+                self.assertEqual(page.canonicals, ['https://landerrio.com.br' + route])
+
     def test_auxiliary_sitemaps_exclude_noindex_pages(self):
         site = ROOT / 'site'
         policy = json.loads((ROOT / 'content/indexability-policy.json').read_text())

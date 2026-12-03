@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urldefrag, urljoin, urlsplit
 from urllib.request import Request, urlopen
 from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree as ET
@@ -26,12 +26,15 @@ ROOT = Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
+        self.links = set()
         self.canonicals = []
         self.directives = []
         self.feed(text)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'a' and attrs.get('href') and 'nofollow' not in (attrs.get('rel') or '').lower().split():
+            self.links.add(attrs['href'])
         if tag == 'link' and 'canonical' in attrs.get('rel', '').lower().split():
             self.canonicals.append(attrs.get('href', ''))
         if tag == 'meta' and attrs.get('name', '').lower() in ('robots', 'googlebot'):
@@ -96,6 +99,18 @@ def inspect(row, text, headers, status, robots, sitemap, final_url=None):
             'crawlable': crawlable, 'errors': errors}
 
 
+def unreachable_pages(home, links_by_page, intended):
+    pending = [home]
+    reached = set()
+    while pending:
+        current = pending.pop()
+        if current in reached or current not in links_by_page:
+            continue
+        reached.add(current)
+        pending.extend(links_by_page[current] - reached)
+    return sorted(intended - reached)
+
+
 def fetch(url):
     request = Request(url, headers={'User-Agent': 'LanderRio-ReadOnlyQA/1.0'})
     try:
@@ -144,7 +159,11 @@ def audit(site, policy, live=False):
                 status, text, headers, final = fetch(url)
             else:
                 status, text, headers, final = 200, (site / row['path']).read_text(), netlify_headers(header_text, urlsplit(url).path), None
-            return inspect(row, text, headers, status, robots, set(urls), final)
+            result = inspect(row, text, headers, status, robots, set(urls), final)
+            page = Page(text)
+            follow = not {'nofollow', 'none'}.intersection(page.directives + header_directives(headers))
+            result['links'] = {urldefrag(urljoin(url, href)).url for href in page.links} if follow else set()
+            return result
         except (OSError, ValueError, URLError) as error:
             return {'path': row['path'], 'errors': ['audit_unavailable'], 'detail': str(error)[:200]}
 
@@ -153,6 +172,14 @@ def audit(site, policy, live=False):
             rows = list(pool.map(check, policy['pages']))
     else:
         rows = [check(row) for row in policy['pages']]
+    graph = {}
+    for row in rows:
+        links = row.pop('links', set())
+        if row.get('crawlable') and row.get('status') == 200 and not row['errors']:
+            graph[row['canonical']] = links
+    missing = unreachable_pages(origin + '/', graph, expected_urls)
+    if missing:
+        errors.append({'unreachable_from_home': missing})
     return {'status': 'PASS' if not errors and not any(r['errors'] for r in rows) else 'FAIL',
             'checked_at': datetime.now(timezone.utc).isoformat(), 'mode': 'live_http' if live else 'local',
             'baseline_commit': policy['baseline_commit'], 'pages_checked': len(rows),

@@ -3,11 +3,13 @@
 import json
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
+from xml.etree import ElementTree
 from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
 from audit_indexability import (
-    ROOT, Page, inspect, netlify_headers, header_directives, sitemap_urls, audit,
+    ROOT, Page, inspect, netlify_headers, header_directives, sitemap_urls, audit, unreachable_pages,
 )
 
 
@@ -20,6 +22,16 @@ class Indexability(unittest.TestCase):
     def check_page(self, text=None, headers=None, row=None, sitemap=None, status=200, final_url=None):
         return inspect(row or self.row, text or self.text, headers or [], status,
                        self.robots, sitemap if sitemap is not None else {self.row['canonical']}, final_url)['errors']
+
+    def test_encyclopedia_lastmod_covers_the_cadernos_publication(self):
+        # The hub added the Cadernos collection on 2026-11-18 (3648d7e).
+        for path in (ROOT / 'site').rglob('*sitemap*.xml'):
+            with self.subTest(sitemap=path.name):
+                for entry in ElementTree.parse(path).getroot():
+                    if entry.findtext('{*}loc') == 'https://landerrio.com.br/enciclopedia/':
+                        stamp = entry.findtext('{*}lastmod')
+                        if stamp is not None:
+                            self.assertGreaterEqual(date.fromisoformat(stamp[:10]), date(2026, 11, 18))
 
     def test_baseline_is_allowed(self):
         self.assertEqual(self.check_page(), [])
@@ -66,6 +78,19 @@ class Indexability(unittest.TestCase):
             result = audit(site, {'origin': 'https://landerrio.com.br', 'baseline_commit': 'fixture', 'pages': [self.row]})
             self.assertEqual(result['status'], 'FAIL')
             self.assertEqual(len(result['errors']), 2)
+
+    def test_orphan_with_an_inlink_from_an_unreachable_page(self):
+        graph = {'/': {'/conteudos/'}, '/conteudos/': set(),
+                 '/recebido/': {'/radar/'}, '/radar/': set()}
+        intended = {'/', '/conteudos/', '/radar/'}
+        self.assertEqual(unreachable_pages('/', graph, intended), ['/radar/'])
+        graph['/conteudos/'].add('/radar/')
+        self.assertEqual(unreachable_pages('/', graph, intended), [])
+
+    def test_legacy_redirects_only_cover_known_training_pages(self):
+        lines = (ROOT / 'site/_redirects').read_text().splitlines()
+        rules = [line.split() for line in lines if line.startswith('/performance-lab/')]
+        self.assertEqual(rules, [['/performance-lab/', '/treino/', '301!']])
 
     def test_auxiliary_sitemaps_exclude_noindex_pages(self):
         site = ROOT / 'site'

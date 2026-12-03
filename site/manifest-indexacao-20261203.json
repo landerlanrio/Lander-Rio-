@@ -1,0 +1,12 @@
+{
+  "version": "indexacao-20261203",
+  "base_manifest": "manifest-v23-10.json",
+  "source_base_commit": "8cb0e1d3cade791159b1d8a6f8e7601d448f8c77",
+  "files": {
+    "_redirects": "926b0455cfd157f148a0acfacf0f492257d8dea7ade98d4fcc3ecee89c64979e",
+    "conteudos/index.html": "ad8b4b84c4adadd43853085626567407974cda7f2247ebce51b5386d90c26dfb",
+    "enciclopedia/sitemap-enciclopedia.xml": "0868c8c0ccf51b337395b7f5632283fc99de8b676babf9fbb69a1845d5b6a051",
+    "robots.txt": "4e9cf89432e1bb4c0758aec798a9b0e9c5870b1af6cc5a773301ff5530610e3f",
+    "sitemap.xml": "7eb7615c4ae516c2455258d1d956eff570c95c0f631949ef6cca3e135d0de931"
+  }
+}

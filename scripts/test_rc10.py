@@ -20,6 +20,14 @@ class RC10(unittest.TestCase):
    self.assertEqual(replacement['replaces_sha256']['assets/ga4-intent.js'], expected_intent)
    self.assertEqual(replacement['version'], 'commercial-capture-20261122')
    expected_intent = replacement['files']['assets/ga4-intent.js']
+  attribution = S/'manifest-ga4-attribution-20261202.json'
+  if attribution.is_file():
+   replacement = json.loads(attribution.read_text())
+   self.assertEqual(replacement['version'], 'ga4-attribution-20261202')
+   self.assertEqual(replacement['source_base_commit'], 'fede503302df70897ef463b273b0a14a980de20b')
+   self.assertEqual(expected_intent, '24d5344307b98f7f632b5348e2f2b523db946f419b28820f486a87da22352341')
+   self.assertEqual(set(replacement['files']), {'assets/ga4-intent.js'})
+   expected_intent = replacement['files']['assets/ga4-intent.js']
   self.assertEqual(hashlib.sha256((S/'assets/ga4-config.js').read_bytes()).hexdigest(), production['ga4_config_sha256'])
   self.assertEqual(hashlib.sha256((S/'assets/ga4-intent.js').read_bytes()).hexdigest(), expected_intent)
  def test_google_scripts_are_singletons_and_ordered(self):

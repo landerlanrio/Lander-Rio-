@@ -29,3 +29,7 @@ Os testes dependentes da CDN, integrações hospedadas e dados de campo continua
 ## GitHub Actions
 
 O quality gate passou e o runner de homologação completou o empacotamento, a persistência em PostgreSQL, os testes comerciais e o cleanup. No mesmo job, a matriz percorreu sete rotas e nove larguras em Chromium, Firefox e WebKit, com axe em duas larguras por rota. São 189 combinações e 42 execuções de axe na candidata. O executor encerra com falha em caso de overflow, erro JavaScript não tratado, resposta inesperada ou violação automática detectada. O GitHub confirmou o upload dos artefatos; o proxy desta máquina recusou o download do ZIP. A confirmação remota vem do estado das etapas no GitHub e dos critérios de saída do código executado. [Etapas confirmadas](evidence/cross-browser.json) · [Execução e artefatos](https://github.com/landerlanrio/Lander-Rio-/actions/runs/47087108689)
+
+## Nova rodada local da candidata `website-release-20261203`
+
+A integridade passou para 327 hashes, 106 páginas HTML, 5.116 referências locais em HTML e 59 URLs do sitemap. O smoke HTTP confrontou os corpos em 111 rotas e confirmou um 404. As suítes Python executaram 70 casos, com uma omissão condicional. A rodada Node passou em 239 casos e omitiu sete que dependem do banco isolado. Os seis cenários de recuperação de cadastro passaram. O CSS gerado para a home corresponde às folhas de origem. As verificações no ambiente hospedado dependem do deploy no projeto reservado. [Entrega da revisão](RELEASE-20261203.md)

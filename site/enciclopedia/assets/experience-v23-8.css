@@ -64,3 +64,9 @@
 @media(max-width:780px){.lr-method-layout{grid-template-columns:1fr;gap:16px;padding:40px 24px}.lr-method-aside{position:static}.lr-evidence-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.lr-method-layout{padding:38px 20px 62px}.lr-evidence-filter{padding:14px}.lr-evidence-filter select{width:100%}.lr-evidence-snapshot{padding:20px}.lr-result-tools{align-items:stretch}.lr-result-tools .lr-tool-button{width:100%}.lr-tool-button{min-height:46px}}
 @media(prefers-reduced-motion:reduce){.lr-progress{transition:none}}
+
+/* Editorial guide links on the encyclopedia index and substance pages. */
+.lr-guide-invite { margin:1.5rem 0; padding:18px clamp(14px,3vw,32px); border:1px solid #536343; background:#172014; color:#f4f3e9; }
+.lr-guide-invite h2,.lr-guide-invite h3 { margin:0 0 8px; font:700 clamp(1.3rem,2vw,1.7rem)/1.2 'DM Sans',Arial,sans-serif; }
+.lr-guide-invite p { margin:0 0 4px; color:#d5daca; line-height:1.5; }
+.lr-guide-invite a { display:inline-flex; align-items:center; min-height:44px; color:#dbff5a; text-decoration:underline; text-underline-offset:4px; font-weight:700; }

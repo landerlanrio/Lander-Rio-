@@ -20,24 +20,24 @@ A nota expressa a cobertura dos critérios abaixo no escopo auditado. Cada dimen
 
 ## Resultado
 
-As letras seguem a ordem dos quatro critérios definidos acima. Uma nota 10 indica que os quatro critérios operacionais foram satisfeitos no recorte da linha. A amostra, as fontes e as pendências limitam sua generalização.
+As letras seguem a ordem dos quatro critérios definidos acima. A candidata incorpora o PR 34. A tabela mantém a evidência da auditoria anterior para os critérios preservados e incorpora medições específicas de `website-release-20261203`. A matriz de três motores corresponde ao CI da auditoria identificada em TEST-RESULTS.md. Uma nota 10 indica que os quatro critérios operacionais foram satisfeitos no recorte da linha. A amostra, as fontes e as pendências limitam sua generalização.
 
-| Dimensão | Antes | Depois | Nota inicial → final | Evidência ou limite |
-|---|---|---|---|---|
-| Arquitetura | A A A P | A A A P | 8.75 → 8.75 | Integridade e separação entre site, função e fila. Revisão de manutenção concentrada nos caminhos exercitados. |
-| Performance | P R A NV | P R A NV | 3.75 → 3.75 | Uma de três rotas atendeu à meta de Performance. Nenhuma atingiu a mediana de LCP. Todas passaram em CLS. |
-| SEO | P A A NV | A A A NV | 6.25 → 7.5 | O verificador agora interpreta as exclusões das duas páginas de confirmação. |
-| GEO e AEO | A P P NV | A P P NV | 5 → 5 | Datas de revisão alinhadas em seis guias. Autoria editorial e cobertura das entidades continuam parciais. |
-| Design | A P P A | A P P A | 7.5 → 7.5 | Sete primeiras telas móveis inspecionadas. Aplicação e julgamento visual fora da amostra permanecem parciais. |
-| UX | P A A A | A A A A | 8.75 → 10 | O percurso pelo menu móvel agora permite ver e alcançar o próximo destino nas rotas exercitadas. |
-| Jornada comercial | A A A NV | A A A NV | 7.5 → 7.5 | Dois perfis, protocolo e persistência verificados em QA isolado. |
-| Responsividade | A A A NV | A A A A | 7.5 → 10 | Nove larguras e interações no Chromium. A matriz da candidata passou também no Firefox e WebKit do CI. |
-| Segurança | A P R NV | A A A NV | 3.75 → 7.5 | Validação do corpo medida em bytes e chamadas autenticadas com destino fixo. Auditoria npm passou após atualização. |
-| Acessibilidade | A R A NV | A A A NV | 5 → 7.5 | Axe e formulários passaram. Percursos críticos de teclado reprovados na base passaram após correção. |
-| Analytics | P A P NV | A A A NV | 5 → 7.5 | Revogação e versão do evento corrigidas no cliente. |
-| Infraestrutura | A A NV P | A A NV A | 6.25 → 7.5 | Existia procedimento de rollback de deploy. Agora há também rollback específico da branch e da candidata. |
-| QA | A R A P | A A A A | 6.25 → 10 | Atribuição correta de conteúdo e 404 passam a ser exigidos no smoke. Matriz de layout passou a ter comando reproduzível e etapa no CI. |
+| Dimensão | Base da auditoria | Auditada (PR 34) | Candidata de publicação | Notas /10 (base → auditada → candidata) | Evidência ou limite |
+|---|---|---|---|---|---|
+| Arquitetura | A A A P | A A A P | A A A P | 8.75 → 8.75 → 8.75 | Integridade e separação entre site, função e fila. Revisão de manutenção concentrada nos caminhos exercitados. |
+| Performance | P R A NV | P R A NV | P P A NV | 3.75 → 3.75 → 5 | Três rotas com mediana ≥95 sob gzip. Sete de nove execuções atingiram 95 e oito atingiram LCP ≤2,5 s. A mediana da home ficou a 0,06 ms do limite. Todas atenderam a CLS. Sem p75 de campo. |
+| SEO | P A A NV | A A A NV | A A A NV | 6.25 → 7.5 → 7.5 | 106 URLs em produção aprovadas na verificação pública de HTTP, canônica, sitemap e diretivas. Dados de cobertura da busca continuam indisponíveis. |
+| GEO e AEO | A P P NV | A P P NV | A P P NV | 5 → 5 → 5 | Datas de revisão alinhadas em seis guias. Autoria editorial e cobertura das entidades continuam parciais. |
+| Design | A P P A | A P P A | A P P A | 7.5 → 7.5 → 7.5 | Sete primeiras telas móveis inspecionadas. Aplicação e julgamento visual fora da amostra permanecem parciais. |
+| UX | P A A A | A A A A | A A A A | 8.75 → 10 → 10 | O percurso pelo menu móvel agora permite ver e alcançar o próximo destino nas rotas exercitadas. |
+| Jornada comercial | A A A NV | A A A NV | A A A NV | 7.5 → 7.5 → 7.5 | Dois perfis, protocolo e persistência verificados em QA isolado. |
+| Responsividade | A A A NV | A A A A | A A A A | 7.5 → 10 → 10 | Nove larguras e interações no Chromium. A matriz da candidata passou também no Firefox e WebKit do CI. |
+| Segurança | A P R NV | A A A NV | A A A NV | 3.75 → 7.5 → 7.5 | Validação da entrada, transporte autenticado e auditoria de dependências exercitados no repositório. Cabeçalhos do domínio atual confirmados. A configuração efetiva da candidata nos provedores aguarda deploy. |
+| Acessibilidade | A R A NV | A A A NV | A A A NV | 5 → 7.5 → 7.5 | Axe e formulários passaram. Percursos críticos de teclado reprovados na base passaram após correção. |
+| Analytics | P A P NV | A A A NV | A A A NV | 5 → 7.5 → 7.5 | Revogação e versão do evento corrigidas no cliente. |
+| Infraestrutura | A A NV P | A A NV A | A A NV A | 6.25 → 7.5 → 7.5 | Build, serviços locais e rollback documentados. A homologação ativa respondeu com versão anterior. Deploy da revisão exata e vínculo com os provedores estão pendentes. |
+| QA | A R A P | A A A A | A A A A | 6.25 → 10 → 10 | Atribuição correta de conteúdo e 404 passam a ser exigidos no smoke. Matriz de layout passou a ter comando reproduzível e etapa no CI. |
 
-**Pontuação ponderada de cobertura e aceitação: 62.38/100 → 75.50/100.**
+**Pontuação ponderada em 100.** A base obteve 62,38, a revisão do PR 34 obteve 75,50 e a candidata de publicação obteve 77,00. A diferença de 1,50 ponto vem do LCP de laboratório, que passou de reprovado a parcialmente aprovado (12 × 1,25 ÷ 10). Mantivemos a aprovação parcial em Performance pela variabilidade observada. Os GET públicos confirmaram a infraestrutura ativa e seu SEO técnico. A rubrica reserva a cobertura de busca e a validação hospedada da candidata para evidências próprias.
 
-Os pesos somam 100%. A pontuação não substitui os critérios obrigatórios de liberação. [Testes por suíte](TEST-RESULTS.md) · [Medições repetidas](PERFORMANCE-REPORT.md) · [Relatório técnico](TECHNICAL-AUDIT.md)
+Os pesos somam 100%. A pontuação não substitui os critérios obrigatórios de liberação. [Testes por suíte](TEST-RESULTS.md) · [Home da candidata](evidence/release-performance-home.json) · [Demais rotas](evidence/release-performance-routes.json) · [Domínio publicado](LIVE-VERIFICATION.md)

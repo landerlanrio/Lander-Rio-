@@ -1,0 +1,33 @@
+{
+  "version": "website-release-20261203",
+  "base_manifest": "manifest-v23-10.json",
+  "previous_manifest": "manifest-website-audit-20261203.json",
+  "source_base_commit": "e412a6eccaed51681d6dd47e7f33c19e47f4fb17",
+  "files": {
+    "assets/flagship-reference-rc6.js": "64121fb047920e8c0c7330dcf7d15dce3dbbcb61c59def7b7746e6f178dc6e11",
+    "assets/home/OFL.txt": "7d755dcdf52ae9404c0a617a3855e73a30bc36c5bb587d543a6ebfaa53831d53",
+    "assets/home/dm-sans-variable-latin.woff2": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+    "assets/home/flagship-2026.css": "693382e8b983bf71c42cd8433a332317b98747750a8eeac3451997d00c204772",
+    "assets/home/home-heading.woff2": "aa0ca51ea676c24b20603c841b0417967857d305d6590225631a014921db7795",
+    "assets/home/home-hero-mobile-rc2-756.avif": "52203228a7e4934777f1e3348122f936bc8ec31a1e0e4b32ee086f9775cb75d0",
+    "assets/home/home-lockup-250.webp": "2ccd7103f38e162653963334316e5005425225ae7bfc2353b4377afaa9e3e820",
+    "assets/measurement-v23-2.js": "f8d3ea515281d10f674eacc8f9cec80fd63e53ff9f96a093045308a2d0b873dd",
+    "enciclopedia/assets/experience-v23-8.css": "26efa31c6f59ec7600c804d1a2b15388333736902ef5cf5f490901b26e7c4db2",
+    "enciclopedia/assets/guias-editoriais.css": "bf888adb39bbbc77cd03fc7590a131f6df1e6c092ae9d60cca4abbf06df676d7",
+    "enciclopedia/index.html": "c024671fd10e8875be8a4b48851215a2b4f348ac75c4260f0f61fcb43b96f045",
+    "index.html": "c498a463d1c65d174f6de9bf21c1920c9f98881e9c222908b8202c5de052bfaf",
+    "manifest-ga4-attribution-20261202.json": "fc0bf9e9b3336ca46779ebd13b16b60f15c728c9196605d087865849ac1b5760",
+    "release.json": "7d27e17bbe955be9360644f3777fecccb6d4ad3e358f400c7bd4946b232082ca",
+    "varejo/index.html": "5674241e2a3e31cb976c4bcff21be33b48a507a134470c05026bb3bb6ba13474"
+  },
+  "replaces_sha256": {
+    "assets/flagship-reference-rc6.js": "b29ebbab33b7dce7f8a06a95dd2d9fc3963a936ea234ff7c1f1442bc7f60f5a6",
+    "assets/measurement-v23-2.js": "0155ee3d25550e12060b949586f88179a085bbf148ec23b38c9f4d5480142af2",
+    "enciclopedia/assets/experience-v23-8.css": "70bffb3b14de713ef83de7f2ab4899cfa0a22e82e561b563c45337a4cd7c93e0",
+    "enciclopedia/assets/guias-editoriais.css": "18ce3871637dbbce5c86138bf8333633328312efdd3fe20000936a9335515061",
+    "enciclopedia/index.html": "2e942958dcee55bb972f8cda8a10a343902563449662da868d8ab91bc85b115f",
+    "index.html": "e6718dd4a77c69a5fefc07ca4ee1ace32443bba76b64442bac87cb724e380463",
+    "release.json": "b212ab2c5369187d95729940ddcfa25c70b627f7c0647a525ccdad7c6687a52f",
+    "varejo/index.html": "f79f37602d94b530f60546293647876640cfb26da3905d360b2a655ca5644641"
+  }
+}

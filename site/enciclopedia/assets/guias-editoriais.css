@@ -60,9 +60,5 @@
 .book-foot > div { padding-block:16px; justify-content:space-between; }
 .book-related { margin-top:12px!important; }
 @media(max-width:710px){.book-chapter,.book-directory,.book-topics{grid-template-columns:1fr}.book-chapter{gap:0}.book-contents{border-bottom:1px solid #99a490}.book-topics a{padding:12px 0}.book-header nav{font-size:.82rem}.book-header>div{gap:0 10px}}
-/* Entry points on the established home and encyclopedia layouts. */
-.lr-guide-invite { margin:1.5rem 0; padding:18px clamp(14px,3vw,32px); border:1px solid #536343; background:#172014; color:#f4f3e9; }
-.lr-guide-invite h2,.lr-guide-invite h3 { margin:0 0 8px; font:700 clamp(1.3rem,2vw,1.7rem)/1.2 'DM Sans',Arial,sans-serif; }
-.lr-guide-invite p { margin:0 0 4px; color:#d5daca; line-height:1.5; }
-.lr-guide-invite a,.lr-atlas .lr-guide-home-link { display:inline-flex; align-items:center; min-height:44px; color:#dbff5a; text-decoration:underline; text-underline-offset:4px; font-weight:700; }
+.lr-atlas .lr-guide-home-link { display:inline-flex; align-items:center; min-height:44px; color:#dbff5a; text-decoration:underline; text-underline-offset:4px; font-weight:700; }
 .lr-atlas .lr-guide-home-link { margin:8px 0 0; }

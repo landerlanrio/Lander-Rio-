@@ -1,0 +1,389 @@
+{
+  "sourceCommit": "e412a6eccaed51681d6dd47e7f33c19e47f4fb17",
+  "environment": "Loopback HTTP/1.1 with gzip for HTML/CSS/JS/SVG/JSON. New Chromium process per navigation, cold mobile default Lighthouse 13 throttling, HTTPS external requests blocked; shared machine. Simulated laboratory metrics. Field p75 unavailable.",
+  "order": "Interleaved baseline and first experiment (before to trial, 3 times), then 3 final runs alternating the two routes.",
+  "variants": {
+    "baseline": "Source checkout before release fixes",
+    "trial": "Removed unused retail stylesheet; preloaded encyclopedia Geist font. Font preload rejected.",
+    "candidate": "Removed unused retail stylesheet; moved four encyclopedia guide-invite rules to the existing encyclopedia stylesheet and removed the guide-book request on its index."
+  },
+  "visual": [
+    {
+      "route": "/varejo/",
+      "viewportWidth": 390,
+      "fullPageHeight": 4755,
+      "differentPixels": 0
+    },
+    {
+      "route": "/varejo/",
+      "viewportWidth": 1440,
+      "fullPageHeight": 3468,
+      "differentPixels": 0
+    },
+    {
+      "route": "/enciclopedia/",
+      "viewportWidth": 390,
+      "fullPageHeight": 16937,
+      "differentPixels": 0
+    },
+    {
+      "route": "/enciclopedia/",
+      "viewportWidth": 1440,
+      "fullPageHeight": 7208,
+      "differentPixels": 0
+    }
+  ],
+  "routes": {
+    "/varejo/": {
+      "baseline": {
+        "runs": [
+          {
+            "performance": 81,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 2480.018,
+            "fcpMs": 1830.0135,
+            "tbtMs": 621,
+            "cls": 0.0034,
+            "bytes": 190707,
+            "blockingRequests": 7
+          },
+          {
+            "performance": 98,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 2114.0826,
+            "fcpMs": 1807.0413,
+            "tbtMs": 54,
+            "cls": 0.0034,
+            "bytes": 190707,
+            "blockingRequests": 7
+          },
+          {
+            "performance": 98,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 2118.147,
+            "fcpMs": 1818.147,
+            "tbtMs": 2,
+            "cls": 0.001,
+            "bytes": 190707,
+            "blockingRequests": 7
+          }
+        ],
+        "median": {
+          "performance": 98,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "lcpMs": 2118.147,
+          "fcpMs": 1818.147,
+          "tbtMs": 54,
+          "cls": 0.0034,
+          "bytes": 190707,
+          "blockingRequests": 7
+        }
+      },
+      "trial": {
+        "runs": [
+          {
+            "performance": 97,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 2150.2976,
+            "fcpMs": 1960.6488,
+            "tbtMs": 0,
+            "cls": 0.0034,
+            "bytes": 189726,
+            "blockingRequests": 6
+          },
+          {
+            "performance": 81,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 2666.61,
+            "fcpMs": 1819.305,
+            "tbtMs": 577,
+            "cls": 0.0005,
+            "bytes": 189726,
+            "blockingRequests": 6
+          },
+          {
+            "performance": 97,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 2217.7504,
+            "fcpMs": 1805.8752,
+            "tbtMs": 56,
+            "cls": 0.0034,
+            "bytes": 189726,
+            "blockingRequests": 6
+          }
+        ],
+        "median": {
+          "performance": 97,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "lcpMs": 2217.7504,
+          "fcpMs": 1819.305,
+          "tbtMs": 56,
+          "cls": 0.0034,
+          "bytes": 189726,
+          "blockingRequests": 6
+        }
+      },
+      "candidate": {
+        "runs": [
+          {
+            "performance": 98,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 2118.2465,
+            "fcpMs": 1818.2464,
+            "tbtMs": 12,
+            "cls": 0.001,
+            "bytes": 189726,
+            "blockingRequests": 6
+          },
+          {
+            "performance": 97,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 2230.9382,
+            "fcpMs": 1960.4691,
+            "tbtMs": 60,
+            "cls": 0.0034,
+            "bytes": 189726,
+            "blockingRequests": 6
+          },
+          {
+            "performance": 97,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 2219.9701,
+            "fcpMs": 1808.4851,
+            "tbtMs": 53,
+            "cls": 0.0018,
+            "bytes": 189726,
+            "blockingRequests": 6
+          }
+        ],
+        "median": {
+          "performance": 97,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "lcpMs": 2219.9701,
+          "fcpMs": 1818.2464,
+          "tbtMs": 53,
+          "cls": 0.0018,
+          "bytes": 189726,
+          "blockingRequests": 6
+        }
+      }
+    },
+    "/enciclopedia/": {
+      "baseline": {
+        "runs": [
+          {
+            "performance": 98,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 2113.8472,
+            "fcpMs": 1813.8473,
+            "tbtMs": 25,
+            "cls": 0.0232,
+            "bytes": 202347,
+            "blockingRequests": 5
+          },
+          {
+            "performance": 98,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 2118.9457,
+            "fcpMs": 1818.9457,
+            "tbtMs": 49,
+            "cls": 0.0232,
+            "bytes": 202347,
+            "blockingRequests": 5
+          },
+          {
+            "performance": 98,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 2105.8531,
+            "fcpMs": 1805.8531,
+            "tbtMs": 39,
+            "cls": 0.0232,
+            "bytes": 202347,
+            "blockingRequests": 5
+          }
+        ],
+        "median": {
+          "performance": 98,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "lcpMs": 2113.8472,
+          "fcpMs": 1813.8473,
+          "tbtMs": 39,
+          "cls": 0.0232,
+          "bytes": 202347,
+          "blockingRequests": 5
+        }
+      },
+      "trial": {
+        "runs": [
+          {
+            "performance": 97,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 2266.6364,
+            "fcpMs": 1812.4773,
+            "tbtMs": 0,
+            "cls": 0.0006,
+            "bytes": 202420,
+            "blockingRequests": 5
+          },
+          {
+            "performance": 85,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 2405.4142,
+            "fcpMs": 1853.5607,
+            "tbtMs": 463.7929,
+            "cls": 0,
+            "bytes": 202420,
+            "blockingRequests": 5
+          },
+          {
+            "performance": 82,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 2553.328,
+            "fcpMs": 1984.582,
+            "tbtMs": 534.5,
+            "cls": 0,
+            "bytes": 202420,
+            "blockingRequests": 5
+          }
+        ],
+        "median": {
+          "performance": 85,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "lcpMs": 2405.4142,
+          "fcpMs": 1853.5607,
+          "tbtMs": 463.7929,
+          "cls": 0,
+          "bytes": 202420,
+          "blockingRequests": 5
+        }
+      },
+      "candidate": {
+        "runs": [
+          {
+            "performance": 90,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 2209.629,
+            "fcpMs": 1813.2217,
+            "tbtMs": 342.0,
+            "cls": 0.0232,
+            "bytes": 200358,
+            "blockingRequests": 4
+          },
+          {
+            "performance": 98,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 1966.2089,
+            "fcpMs": 1816.2089,
+            "tbtMs": 78,
+            "cls": 0,
+            "bytes": 200358,
+            "blockingRequests": 4
+          },
+          {
+            "performance": 98,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "lcpMs": 1966.6392,
+            "fcpMs": 1816.6392,
+            "tbtMs": 0,
+            "cls": 0.0232,
+            "bytes": 200358,
+            "blockingRequests": 4
+          }
+        ],
+        "median": {
+          "performance": 98,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "lcpMs": 1966.6392,
+          "fcpMs": 1816.2089,
+          "tbtMs": 78,
+          "cls": 0.0232,
+          "bytes": 200358,
+          "blockingRequests": 4
+        }
+      }
+    }
+  },
+  "lighthouseVersion": "13.0.3",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "throttling": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.5600000000002,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "screenEmulation": {
+    "mobile": true,
+    "width": 412,
+    "height": 823,
+    "deviceScaleFactor": 1.75,
+    "disabled": false
+  },
+  "candidateSha256": {
+    "varejo/index.html": "5674241e2a3e31cb976c4bcff21be33b48a507a134470c05026bb3bb6ba13474",
+    "enciclopedia/index.html": "c024671fd10e8875be8a4b48851215a2b4f348ac75c4260f0f61fcb43b96f045",
+    "enciclopedia/assets/experience-v23-8.css": "26efa31c6f59ec7600c804d1a2b15388333736902ef5cf5f490901b26e7c4db2",
+    "enciclopedia/assets/guias-editoriais.css": "bf888adb39bbbc77cd03fc7590a131f6df1e6c092ae9d60cca4abbf06df676d7"
+  },
+  "verifiedGuideInviteStyles": {
+    "widths": [
+      390,
+      1440
+    ],
+    "routes": [
+      "/enciclopedia/",
+      "/enciclopedia/substancias/tirzepatida/",
+      "/enciclopedia/substancias/somatropina-gh/"
+    ],
+    "comparison": "All computed CSS properties matched for each .lr-guide-invite element and its descendants."
+  }
+}

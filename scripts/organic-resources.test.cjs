@@ -8,16 +8,16 @@ test('updated article metadata names real resources and records the actual edit 
 
 test('release manifest and ancestry identify the reviewed candidate',()=>{
  const r=JSON.parse(fs.readFileSync(path.join(root,'release.json')));
- assert.equal(r.previous_release,'commercial-capture-20261122');
- assert.equal(r.version,'website-audit-20261203');
+ assert.equal(r.previous_release,'website-audit-20261203');
+ assert.equal(r.version,'website-release-20261203');
  assert.equal(r.release,r.version);
- assert.equal(r.manifest,'manifest-website-audit-20261203.json');
- assert.equal(r.status,'local-audit-candidate');
+ assert.equal(r.manifest,'manifest-website-release-20261203.json');
+ assert.equal(r.status,'release-candidate');
  assert.equal(r.source_reconciled,true);
  assert.equal(r.source_archive_file_count,339);
  assert.equal(r.source_archive_sha256,'1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574');
  assert.equal(r.production_deploy_at_audit,'6afe96a8a12db106eae1b9cd');
- assert.equal(r.source_base_commit,'9da1c86582fc3ccab1e2e28704483dba8e071783');
+ assert.equal(r.source_base_commit,'e412a6eccaed51681d6dd47e7f33c19e47f4fb17');
  const manifest=JSON.parse(fs.readFileSync(path.join(root,r.manifest)));
  assert.equal(manifest.version,r.version);
  assert.equal(manifest.source_base_commit,r.source_base_commit);

@@ -51,7 +51,16 @@
  track?.addEventListener('scroll',updateGallery,{passive:true});window.addEventListener('resize',updateGallery,{passive:true});
  track?.addEventListener('keydown',e=>{if(e.target!==track)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();moveGallery(e.key==='ArrowRight'?1:-1);}if(e.key==='Home'||e.key==='End'){e.preventDefault();track.scrollTo({left:e.key==='Home'?0:track.scrollWidth,behavior:'auto'});}});
  $('#brand-query')?.addEventListener('input',e=>{const q=normalize(e.target.value);let count=0;$$('.lfx-brand-tile').forEach(a=>{a.hidden=!normalize(a.dataset.search||a.dataset.brandName).includes(q);if(!a.hidden)count++;});$('#brand-results').textContent=count?`${count} marca${count===1?'':'s'} encontrada${count===1?'':'s'}.`:'Nenhuma marca encontrada.';track.scrollLeft=0;updateGallery();});
- updateGallery();
+ if (track && 'IntersectionObserver' in window) {
+  const firstView = new IntersectionObserver(entries => {
+   if (entries.some(entry => entry.isIntersecting)) {
+    updateGallery();
+    firstView.disconnect();
+   }
+  });
+  firstView.observe(track);
+ } else updateGallery();
+
 
  const panels=[
   {eyebrow:'CIÊNCIA / MOVIMENTO',heading:'FORÇA NÃO É ACASO.',copy:'Mais que séries e repetições: técnica, progressão e consistência para evoluir com inteligência.',image:'training',href:'/treino/',cta:'EXPLORAR TREINO'},
@@ -65,5 +74,18 @@
  let heroSeen=false,heroVisible=false;const measureHero=()=>{if(!heroSeen&&heroVisible&&window.LanderMeasurement?.push('hero_view',{placement:'hero'}))heroSeen=true;};
  if('IntersectionObserver' in window){new IntersectionObserver(([entry])=>{heroVisible=entry.isIntersecting;measureHero();},{threshold:.2}).observe($('#inicio'));window.addEventListener('lander:consent',measureHero);
   const animationObserver=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('lfx-in-view',e.isIntersecting)),{rootMargin:'100px'});$$('.lfx-marquee,.lfx-rox').forEach(e=>animationObserver.observe(e));}
- const updateGuide=()=>{document.body.classList.toggle('rox-ready',Boolean($('#ferramentas')&&$('#ferramentas').getBoundingClientRect().top<window.innerHeight-80));};updateGuide();window.addEventListener('scroll',updateGuide,{passive:true});window.addEventListener('resize',updateGuide,{passive:true});
+ const tools = $('#ferramentas');
+ if (tools) {
+  let frame = 0;
+  function scheduleGuideUpdate() {
+   if (frame) return;
+   frame = requestAnimationFrame(() => {
+    frame = 0;
+    document.body.classList.toggle('rox-ready', tools.getBoundingClientRect().top < innerHeight - 80);
+   });
+  }
+  if (scrollY || location.hash) scheduleGuideUpdate();
+  window.addEventListener('scroll', scheduleGuideUpdate, {passive:true});
+  window.addEventListener('resize', scheduleGuideUpdate, {passive:true});
+ }
 })();

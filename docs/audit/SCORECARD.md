@@ -31,13 +31,13 @@ As letras seguem a ordem dos quatro critérios definidos acima. Uma nota 10 indi
 | Design | A P P A | A P P A | 7.5 → 7.5 | Sete primeiras telas móveis inspecionadas. Aplicação e julgamento visual fora da amostra permanecem parciais. |
 | UX | P A A A | A A A A | 8.75 → 10 | O percurso pelo menu móvel agora permite ver e alcançar o próximo destino nas rotas exercitadas. |
 | Jornada comercial | A A A NV | A A A NV | 7.5 → 7.5 | Dois perfis, protocolo e persistência verificados em QA isolado. |
-| Responsividade | A A A NV | A A A NV | 7.5 → 7.5 | Nove larguras, interações e 106 documentos a 320 px. Um único motor executado. |
+| Responsividade | A A A NV | A A A A | 7.5 → 10 | Nove larguras e interações no Chromium. A matriz da candidata passou também no Firefox e WebKit do CI. |
 | Segurança | A P R NV | A A A NV | 3.75 → 7.5 | Validação do corpo medida em bytes e chamadas autenticadas com destino fixo. Auditoria npm passou após atualização. |
 | Acessibilidade | A R A NV | A A A NV | 5 → 7.5 | Axe e formulários passaram. Percursos críticos de teclado reprovados na base passaram após correção. |
 | Analytics | P A P NV | A A A NV | 5 → 7.5 | Revogação e versão do evento corrigidas no cliente. |
 | Infraestrutura | A A NV P | A A NV A | 6.25 → 7.5 | Existia procedimento de rollback de deploy. Agora há também rollback específico da branch e da candidata. |
 | QA | A R A P | A A A A | 6.25 → 10 | Atribuição correta de conteúdo e 404 passam a ser exigidos no smoke. Matriz de layout passou a ter comando reproduzível e etapa no CI. |
 
-**Pontuação ponderada de cobertura e aceitação: 62.38/100 → 74.00/100.**
+**Pontuação ponderada de cobertura e aceitação: 62.38/100 → 75.50/100.**
 
 Os pesos somam 100%. A pontuação não substitui os critérios obrigatórios de liberação. [Testes por suíte](TEST-RESULTS.md) · [Medições repetidas](PERFORMANCE-REPORT.md) · [Relatório técnico](TECHNICAL-AUDIT.md)

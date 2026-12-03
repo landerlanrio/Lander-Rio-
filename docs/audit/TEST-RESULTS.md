@@ -1,6 +1,6 @@
 # Resultados de validação
 
-A base é `9da1c86582fc3ccab1e2e28704483dba8e071783`. As medições da candidata são locais, com Python 3.12, Node 24, Chromium 156 e Playwright 1.58.2.
+A base é `9da1c86582fc3ccab1e2e28704483dba8e071783`. As medições da instância local foram feitas com Python 3.12, Node 24, Chromium 156 e Playwright 1.58.2.
 
 | Verificação | Base | Candidata | Evidência |
 |---|---:|---:|---|
@@ -11,7 +11,7 @@ A base é `9da1c86582fc3ccab1e2e28704483dba8e071783`. As medições da candidata
 | Jornada comercial no Chromium com PostgreSQL | 19 aprovados | 20 aprovados | [Comparativo com os serviços ativos](evidence/postgres.json) |
 | Jornada comercial no Chromium com SQLite | 19 aprovados | 20 aprovados | [Casos da candidata](evidence/commercial-browser-local.json) |
 | Matriz responsiva de sete páginas | 63 combinações | 63 combinações | [Antes](evidence/layout-before.json) · [Depois](evidence/layout-after.json) |
-| Axe a 390 e 1440 px, sete páginas | 14 execuções | 14 execuções | Matrizes acima, campo `violations` |
+| Axe local a 390 e 1440 px, sete páginas | 14 execuções | 14 execuções | Matrizes acima, campo `violations` |
 | Suítes Python selecionadas | Gates da base aprovados | 69 aprovados, 1 pulado | [Resumo das suítes](evidence/suites.json) |
 | Registro de treino após falha | 6 cenários | 6 cenários | `node scripts/test_workout_registration_retry.mjs` |
 | Consentimento e atribuição | Falha reproduzida ao retornar a uma aba | Fluxo passou com transporte interceptado | [Evidência do navegador](evidence/consent-browser.json) |
@@ -25,3 +25,7 @@ NODE_PATH=/workspace/lander-commercial-tools/node_modules LR_QA_CHROMIUM_EXECUTA
 ```
 
 Os testes dependentes da CDN, integrações hospedadas e dados de campo continuam pendentes. As diferenças de navegador e os limites das ferramentas automáticas constam no [relatório de UX](UX-RESULTS.md).
+
+## GitHub Actions
+
+O quality gate passou e o runner de homologação completou o empacotamento, a persistência em PostgreSQL, os testes comerciais e o cleanup. No mesmo job, a matriz percorreu sete rotas e nove larguras em Chromium, Firefox e WebKit, com axe em duas larguras por rota. São 189 combinações e 42 execuções de axe na candidata. O executor encerra com falha em caso de overflow, erro JavaScript não tratado, resposta inesperada ou violação automática detectada. O GitHub confirmou o upload dos artefatos; o proxy desta máquina recusou o download do ZIP. A confirmação remota vem do estado das etapas no GitHub e dos critérios de saída do código executado. [Etapas confirmadas](evidence/cross-browser.json) · [Execução e artefatos](https://github.com/landerlanrio/Lander-Rio-/actions/runs/47087108689)

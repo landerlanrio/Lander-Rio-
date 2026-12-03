@@ -1,2 +1,39 @@
 /* Restore contrast after the homepage's inherited anchor color. */
 .lfx-page a.v25-rox-handoff{color:#172211}
+
+/* Homepage logo tiles and editorial section labels. */
+.reference-rc6 .lfx-brand-tile .lfx-brand-art,
+.reference-rc6 .lfx-brand-tile[data-canvas] .lfx-brand-art {
+  background: #fff;
+  isolation: isolate;
+}
+.reference-rc6 .lfx-brand-tile::before,
+.reference-rc6 .lfx-brand-art .lfx-metallic-glint {
+  display: none;
+}
+.reference-rc6 .lfx-brand-art img {
+  object-fit: contain;
+  filter: none;
+  mix-blend-mode: normal;
+}
+.reference-rc6 .lfx-brand-tile .lfx-brand-count {
+  color: #504b44;
+  text-shadow: none;
+}
+.ba-eyebrow {
+  font: 11px/1.6 'DM Mono', monospace;
+  letter-spacing: 1.3px;
+  margin: 0 0 24px;
+  color: var(--ba-soft);
+}
+.ba-eyebrow span {
+  margin-left: 20px;
+  color: var(--ba-lime);
+}
+@media (max-width: 600px) {
+  .ba-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+  }
+}

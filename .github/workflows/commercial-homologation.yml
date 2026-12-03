@@ -41,8 +41,9 @@ jobs:
           mkdir -p "$task_tools"
           cp scripts/commercial-homologation-tools/package.json scripts/commercial-homologation-tools/package-lock.json "$task_tools/"
           npm ci --prefix "$task_tools" --no-audit --no-fund
+          npm audit --prefix "$task_tools" --audit-level=high
           printf 'NODE_PATH=%s/node_modules\n' "$task_tools" >> "$GITHUB_ENV"
-          node "$task_tools/node_modules/playwright/cli.js" install --with-deps chromium
+          node "$task_tools/node_modules/playwright/cli.js" install --with-deps chromium firefox webkit
       - name: Verify site integrity and existing contracts
         shell: bash
         run: |
@@ -80,6 +81,11 @@ jobs:
         run: |
           set -euo pipefail
           node commercial-capture/browser-qa.cjs
+      - name: Check responsive layout and accessibility on representative routes
+        run: |
+          for engine in chromium firefox webkit; do
+            node scripts/qa/audit-layout.cjs "$RUNNER_TEMP/lander-remote/browser/layout/$engine" "$engine"
+          done
       - name: Stop only this isolated fixture
         if: always()
         shell: bash

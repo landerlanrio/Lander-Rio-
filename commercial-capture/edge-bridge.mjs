@@ -1,3 +1,4 @@
+import {CaptureError,readJsonBody} from './core.mjs';
 import {STAGING_PROJECT_URL,STAGING_ALLOWED_ORIGIN,STAGING_CAPTURE_VERSION} from './staging-edge.mjs';
 import {PRODUCTION_PROJECT_URL,PRODUCTION_ALLOWED_ORIGINS,PRODUCTION_CAPTURE_VERSION} from './production-edge.mjs';
 const targets={
@@ -13,11 +14,9 @@ export function createEdgeBridge(config){
   if(!target)return response({ok:false,error:'temporarily_unavailable'},503);
   if(request.method!=='POST')return response({ok:false,error:'method_not_allowed'},405);
   if(!target.origins.includes(request.headers.get('origin')))return response({ok:false,error:'origin_not_allowed'},403);
-  if(!request.headers.get('content-type')?.startsWith('application/json'))return response({ok:false,error:'invalid_content_type'},415);
   try{
-   if(Number(request.headers.get('content-length'))>8192)return response({ok:false,error:'payload_too_large'},413);
-   const body=await request.text();if(body.length>8192)return response({ok:false,error:'payload_too_large'},413);
-   const result=await(config.fetchImpl||fetch)(config.endpoint,{method:'POST',headers:{origin:request.headers.get('origin'),'content-type':'application/json',apikey:config.key,Authorization:'Bearer '+config.key},body,signal:AbortSignal.timeout(8000)});
+   const body = await readJsonBody(request);
+   const result=await(config.fetchImpl||fetch)(config.endpoint,{method:'POST',headers:{origin:request.headers.get('origin'),'content-type':'application/json',apikey:config.key,Authorization:'Bearer '+config.key},body,redirect:'error',signal:AbortSignal.timeout(8000)});
    const value=await result.json();
    if(result.ok){
     if(![200,201].includes(result.status)||value?.ok!==true||value.saved!==true||!/^LR-[A-F0-9]{32}$/.test(value.receipt||''))throw Error('invalid_ack');
@@ -26,7 +25,10 @@ export function createEdgeBridge(config){
    if(![400,403,409,413,415,429,503].includes(result.status)||!errors.has(value?.error))throw Error('invalid_remote_error');
    const retry=result.status===429?{'retry-after':String(Math.max(1,Math.min(60,Number(result.headers.get('retry-after'))||60)))}:{};
    return response({ok:false,error:value.error},result.status,retry);
-  }catch{return response({ok:false,error:'temporarily_unavailable'},503);}
+  }catch(error){
+   if(error instanceof CaptureError)return response({ok:false,error:error.code},error.status);
+   return response({ok:false,error:'temporarily_unavailable'},503);
+  }
  };
 }
 export function createEdgeHealth(config){
@@ -35,7 +37,7 @@ export function createEdgeHealth(config){
   if(!target)return response({ok:false,error:'temporarily_unavailable'},503);
   if(request.method!=='GET')return response({ok:false,error:'method_not_allowed'},405);
   try{
-   const result=await(config.fetchImpl||fetch)(config.endpoint+'/health',{headers:{origin:config.origin,apikey:config.key,Authorization:'Bearer '+config.key},signal:AbortSignal.timeout(8000)});
+   const result=await(config.fetchImpl||fetch)(config.endpoint+'/health',{headers:{origin:config.origin,apikey:config.key,Authorization:'Bearer '+config.key},redirect:'error',signal:AbortSignal.timeout(8000)});
    const value=await result.json();
    if(!result.ok||value.environment!==(config.environment||'isolated-staging')||value.supabase_project_id!==target.project||value.storage_ready!==true||value.crm_sync_enabled!==false||value.outbound_enabled!==false||value.version!==target.version)throw Error('invalid_health');
    return response({environment:config.environment||'isolated-staging',supabase_project_id:value.supabase_project_id,storage_ready:true,crm_sync_enabled:false,outbound_enabled:false,capture_path:'/api/commercial/lead',version:target.version},200);

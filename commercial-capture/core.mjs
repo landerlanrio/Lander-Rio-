@@ -1,5 +1,36 @@
 import { createHash } from 'node:crypto';
 export class CaptureError extends Error { constructor(code,status=400){super(code);this.code=code;this.status=status;} }
+
+const maxPayloadBytes = 8192;
+
+export async function readJsonBody(request) {
+ const mediaType = request.headers.get('content-type')?.split(';', 1)[0].trim().toLowerCase();
+ if (mediaType !== 'application/json') throw new CaptureError('invalid_content_type', 415);
+ if (Number(request.headers.get('content-length')) > maxPayloadBytes) {
+  throw new CaptureError('payload_too_large', 413);
+ }
+ if (!request.body) return '';
+
+ const reader = request.body.getReader();
+ const decoder = new TextDecoder();
+ let bytes = 0;
+ let text = '';
+ try {
+  while (true) {
+   const {value, done} = await reader.read();
+   if (done) return text + decoder.decode();
+   bytes += value.byteLength;
+   if (bytes > maxPayloadBytes) {
+    void reader.cancel().catch(() => {});
+    throw new CaptureError('payload_too_large', 413);
+   }
+   text += decoder.decode(value, {stream: true});
+  }
+ } finally {
+  reader.releaseLock();
+ }
+}
+
 const profiles=new Set(['varejo','atacado']);
 const intents=new Set(['consulta','orcamento','envio','suporte']);
 const allowedPaths=new Set(['/','/varejo/','/atacado/','/contato/','/marcas/']);
@@ -34,10 +65,8 @@ export function createCaptureHandler({store,allowedOrigins=['https://landerrio.c
   if(request.method!=='POST')return reply({ok:false,error:'method_not_allowed'},405);
   const origin=request.headers.get('origin');
   if(!origin||!allowedOrigins.includes(origin))return reply({ok:false,error:'origin_not_allowed'},403);
-  if(!request.headers.get('content-type')?.startsWith('application/json'))return reply({ok:false,error:'invalid_content_type'},415);
   try{
-   if(Number(request.headers.get('content-length'))>8192)throw new CaptureError('payload_too_large',413);
-   const text=await request.text();if(text.length>8192)throw new CaptureError('payload_too_large',413);
+   const text = await readJsonBody(request);
    let data;try{data=JSON.parse(text);}catch{throw new CaptureError('invalid_json');}
    const record=normalize(data),saved=await store.save(record);
    if(saved?.saved!==true||!/^LR-[A-F0-9]{32}$/.test(saved.receipt||''))throw Error('invalid_store_ack');

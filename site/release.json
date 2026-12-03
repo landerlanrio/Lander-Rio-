@@ -1,14 +1,14 @@
 {
-  "release": "commercial-capture-20261122",
-  "version": "commercial-capture-20261122",
-  "prepared_on": "2026-11-22",
+  "release": "website-audit-20261203",
+  "version": "website-audit-20261203",
+  "prepared_on": "2026-12-03",
   "site_id": "1632727b-a57d-4edb-85f7-9fc99bc98842",
   "base_package": "LANDER_RIO_RC10_SITE_DEPLOY.zip",
   "required_workout_endpoint_version": "1.1.0-contact-only-20261106",
-  "release_note": "Hero com acesso a Varejo e Revendedores. A solicitação gera protocolo após a gravação durável e permanece disponível para recuperação.",
+  "release_note": "Revisão técnica da experiência móvel, captação comercial, privacidade e integridade do site.",
   "integrated_module": "enciclopedia-bodybuilding-v1-2026-11-09",
-  "status": "validated-hosted-release-candidate",
-  "manifest": "manifest-commercial-capture-20261122.json",
+  "status": "local-audit-candidate",
+  "manifest": "manifest-website-audit-20261203.json",
   "enciclopedia_release": "v23.8",
   "enciclopedia_status": "pre-publicação; revisão científica externa pendente",
   "production_deploy_at_audit": "6afe96a8a12db106eae1b9cd",
@@ -16,13 +16,13 @@
     "rox_local": "offline-rules-preserved",
     "external_ai": "no-new-activation",
     "crm_write": "disabled; manual recovery tested with simulated CRM",
-    "commercial_capture": "NetlifyQA-Supabase-hosted receipts and authenticated SQL verified"
+    "commercial_capture": "Verificada em infraestrutura isolada; homologação hospedada desta revisão pendente."
   },
   "visual_provenance": "Hero: imagens selecionadas pelo usuário, preservadas desde RC2. Logos: 14 arquivos recebidos e selecionados em 13/11/2026, WebP proporcional, sem recriação, retoque ou remoção de fundo. Ver docs/LOGOS_RC5_ASSETS.json. A seleção não comprova vínculo oficial com fabricantes.",
-  "source_branch": "fix/commercial-capture-20261122",
+  "source_branch": "audit/website-engineering-2026",
   "recovered_base": "LANDER_RIO_TITAN_RC2_FONTE.zip",
-  "previous_candidate_commit": "e69940243ce4debe8cc3feec2ebbd2a656815adb",
-  "source_base_commit": "79cb510247b594d22c46005e9d9d22afc126197b",
+  "previous_candidate_commit": "9da1c86582fc3ccab1e2e28704483dba8e071783",
+  "source_base_commit": "9da1c86582fc3ccab1e2e28704483dba8e071783",
   "indexability_held_routes": [
     "/enciclopedia/substancias/anastrozol/",
     "/enciclopedia/substancias/boldenona/",
@@ -64,7 +64,7 @@
     "/marcas/synedica/",
     "/marcas/alpha-laboratory/"
   ],
-  "revision": "measurement-attribution-1",
+  "revision": "website-audit-1",
   "previous_release_changes": [
     "GA4 e CSP reconciliados com os arquivos publicados em 14/11; nenhuma ativação nova.",
     "Teste da Hero utiliza fixture RC9 com hash, permitindo verificar pacotes sem histórico Git.",
@@ -108,7 +108,7 @@
     "Metadados, breadcrumbs visíveis e JSON-LD alinhados ao conteúdo.",
     "Auditoria GSC/GA4, mapa de palavras-chave e evidências mantidos fora da pasta publicada."
   ],
-  "previous_release": "digital-flagship-2026-rc14.1",
+  "previous_release": "commercial-capture-20261122",
   "source_reconciled": true,
   "source_reconciliation": "Official Netlify deploy ZIP downloaded and compared byte-for-byte; all339original paths preserved. Netlify Forms preprocessing attributes restored in source.",
   "publication_gates": [
@@ -119,5 +119,5 @@
   "source_archive_sha256": "1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574",
   "source_archive_file_count": 339,
   "publication_evidence": "O mesmo artefato pode ser usado em testes e em produção. Consulte o deploy ativo do domínio no Netlify para verificar publicação e origem.",
-  "validation_scope": "O status de homologação hospedada refere-se à versão comercial preparada em 22/11/2026. A revisão de auditoria de 24/11/2026 tem validação local e exige nova homologação antes da publicação."
+  "validation_scope": "Candidata de auditoria local de dezembro. A homologação hospedada de novembro pertence à versão anterior."
 }

@@ -1,0 +1,82 @@
+{
+  "baseline": {
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "high": 1,
+        "critical": 1,
+        "total": 3
+      },
+      "dependencies": {
+        "prod": 320,
+        "dev": 0,
+        "optional": 28,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 347
+      }
+    },
+    "packages": {
+      "cross-spawn": {
+        "severity": "critical",
+        "advisories": [
+          "https://github.com/advisories/GHSA-ghv9-86vm-4v8m"
+        ]
+      },
+      "glob": {
+        "severity": "moderate",
+        "advisories": [
+          "https://github.com/advisories/GHSA-qxr8-q827-836c"
+        ]
+      },
+      "tar": {
+        "severity": "high",
+        "advisories": [
+          "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
+          "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4",
+          "https://github.com/advisories/GHSA-jmj2-9c5q-vw73",
+          "https://github.com/advisories/GHSA-hqgx-p3r3-2cfg",
+          "https://github.com/advisories/GHSA-gvrf-jx37-rjv5",
+          "https://github.com/advisories/GHSA-6wwr-g865-f46r",
+          "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6",
+          "https://github.com/advisories/GHSA-3wwj-8j6r-q339",
+          "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
+          "https://github.com/advisories/GHSA-wpwg-r92p-fjjh",
+          "https://github.com/advisories/GHSA-rgjp-p5j7-w36x",
+          "https://github.com/advisories/GHSA-qv2w-fc3h-pm27",
+          "https://github.com/advisories/GHSA-p96f-8xj2-g85p",
+          "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m",
+          "https://github.com/advisories/GHSA-ffhw-4r4q-5cwv",
+          "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
+          "https://github.com/advisories/GHSA-72fp-85cc-g945",
+          "https://github.com/advisories/GHSA-ph3c-p786-j4rp",
+          "https://github.com/advisories/GHSA-xm6h-2993-3ch9",
+          "https://github.com/advisories/GHSA-9hmx-4f52-v64x"
+        ]
+      }
+    }
+  },
+  "candidate": {
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 316,
+        "dev": 0,
+        "optional": 28,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 343
+      }
+    },
+    "packages": {}
+  }
+}

@@ -1,0 +1,644 @@
+{
+  "width": 320,
+  "height": 568,
+  "browser": "156.0.8078.79",
+  "rows": [
+    {
+      "route": "/404.html",
+      "http": 200,
+      "overflow": 0,
+      "title": "Página não encontrada | LANDER RIO"
+    },
+    {
+      "route": "/atacado/",
+      "http": 200,
+      "overflow": 0,
+      "title": "LANDER RIO | Atacado para revendedores"
+    },
+    {
+      "route": "/autenticidade/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Canais e verificação | LANDER RIO"
+    },
+    {
+      "route": "/business-desk/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Atendimento para negócios | LANDER RIO"
+    },
+    {
+      "route": "/business-desk/recebido/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Acompanhar solicitação | LANDER RIO"
+    },
+    {
+      "route": "/contato/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Contato oficial e WhatsApp | LANDER RIO"
+    },
+    {
+      "route": "/conteudos/academia-lotada-organizar-treino/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Academia lotada: plano B para o treino | LANDER RIO"
+    },
+    {
+      "route": "/conteudos/acompanhar-progresso-treino/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Como acompanhar seu progresso no treino | LANDER RIO"
+    },
+    {
+      "route": "/conteudos/alimento-cru-cozido-registro/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Alimento cru ou cozido: como registrar | LANDER RIO"
+    },
+    {
+      "route": "/conteudos/atacado-rio-como-avaliar-fornecedor/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Como avaliar informações de fornecedor | LANDER RIO"
+    },
+    {
+      "route": "/conteudos/como-consultar-disponibilidade-marcas/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Como preparar uma consulta de atendimento | LANDER RIO"
+    },
+    {
+      "route": "/conteudos/como-ler-ficha-treino/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Como ler uma ficha de treino de musculação | LANDER RIO"
+    },
+    {
+      "route": "/conteudos/como-organizar-semana-treino/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Como organizar sua semana de treino | LANDER RIO"
+    },
+    {
+      "route": "/conteudos/como-verificar-procedencia-canais-oficiais/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Como conferir procedência e canais | LANDER RIO"
+    },
+    {
+      "route": "/conteudos/descanso-entre-series-hipertrofia/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Descanso entre séries e hipertrofia | LANDER RIO"
+    },
+    {
+      "route": "/conteudos/diario-de-treino-como-registrar/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Diário de treino: modelo e planilha grátis | LANDER RIO"
+    },
+    {
+      "route": "/conteudos/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Guias de treino e alimentação | LANDER RIO"
+    },
+    {
+      "route": "/conteudos/peptideos-o-que-sao/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Peptídeos: o que são e como ler estudos | LANDER RIO"
+    },
+    {
+      "route": "/conteudos/planejar-compras-refeicoes-semana/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Lista de compras semanal: modelo grátis | LANDER RIO"
+    },
+    {
+      "route": "/conteudos/rir-o-que-significa/",
+      "http": 200,
+      "overflow": 0,
+      "title": "RIR: repetições em reserva no treino | LANDER RIO"
+    },
+    {
+      "route": "/dieta/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Planejador alimentar gratuito | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/cadernos/alavancas-no-agachamento/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Por que a mesma barra muda de exigência? | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/cadernos/carboidrato-e-sessao-de-forca/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Carboidrato e desempenho na musculação | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/cadernos/confiabilidade-do-teste-de-forca/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Quanto pode variar um teste de força? | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/cadernos/forca-e-longevidade/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Treino de força e longevidade: evidências | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/cadernos/hipertrofia-regional/",
+      "http": 200,
+      "overflow": 0,
+      "title": "O quadríceps cresce por igual? | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/cadernos/imc-e-composicao-corporal/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Mesmo IMC, composição diferente? | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/cadernos/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Cadernos de performance | Enciclopédia LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/cadernos/pausas-no-tempo-sentado/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Pausas no tempo sentado: o que muda? | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/cadernos/percepcao-de-recuperacao/",
+      "http": 200,
+      "overflow": 0,
+      "title": "O que um relato de fadiga acrescenta ao treino? | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/cadernos/relogio-e-calorias/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Relógios e calorias: qual a precisão? | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/cadernos/retorno-ao-esporte/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Voltar a treinar ou competir? | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/cadernos/sono-em-viagem/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Toda viagem cansativa provoca jet lag? | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/cadernos/unidades-motoras/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Sistema nervoso e ganho de força | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/guias/endocrino/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Hormônios e evidência | Enciclopédia LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/guias/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Índices do acervo | Enciclopédia LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/guias/nutricao/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Nutrição e composição corporal | Enciclopédia LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/guias/recuperacao/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Recuperação e medidas | Enciclopédia LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/guias/treino/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Treino e hipertrofia | Enciclopédia LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Enciclopédia do Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/metodologia/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Como avaliamos as evidências | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/anastrozol/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Anastrozol no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/boldenona/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Boldenona no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/clenbuterol/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Clenbuterol no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/clomifeno/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Clomifeno no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/drostanolona/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Drostanolona no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/estanozolol-injetavel/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Estanozolol — injetável no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/estanozolol-oral/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Estanozolol — oral no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/fluoximesterona/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Fluoximesterona no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/ghrp-6/",
+      "http": 200,
+      "overflow": 0,
+      "title": "GHRP-6 no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/hcg/",
+      "http": 200,
+      "overflow": 0,
+      "title": "hCG no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/igf-1/",
+      "http": 200,
+      "overflow": 0,
+      "title": "IGF-1 (mecasermina) no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/insulina/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Insulina no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/ipamorelina/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Ipamorelina no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/letrozol/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Letrozol no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/levotiroxina-t4/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Levotiroxina (T4) no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/liotironina-t3/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Liotironina (T3) no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/mesterolona/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Mesterolona no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/metandienona/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Metandienona no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/metenolona-injetavel/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Metenolona — injetável no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/nandrolona/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Nandrolona no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/oxandrolona/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Oxandrolona no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/oximetolona/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Oximetolona no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/retatrutida/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Retatrutida no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/somatropina-gh/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Somatropina (GH): mecanismo e riscos | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/tamoxifeno/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Tamoxifeno no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/testosterona-cipionato/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Testosterona — cipionato no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/testosterona-enantato/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Testosterona — enantato no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/testosterona-mistura-esteres/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Testosterona: mistura de ésteres | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/testosterona-propionato/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Testosterona — propionato no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/testosterona-suspensao/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Testosterona — suspensão no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/testosterona-undecanoato-oral/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Testosterona — undecanoato oral no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/tirzepatida/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Tirzepatida no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/trembolona-acetato/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Trembolona — acetato no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/trembolona-enantato/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Trembolona — enantato no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/enciclopedia/substancias/turinabol/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Turinabol no Bodybuilding | LANDER RIO"
+    },
+    {
+      "route": "/entregas/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Entregas e relatos de recebimento | LANDER RIO"
+    },
+    {
+      "route": "/equipe/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Equipe e responsabilidade | LANDER RIO"
+    },
+    {
+      "route": "/ferramentas/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Ferramentas de treino e alimentação grátis | LANDER RIO"
+    },
+    {
+      "route": "/",
+      "http": 200,
+      "overflow": 0,
+      "title": "LANDER RIO | Atacado, Varejo e Performance Culture"
+    },
+    {
+      "route": "/marcas/alpha-laboratory/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Alpha Laboratory | Referência informativa — LANDER RIO"
+    },
+    {
+      "route": "/marcas/alpha-x-prime/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Alpha X Prime: marca, linhas e informações | LANDER RIO"
+    },
+    {
+      "route": "/marcas/cooper-pharma/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Cooper Pharma: marca, linhas e informações | LANDER RIO"
+    },
+    {
+      "route": "/marcas/eminence-labs/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Eminence Labs: marca, linhas e informações | LANDER RIO"
+    },
+    {
+      "route": "/marcas/eticos/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Éticos: marca, linhas e informações | LANDER RIO"
+    },
+    {
+      "route": "/marcas/geniqs-pharma/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Geniqs Pharma: marca, linhas e informações | LANDER RIO"
+    },
+    {
+      "route": "/marcas/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Universo de Marcas: linhas e informações | LANDER RIO"
+    },
+    {
+      "route": "/marcas/indufar/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Indufar: consulta de lote e canais oficiais | LANDER RIO"
+    },
+    {
+      "route": "/marcas/landerlan-gold/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Landerlan Gold: linha, catálogo e dúvidas | LANDER RIO"
+    },
+    {
+      "route": "/marcas/landerlan/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Landerlan: Diamond, Gold e composição | LANDER RIO"
+    },
+    {
+      "route": "/marcas/life-peptideos/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Life Peptídeos: marca, linhas e informações | LANDER RIO"
+    },
+    {
+      "route": "/marcas/muscle-labs-india/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Muscle Labs India: marca, linhas e informações | LANDER RIO"
+    },
+    {
+      "route": "/marcas/oxygen-kw-pharma/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Oxygen KW Pharma: marca, linhas e informações | LANDER RIO"
+    },
+    {
+      "route": "/marcas/quimfa/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Quimfa: marca, linhas e informações | LANDER RIO"
+    },
+    {
+      "route": "/marcas/synedica/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Synedica: marca, linhas e informações | LANDER RIO"
+    },
+    {
+      "route": "/marcas/topharma/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Topharma: marca, linhas e informações | LANDER RIO"
+    },
+    {
+      "route": "/marcas/zphc/",
+      "http": 200,
+      "overflow": 0,
+      "title": "ZPHC: marca, linhas e informações | LANDER RIO"
+    },
+    {
+      "route": "/perguntas-frequentes/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Dúvidas sobre atendimento | LANDER RIO"
+    },
+    {
+      "route": "/politica-editorial/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Política editorial e correções | LANDER RIO"
+    },
+    {
+      "route": "/privacidade.html",
+      "http": 200,
+      "overflow": 0,
+      "title": "Privacidade | LANDER RIO"
+    },
+    {
+      "route": "/radar-performance/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Radar Performance: ciência do treino sem ruído | LANDER RIO"
+    },
+    {
+      "route": "/radar-performance/recebido/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Interesse registrado | LANDER RIO Radar"
+    },
+    {
+      "route": "/sobre/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Sobre a LANDER RIO | Performance Culture"
+    },
+    {
+      "route": "/termos.html",
+      "http": 200,
+      "overflow": 0,
+      "title": "Termos de uso | LANDER RIO"
+    },
+    {
+      "route": "/treino/",
+      "http": 200,
+      "overflow": 0,
+      "title": "Ficha de treino grátis de musculação | LANDER RIO"
+    },
+    {
+      "route": "/varejo/",
+      "http": 200,
+      "overflow": 0,
+      "title": "LANDER RIO | Atendimento no varejo"
+    }
+  ],
+  "errors": []
+}

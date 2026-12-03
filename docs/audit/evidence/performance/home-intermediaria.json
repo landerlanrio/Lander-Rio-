@@ -1,0 +1,258 @@
+[
+  {
+    "run": "home-1.json",
+    "fetchTime": "2026-12-03T10:21:38.477Z",
+    "performance": 74.0,
+    "cls": 0.1209886501760191,
+    "shift": {
+      "type": "list",
+      "items": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "node",
+              "valueType": "node",
+              "subItemsHeading": {
+                "key": "extra"
+              },
+              "label": "Element"
+            },
+            {
+              "key": "score",
+              "valueType": "numeric",
+              "subItemsHeading": {
+                "key": "cause",
+                "valueType": "text"
+              },
+              "granularity": 0.001,
+              "label": "Layout shift score"
+            }
+          ],
+          "items": [
+            {
+              "node": {
+                "type": "text",
+                "value": "Total"
+              },
+              "score": 0.1209886501760191
+            },
+            {
+              "node": {
+                "type": "node",
+                "lhId": "page-6-H1",
+                "path": "1,HTML,1,BODY,1,DIV,0,MAIN,0,SECTION,5,DIV,1,H1",
+                "selector": "main#conteudo > section#inicio > div.lfx-hero-content > h1#hero-title",
+                "boundingRect": {
+                  "top": 208,
+                  "bottom": 401,
+                  "left": 23,
+                  "right": 389,
+                  "width": 366,
+                  "height": 193
+                },
+                "snippet": "<h1 id=\"hero-title\">",
+                "nodeLabel": "O LIMITE\nÉ SÓ O\nINÍCIO."
+              },
+              "score": 0.1209886501760191,
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "extra": {
+                      "type": "url",
+                      "value": "http://127.0.0.1:3332/assets/fonts-rc6/b0ae3e89a7d3ef2b.woff2"
+                    },
+                    "cause": "Web font"
+                  },
+                  {
+                    "extra": {
+                      "type": "url",
+                      "value": "http://127.0.0.1:3332/assets/fonts-rc6/376427b5322148d8.woff2"
+                    },
+                    "cause": "Web font"
+                  },
+                  {
+                    "extra": {
+                      "type": "url",
+                      "value": "http://127.0.0.1:3332/assets/fonts-rc6/c97fcd822f825e9e.woff2"
+                    },
+                    "cause": "Web font"
+                  },
+                  {
+                    "extra": {
+                      "type": "url",
+                      "value": "http://127.0.0.1:3332/assets/fonts-rc6/b79a2ea7a38f33fd.woff2"
+                    },
+                    "cause": "Web font"
+                  },
+                  {
+                    "extra": {
+                      "type": "url",
+                      "value": "http://127.0.0.1:3332/assets/fonts-rc6/dd60d0861a3efd54.woff2"
+                    },
+                    "cause": "Web font"
+                  },
+                  {
+                    "extra": {
+                      "type": "url",
+                      "value": "http://127.0.0.1:3332/assets/fonts-rc6/2a8e7f713ee79fbc.woff2"
+                    },
+                    "cause": "Web font"
+                  },
+                  {
+                    "extra": {
+                      "type": "url",
+                      "value": "http://127.0.0.1:3332/assets/fonts-rc6/b00c1f73ddaa9d43.woff2"
+                    },
+                    "cause": "Web font"
+                  },
+                  {
+                    "extra": {
+                      "type": "url",
+                      "value": "http://127.0.0.1:3332/assets/fonts-rc6/b60ffb0ee2b4e09d.woff2"
+                    },
+                    "cause": "Web font"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "run": "home-2.json",
+    "fetchTime": "2026-12-03T10:22:19.806Z",
+    "performance": 78.0,
+    "cls": 0,
+    "shift": {
+      "type": "list",
+      "items": []
+    }
+  },
+  {
+    "run": "home-3.json",
+    "fetchTime": "2026-12-03T10:23:03.600Z",
+    "performance": 74.0,
+    "cls": 0.1209886501760191,
+    "shift": {
+      "type": "list",
+      "items": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "node",
+              "valueType": "node",
+              "subItemsHeading": {
+                "key": "extra"
+              },
+              "label": "Element"
+            },
+            {
+              "key": "score",
+              "valueType": "numeric",
+              "subItemsHeading": {
+                "key": "cause",
+                "valueType": "text"
+              },
+              "granularity": 0.001,
+              "label": "Layout shift score"
+            }
+          ],
+          "items": [
+            {
+              "node": {
+                "type": "text",
+                "value": "Total"
+              },
+              "score": 0.1209886501760191
+            },
+            {
+              "node": {
+                "type": "node",
+                "lhId": "page-6-H1",
+                "path": "1,HTML,1,BODY,1,DIV,0,MAIN,0,SECTION,5,DIV,1,H1",
+                "selector": "main#conteudo > section#inicio > div.lfx-hero-content > h1#hero-title",
+                "boundingRect": {
+                  "top": 208,
+                  "bottom": 401,
+                  "left": 23,
+                  "right": 389,
+                  "width": 366,
+                  "height": 193
+                },
+                "snippet": "<h1 id=\"hero-title\">",
+                "nodeLabel": "O LIMITE\nÉ SÓ O\nINÍCIO."
+              },
+              "score": 0.1209886501760191,
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "extra": {
+                      "type": "url",
+                      "value": "http://127.0.0.1:3332/assets/fonts-rc6/b0ae3e89a7d3ef2b.woff2"
+                    },
+                    "cause": "Web font"
+                  },
+                  {
+                    "extra": {
+                      "type": "url",
+                      "value": "http://127.0.0.1:3332/assets/fonts-rc6/376427b5322148d8.woff2"
+                    },
+                    "cause": "Web font"
+                  },
+                  {
+                    "extra": {
+                      "type": "url",
+                      "value": "http://127.0.0.1:3332/assets/fonts-rc6/c97fcd822f825e9e.woff2"
+                    },
+                    "cause": "Web font"
+                  },
+                  {
+                    "extra": {
+                      "type": "url",
+                      "value": "http://127.0.0.1:3332/assets/fonts-rc6/b79a2ea7a38f33fd.woff2"
+                    },
+                    "cause": "Web font"
+                  },
+                  {
+                    "extra": {
+                      "type": "url",
+                      "value": "http://127.0.0.1:3332/assets/fonts-rc6/dd60d0861a3efd54.woff2"
+                    },
+                    "cause": "Web font"
+                  },
+                  {
+                    "extra": {
+                      "type": "url",
+                      "value": "http://127.0.0.1:3332/assets/fonts-rc6/2a8e7f713ee79fbc.woff2"
+                    },
+                    "cause": "Web font"
+                  },
+                  {
+                    "extra": {
+                      "type": "url",
+                      "value": "http://127.0.0.1:3332/assets/fonts-rc6/b00c1f73ddaa9d43.woff2"
+                    },
+                    "cause": "Web font"
+                  },
+                  {
+                    "extra": {
+                      "type": "url",
+                      "value": "http://127.0.0.1:3332/assets/fonts-rc6/b60ffb0ee2b4e09d.woff2"
+                    },
+                    "cause": "Web font"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

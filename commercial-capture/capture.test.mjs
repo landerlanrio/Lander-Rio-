@@ -76,3 +76,16 @@ test('actual Netlify function fails closed without env and calls configured RPC 
   assert.equal(config.path,'/api/commercial/lead');assert.equal(config.rateLimit.windowLimit,10);
  }finally{globalThis.Netlify=oldNetlify;globalThis.fetch=oldFetch;}
 });
+
+test('capture JSON limit counts UTF-8 bytes and accepts media type parameters', async () => {
+ const {readJsonBody} = await import('./core.mjs');
+ const request = (body, mediaType) => new Request('https://example.test/', {
+  method: 'POST',
+  headers: {'content-type': mediaType},
+  body
+ });
+ const atLimit = 'é'.repeat(4096);
+ assert.equal(await readJsonBody(request(atLimit, 'Application/JSON; charset=UTF-8')), atLimit);
+ await assert.rejects(readJsonBody(request(atLimit + 'a', 'application/json')), {status: 413});
+ await assert.rejects(readJsonBody(request('{}', 'application/json-seq')), {status: 415});
+});

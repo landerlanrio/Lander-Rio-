@@ -1,0 +1,673 @@
+{
+  "status": "PASS",
+  "route_count": 111,
+  "missing_route_status": 404,
+  "routes": [
+    {
+      "path": "/404.html",
+      "status": 200,
+      "bytes": 5281,
+      "passed": true
+    },
+    {
+      "path": "/atacado/",
+      "status": 200,
+      "bytes": 17129,
+      "passed": true
+    },
+    {
+      "path": "/autenticidade/",
+      "status": 200,
+      "bytes": 6282,
+      "passed": true
+    },
+    {
+      "path": "/business-desk/",
+      "status": 200,
+      "bytes": 10480,
+      "passed": true
+    },
+    {
+      "path": "/business-desk/recebido/",
+      "status": 200,
+      "bytes": 6370,
+      "passed": true
+    },
+    {
+      "path": "/contato/",
+      "status": 200,
+      "bytes": 13416,
+      "passed": true
+    },
+    {
+      "path": "/conteudos/academia-lotada-organizar-treino/",
+      "status": 200,
+      "bytes": 9477,
+      "passed": true
+    },
+    {
+      "path": "/conteudos/acompanhar-progresso-treino/",
+      "status": 200,
+      "bytes": 9375,
+      "passed": true
+    },
+    {
+      "path": "/conteudos/alimento-cru-cozido-registro/",
+      "status": 200,
+      "bytes": 9551,
+      "passed": true
+    },
+    {
+      "path": "/conteudos/atacado-rio-como-avaliar-fornecedor/",
+      "status": 200,
+      "bytes": 10953,
+      "passed": true
+    },
+    {
+      "path": "/conteudos/como-consultar-disponibilidade-marcas/",
+      "status": 200,
+      "bytes": 10643,
+      "passed": true
+    },
+    {
+      "path": "/conteudos/como-ler-ficha-treino/",
+      "status": 200,
+      "bytes": 9703,
+      "passed": true
+    },
+    {
+      "path": "/conteudos/como-organizar-semana-treino/",
+      "status": 200,
+      "bytes": 10037,
+      "passed": true
+    },
+    {
+      "path": "/conteudos/como-verificar-procedencia-canais-oficiais/",
+      "status": 200,
+      "bytes": 13971,
+      "passed": true
+    },
+    {
+      "path": "/conteudos/descanso-entre-series-hipertrofia/",
+      "status": 200,
+      "bytes": 11728,
+      "passed": true
+    },
+    {
+      "path": "/conteudos/diario-de-treino-como-registrar/",
+      "status": 200,
+      "bytes": 13334,
+      "passed": true
+    },
+    {
+      "path": "/conteudos/",
+      "status": 200,
+      "bytes": 12572,
+      "passed": true
+    },
+    {
+      "path": "/conteudos/peptideos-o-que-sao/",
+      "status": 200,
+      "bytes": 15263,
+      "passed": true
+    },
+    {
+      "path": "/conteudos/planejar-compras-refeicoes-semana/",
+      "status": 200,
+      "bytes": 12707,
+      "passed": true
+    },
+    {
+      "path": "/conteudos/rir-o-que-significa/",
+      "status": 200,
+      "bytes": 9721,
+      "passed": true
+    },
+    {
+      "path": "/dieta/",
+      "status": 200,
+      "bytes": 26317,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/cadernos/alavancas-no-agachamento/",
+      "status": 200,
+      "bytes": 6723,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/cadernos/carboidrato-e-sessao-de-forca/",
+      "status": 200,
+      "bytes": 6482,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/cadernos/confiabilidade-do-teste-de-forca/",
+      "status": 200,
+      "bytes": 6449,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/cadernos/forca-e-longevidade/",
+      "status": 200,
+      "bytes": 6528,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/cadernos/hipertrofia-regional/",
+      "status": 200,
+      "bytes": 6294,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/cadernos/imc-e-composicao-corporal/",
+      "status": 200,
+      "bytes": 6577,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/cadernos/",
+      "status": 200,
+      "bytes": 10752,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/cadernos/pausas-no-tempo-sentado/",
+      "status": 200,
+      "bytes": 6548,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/cadernos/percepcao-de-recuperacao/",
+      "status": 200,
+      "bytes": 6434,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/cadernos/relogio-e-calorias/",
+      "status": 200,
+      "bytes": 6472,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/cadernos/retorno-ao-esporte/",
+      "status": 200,
+      "bytes": 6522,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/cadernos/sono-em-viagem/",
+      "status": 200,
+      "bytes": 6364,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/cadernos/unidades-motoras/",
+      "status": 200,
+      "bytes": 6537,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/guias/endocrino/",
+      "status": 200,
+      "bytes": 9511,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/guias/",
+      "status": 200,
+      "bytes": 18222,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/guias/nutricao/",
+      "status": 200,
+      "bytes": 10123,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/guias/recuperacao/",
+      "status": 200,
+      "bytes": 9274,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/guias/treino/",
+      "status": 200,
+      "bytes": 9307,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/",
+      "status": 200,
+      "bytes": 34197,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/metodologia/",
+      "status": 200,
+      "bytes": 10015,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/anastrozol/",
+      "status": 200,
+      "bytes": 13972,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/boldenona/",
+      "status": 200,
+      "bytes": 15279,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/clenbuterol/",
+      "status": 200,
+      "bytes": 14571,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/clomifeno/",
+      "status": 200,
+      "bytes": 13585,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/drostanolona/",
+      "status": 200,
+      "bytes": 15284,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/estanozolol-injetavel/",
+      "status": 200,
+      "bytes": 15367,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/estanozolol-oral/",
+      "status": 200,
+      "bytes": 15339,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/fluoximesterona/",
+      "status": 200,
+      "bytes": 15255,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/ghrp-6/",
+      "status": 200,
+      "bytes": 13579,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/hcg/",
+      "status": 200,
+      "bytes": 14360,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/igf-1/",
+      "status": 200,
+      "bytes": 13564,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/insulina/",
+      "status": 200,
+      "bytes": 14017,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/ipamorelina/",
+      "status": 200,
+      "bytes": 13706,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/letrozol/",
+      "status": 200,
+      "bytes": 13351,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/levotiroxina-t4/",
+      "status": 200,
+      "bytes": 13640,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/liotironina-t3/",
+      "status": 200,
+      "bytes": 13987,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/mesterolona/",
+      "status": 200,
+      "bytes": 15251,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/metandienona/",
+      "status": 200,
+      "bytes": 15212,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/metenolona-injetavel/",
+      "status": 200,
+      "bytes": 15316,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/nandrolona/",
+      "status": 200,
+      "bytes": 15319,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/oxandrolona/",
+      "status": 200,
+      "bytes": 15623,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/oximetolona/",
+      "status": 200,
+      "bytes": 15243,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/retatrutida/",
+      "status": 200,
+      "bytes": 14319,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/somatropina-gh/",
+      "status": 200,
+      "bytes": 14678,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/tamoxifeno/",
+      "status": 200,
+      "bytes": 13823,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/testosterona-cipionato/",
+      "status": 200,
+      "bytes": 15550,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/testosterona-enantato/",
+      "status": 200,
+      "bytes": 15529,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/testosterona-mistura-esteres/",
+      "status": 200,
+      "bytes": 15453,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/testosterona-propionato/",
+      "status": 200,
+      "bytes": 15542,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/testosterona-suspensao/",
+      "status": 200,
+      "bytes": 15544,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/testosterona-undecanoato-oral/",
+      "status": 200,
+      "bytes": 15623,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/tirzepatida/",
+      "status": 200,
+      "bytes": 14215,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/trembolona-acetato/",
+      "status": 200,
+      "bytes": 15354,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/trembolona-enantato/",
+      "status": 200,
+      "bytes": 15374,
+      "passed": true
+    },
+    {
+      "path": "/enciclopedia/substancias/turinabol/",
+      "status": 200,
+      "bytes": 15159,
+      "passed": true
+    },
+    {
+      "path": "/entregas/",
+      "status": 200,
+      "bytes": 13944,
+      "passed": true
+    },
+    {
+      "path": "/equipe/",
+      "status": 200,
+      "bytes": 5811,
+      "passed": true
+    },
+    {
+      "path": "/ferramentas/",
+      "status": 200,
+      "bytes": 8541,
+      "passed": true
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 45130,
+      "passed": true
+    },
+    {
+      "path": "/marcas/alpha-laboratory/",
+      "status": 200,
+      "bytes": 6517,
+      "passed": true
+    },
+    {
+      "path": "/marcas/alpha-x-prime/",
+      "status": 200,
+      "bytes": 9814,
+      "passed": true
+    },
+    {
+      "path": "/marcas/cooper-pharma/",
+      "status": 200,
+      "bytes": 12891,
+      "passed": true
+    },
+    {
+      "path": "/marcas/eminence-labs/",
+      "status": 200,
+      "bytes": 12708,
+      "passed": true
+    },
+    {
+      "path": "/marcas/eticos/",
+      "status": 200,
+      "bytes": 12659,
+      "passed": true
+    },
+    {
+      "path": "/marcas/geniqs-pharma/",
+      "status": 200,
+      "bytes": 11796,
+      "passed": true
+    },
+    {
+      "path": "/marcas/",
+      "status": 200,
+      "bytes": 22197,
+      "passed": true
+    },
+    {
+      "path": "/marcas/indufar/",
+      "status": 200,
+      "bytes": 13769,
+      "passed": true
+    },
+    {
+      "path": "/marcas/landerlan/",
+      "status": 200,
+      "bytes": 27298,
+      "passed": true
+    },
+    {
+      "path": "/marcas/landerlan-gold/",
+      "status": 200,
+      "bytes": 13560,
+      "passed": true
+    },
+    {
+      "path": "/marcas/life-peptideos/",
+      "status": 200,
+      "bytes": 12732,
+      "passed": true
+    },
+    {
+      "path": "/marcas/muscle-labs-india/",
+      "status": 200,
+      "bytes": 12409,
+      "passed": true
+    },
+    {
+      "path": "/marcas/oxygen-kw-pharma/",
+      "status": 200,
+      "bytes": 12946,
+      "passed": true
+    },
+    {
+      "path": "/marcas/quimfa/",
+      "status": 200,
+      "bytes": 13603,
+      "passed": true
+    },
+    {
+      "path": "/marcas/synedica/",
+      "status": 200,
+      "bytes": 11516,
+      "passed": true
+    },
+    {
+      "path": "/marcas/topharma/",
+      "status": 200,
+      "bytes": 13271,
+      "passed": true
+    },
+    {
+      "path": "/marcas/zphc/",
+      "status": 200,
+      "bytes": 10619,
+      "passed": true
+    },
+    {
+      "path": "/perguntas-frequentes/",
+      "status": 200,
+      "bytes": 8430,
+      "passed": true
+    },
+    {
+      "path": "/politica-editorial/",
+      "status": 200,
+      "bytes": 7131,
+      "passed": true
+    },
+    {
+      "path": "/privacidade.html",
+      "status": 200,
+      "bytes": 9029,
+      "passed": true
+    },
+    {
+      "path": "/radar-performance/",
+      "status": 200,
+      "bytes": 10397,
+      "passed": true
+    },
+    {
+      "path": "/radar-performance/recebido/",
+      "status": 200,
+      "bytes": 6014,
+      "passed": true
+    },
+    {
+      "path": "/sobre/",
+      "status": 200,
+      "bytes": 7306,
+      "passed": true
+    },
+    {
+      "path": "/termos.html",
+      "status": 200,
+      "bytes": 6172,
+      "passed": true
+    },
+    {
+      "path": "/treino/",
+      "status": 200,
+      "bytes": 31288,
+      "passed": true
+    },
+    {
+      "path": "/varejo/",
+      "status": 200,
+      "bytes": 16118,
+      "passed": true
+    },
+    {
+      "path": "/release.json",
+      "status": 200,
+      "bytes": 8385,
+      "passed": true
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "bytes": 4762,
+      "passed": true
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "bytes": 134,
+      "passed": true
+    },
+    {
+      "path": "/assets/commerce-v21.js",
+      "status": 200,
+      "bytes": 4763,
+      "passed": true
+    },
+    {
+      "path": "/assets/measurement-v23-2.js",
+      "status": 200,
+      "bytes": 8634,
+      "passed": true
+    }
+  ]
+}

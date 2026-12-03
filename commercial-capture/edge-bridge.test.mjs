@@ -9,7 +9,7 @@ const req=(origin=STAGING_ALLOWED_ORIGIN)=>new Request(origin+'/api/commercial/l
 test('Netlify staging bridge forwards only to fixed isolated edge and validates durable acknowledgment',async()=>{
  let sent;const receipt='LR-'+randomUUID().replaceAll('-','').toUpperCase();
  const h=createEdgeBridge({...config,fetchImpl:async(url,options)=>{sent={url,options};return Response.json({ok:true,saved:true,receipt,duplicate:false,crm_status:'pending',private_token:'should-not-return'},{status:201});}});
- const r=await h(req());assert.equal(r.status,201);assert.match(r.headers.get('x-robots-tag'),/noindex/);assert.equal(r.headers.get('cache-control'),'no-store');assert.equal(sent.url,endpoint);assert.equal(sent.options.headers.Authorization,'Bearer '+key);assert.equal(sent.options.headers.cookie,undefined);assert.deepEqual(await r.json(),{ok:true,saved:true,receipt,duplicate:false,crm_status:'pending'});
+ const r=await h(req());assert.equal(r.status,201);assert.match(r.headers.get('x-robots-tag'),/noindex/);assert.equal(r.headers.get('cache-control'),'no-store');assert.equal(sent.url,endpoint);assert.equal(sent.options.redirect,'error');assert.equal(sent.options.headers.Authorization,'Bearer '+key);assert.equal(sent.options.headers.cookie,undefined);assert.deepEqual(await r.json(),{ok:true,saved:true,receipt,duplicate:false,crm_status:'pending'});
 });
 test('bridge fails closed for arbitrary proxy URLs, wrong origins, or missing key',async()=>{
  let hits=0;const fetchImpl=async()=>{hits++;throw Error('must not call');};
@@ -23,7 +23,7 @@ test('bridge sanitizes gateway failures and preserves only reviewed conflict/rat
 });
 test('health bridge confirms exact isolated database metadata without exposing key',async()=>{
  let hit;const health=createEdgeHealth({...config,fetchImpl:async(url,options)=>{hit={url,options};return Response.json({environment:'isolated-staging',supabase_project_id:'riplqdzgwlggvhbznovm',storage_ready:true,crm_sync_enabled:false,outbound_enabled:false,version:'hml-20261122-1',private_key:key});}});
- const r=await health(new Request(STAGING_ALLOWED_ORIGIN+'/api/commercial/health'));assert.equal(r.status,200);assert.equal(hit.url,endpoint+'/health');assert.doesNotMatch(await r.text(),/synthetic-legacy|private_key/);
+ const r=await health(new Request(STAGING_ALLOWED_ORIGIN+'/api/commercial/health'));assert.equal(r.status,200);assert.equal(hit.url,endpoint+'/health');assert.equal(hit.options.redirect,'error');assert.doesNotMatch(await r.text(),/synthetic-legacy|private_key/);
 });
 test('actual Netlify handler supports only one configured backend and never exports gateway JWT',async()=>{
  const {default:h}=await import('../netlify/functions/commercial-lead.mjs');const oldEnv=globalThis.Netlify,oldFetch=globalThis.fetch;

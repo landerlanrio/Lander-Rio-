@@ -1,0 +1,40 @@
+{
+  "version": "website-audit-20261203",
+  "base_manifest": "manifest-v23-10.json",
+  "previous_manifest": "manifest-commercial-capture-20261122.json",
+  "source_base_commit": "9da1c86582fc3ccab1e2e28704483dba8e071783",
+  "files": {
+    "assets/experience-rc9.css": "9c9f18bd2252a1a5d1037e8a4e82078c286e64173414908746829883272018b3",
+    "assets/experience-rc9.js": "de0c945cb83e7419eec8d2c67139146402c838b613517b9bab92697734e69d4d",
+    "assets/flagship-quality-rc6.2.css": "4f9dfabd16e7241b86c5fcbbcdbf9073d486297ccc66a0af136c60cafdb181f1",
+    "assets/measurement-v23-2.js": "0155ee3d25550e12060b949586f88179a085bbf148ec23b38c9f4d5480142af2",
+    "conteudos/academia-lotada-organizar-treino/index.html": "14c39b16f7b383ce21bd97a10e880114bc2154d37a611e0cad71e8230843f714",
+    "conteudos/acompanhar-progresso-treino/index.html": "7ce9dd0afee3ab75f74fd6edab611dc344eacaece32af20ce3da514280b40988",
+    "conteudos/alimento-cru-cozido-registro/index.html": "71ea634e96a15af03cb2ae7e89db62542263c1e67276686eb907fe5823af1f9a",
+    "conteudos/como-ler-ficha-treino/index.html": "a7f91fcc8e84470e297169a13531e1daa91429b19040f46021f28d2a51cf5952",
+    "conteudos/como-organizar-semana-treino/index.html": "d167af71e1da2d9ab4952accd532d331c55e82b91bc1b5698413b946177257e8",
+    "conteudos/rir-o-que-significa/index.html": "9893d48ed8925444cdbffa3529bf5408e43386d72b93e943afdaa2b77ad4b08d",
+    "enciclopedia/assets/nav-v23-4.js": "e38e00abdf7e809de4f3dba2973bcb60a1da900b2eb61081fe642981ddaf6339",
+    "favicon.png": "17dcaecb06e5b0fef51a963d4425a7b467392d1bf1c82653e864844a413ee044",
+    "index.html": "e6718dd4a77c69a5fefc07ca4ee1ace32443bba76b64442bac87cb724e380463",
+    "release.json": "b212ab2c5369187d95729940ddcfa25c70b627f7c0647a525ccdad7c6687a52f",
+    "robots.txt": "4e9cf89432e1bb4c0758aec798a9b0e9c5870b1af6cc5a773301ff5530610e3f"
+  },
+  "replaces_sha256": {
+    "assets/experience-rc9.css": "ecd1003b1267d2c587d61d3bd3cb8f6909084aa2285e072e95e2b2da58848cb2",
+    "assets/experience-rc9.js": "bf09d44a19a037e117e740b9cfce3fc35731f5a344169ba50f30312c847fbc9a",
+    "assets/flagship-quality-rc6.2.css": "da28a4863a8908df3ec33d384589f48f137b53718b1f38736159174a28bdff01",
+    "assets/measurement-v23-2.js": "1b50862e214c5e2ac1020de4ccdf79da9a96139507bb20dc7046a28cd1ea5cb8",
+    "conteudos/academia-lotada-organizar-treino/index.html": "d47f6322bf71db503b6302ab222760a14306c9ae742ba7e14dea9aec04c9ce98",
+    "conteudos/acompanhar-progresso-treino/index.html": "b93d4c2db110def25a5c7ba156949a5a2e00f2ca0993feac96dea4e1bba1dfac",
+    "conteudos/alimento-cru-cozido-registro/index.html": "72b7af8dba6568898cc1436c1e6b97dfc06c7be93182d5ab2c30fd96273c068b",
+    "conteudos/como-ler-ficha-treino/index.html": "bd0db055e449fb18649c5711baa2f738c2f6297900c0321c5519292525509035",
+    "conteudos/como-organizar-semana-treino/index.html": "0ecd19e97285b964681cae30197daf6a25817f2f0f89beec57f6860b7e6b3f26",
+    "conteudos/rir-o-que-significa/index.html": "1f9f28422d1a7dfc8f4e2a1d1f3da1f2026927af1cfaf0aa8b3b849a4ea3a241",
+    "enciclopedia/assets/nav-v23-4.js": "9875357967570ab18a529100387ab640a5fc7c28b51849b2cd50ddd7bf011acb",
+    "favicon.png": "ffd0028e74e540e472c486768c249e95e3e1c6949090a57d1443e15690bd9179",
+    "index.html": "f344175b4a0121779e31153b4dcf6e4e98b918fa64b22c3da21d2019a836e373",
+    "release.json": "0fd08634cac046bf871768541ab12f82a6db250d5e8498874ac68763d5829a43",
+    "robots.txt": "36133ce6a3cc5db349f460a2c31e55fb93cd3903d6b9c10cf12996639ed5ea79"
+  }
+}

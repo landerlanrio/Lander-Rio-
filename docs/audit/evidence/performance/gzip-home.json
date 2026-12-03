@@ -1,0 +1,92 @@
+[
+  {
+    "run": "home-1.json",
+    "phase": "gzip-before",
+    "fetchTime": "2026-12-03T10:27:08.094Z",
+    "performance": 84.0,
+    "lcp_ms": 3767.0698,
+    "fcp_ms": 2567.0698,
+    "cls": 0.006831845729392495,
+    "bytes": 714220
+  },
+  {
+    "run": "home-2.json",
+    "phase": "gzip-before",
+    "fetchTime": "2026-12-03T10:27:20.771Z",
+    "performance": 80.0,
+    "lcp_ms": 3760.4880000000003,
+    "fcp_ms": 2560.488,
+    "cls": 0.006831845729392495,
+    "bytes": 714220
+  },
+  {
+    "run": "home-3.json",
+    "phase": "gzip-before",
+    "fetchTime": "2026-12-03T10:27:33.483Z",
+    "performance": 84.0,
+    "lcp_ms": 3761.6024,
+    "fcp_ms": 2561.6024,
+    "cls": 0.006831845729392495,
+    "bytes": 714220
+  },
+  {
+    "run": "home-1.json",
+    "phase": "gzip-final",
+    "fetchTime": "2026-12-03T10:27:47.554Z",
+    "performance": 85.0,
+    "lcp_ms": 3843.8527999999997,
+    "fcp_ms": 2418.8528,
+    "cls": 0.006831845729392495,
+    "bytes": 664757
+  },
+  {
+    "run": "home-2.json",
+    "phase": "gzip-final",
+    "fetchTime": "2026-12-03T10:28:00.359Z",
+    "performance": 82.0,
+    "lcp_ms": 3835.8437999999996,
+    "fcp_ms": 2410.8438,
+    "cls": 0.006831845729392495,
+    "bytes": 664757
+  },
+  {
+    "run": "home-3.json",
+    "phase": "gzip-final",
+    "fetchTime": "2026-12-03T10:28:13.748Z",
+    "performance": 85.0,
+    "lcp_ms": 3838.8301999999994,
+    "fcp_ms": 2413.8302,
+    "cls": 0.005670231649805439,
+    "bytes": 664757
+  },
+  {
+    "run": "home-1.json",
+    "phase": "gzip-trial",
+    "fetchTime": "2026-12-03T10:28:09.685Z",
+    "performance": 86.0,
+    "lcp_ms": 3766.3338000000003,
+    "fcp_ms": 2416.3338,
+    "cls": 0.006831845729392495,
+    "bytes": 664392
+  },
+  {
+    "run": "home-2.json",
+    "phase": "gzip-trial",
+    "fetchTime": "2026-12-03T10:28:23.181Z",
+    "performance": 86.0,
+    "lcp_ms": 3762.6733999999997,
+    "fcp_ms": 2412.6734,
+    "cls": 0.005670231649805439,
+    "bytes": 664392
+  },
+  {
+    "run": "home-3.json",
+    "phase": "gzip-trial",
+    "fetchTime": "2026-12-03T10:28:36.097Z",
+    "performance": 81.0,
+    "lcp_ms": 3688.0703999999996,
+    "fcp_ms": 2413.0704,
+    "cls": 0.006831845729392495,
+    "bytes": 664392
+  }
+]

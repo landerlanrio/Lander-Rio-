@@ -50,6 +50,14 @@ class Indexability(unittest.TestCase):
         self.robots.parse(['User-agent: *', 'Disallow: /'])
         self.assertIn('indexable_page_blocked_by_robots', self.check_page())
 
+    def test_confirmation_pages_keep_their_crawl_exclusions(self):
+        robots = RobotFileParser()
+        robots.parse((ROOT / 'site/robots.txt').read_text().splitlines())
+        for section in ('business-desk', 'radar-performance'):
+            with self.subTest(section=section):
+                self.assertTrue(robots.can_fetch('Googlebot', f'/{section}/'))
+                self.assertFalse(robots.can_fetch('Googlebot', f'/{section}/recebido/'))
+
     def test_scoped_netlify_headers(self):
         text = '/*\n  X-Robots-Tag: googlebot: noindex\n/private/*\n  X-Robots-Tag: none\n'
         self.assertEqual(netlify_headers(text, '/'), ['googlebot: noindex'])

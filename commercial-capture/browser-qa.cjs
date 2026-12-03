@@ -102,6 +102,36 @@ async function verifyNoLeaks(state) {assert.deepEqual(state.external,[]); assert
   const options={headless:true,args:['--no-sandbox']};
   if(process.env.LR_QA_CHROMIUM_EXECUTABLE) options.executablePath=process.env.LR_QA_CHROMIUM_EXECUTABLE;
   browser=await chromium.launch(options); browserVersion=browser.version();
+  await runCase('mobile-menu-keyboard-exit', async () => {
+    const state = await context(320);
+    const {page, instance} = state;
+    const routes = ['/', '/varejo/', '/atacado/'];
+    for (const route of routes) {
+      await page.goto(host + route);
+      const menu = page.locator('#site-menu');
+      await menu.locator('summary').focus();
+      await page.keyboard.press('Enter');
+      assert(await menu.evaluate(element => element.open));
+      // The last link or search button is the final stop in the disclosure.
+      await menu.locator('nav a, nav button').last().focus();
+      await page.keyboard.press('Tab');
+      assert(await menu.evaluate(element =>
+        !element.open && !element.contains(document.activeElement) &&
+        document.activeElement !== document.body
+      ), 'The menu must close as focus continues to the page on ' + route);
+    }
+    await page.goto(host + '/enciclopedia/');
+    const toggle = page.locator('.ency-menu-toggle');
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    assert(await page.locator('#ency-nav a').first().evaluate(link => link === document.activeElement));
+    await page.keyboard.press('Escape');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    assert(await toggle.evaluate(button => button === document.activeElement));
+    await verifyNoLeaks(state);
+    await instance.close();
+    return {width:320, routes:[...routes, '/enciclopedia/']};
+  });
   for(const width of [360,390,1440]) for(const profile of ['varejo','atacado']) {
     await runCase('normal-'+width+'-'+profile, async()=>{
       await mode('normal'); const state=await prepare(width,profile,width+'-'+profile);

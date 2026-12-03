@@ -1,0 +1,1718 @@
+{
+  "origin": "https://landerrio.com.br",
+  "excluded_host_configuration": [
+    "_headers",
+    "_redirects",
+    "netlify.toml"
+  ],
+  "revisions": {
+    "9da1c86": "9da1c86582fc3ccab1e2e28704483dba8e071783",
+    "8cb0e1d": "8cb0e1d3cade791159b1d8a6f8e7601d448f8c77",
+    "df12a96": "df12a960c6ffa7b86daf250df6906b92e1199d73",
+    "debf1f3": "debf1f36fc44c3c53f76722c2de6e75cd51f7f1c"
+  },
+  "total": 340,
+  "rows": [
+    {
+      "path": "404.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "assets/commercial-request.css",
+      "status": 200,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": [
+        "8cb0e1d",
+        "df12a96"
+      ]
+    },
+    {
+      "path": "assets/commercial-request.js",
+      "status": 200,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": [
+        "8cb0e1d",
+        "df12a96"
+      ]
+    },
+    {
+      "path": "assets/diamond-editorial-rc14.css",
+      "status": 200,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": [
+        "8cb0e1d",
+        "df12a96"
+      ]
+    },
+    {
+      "path": "assets/experience-rc9.css",
+      "status": 200,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": [
+        "8cb0e1d",
+        "df12a96"
+      ]
+    },
+    {
+      "path": "assets/flagship-reference-rc6.css",
+      "status": 200,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": [
+        "8cb0e1d",
+        "df12a96"
+      ]
+    },
+    {
+      "path": "assets/flagship-reference-rc6.js",
+      "status": 200,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": [
+        "8cb0e1d",
+        "df12a96"
+      ]
+    },
+    {
+      "path": "assets/measurement-v23-2.js",
+      "status": 200,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": [
+        "8cb0e1d",
+        "df12a96"
+      ]
+    },
+    {
+      "path": "assets/rox-demo-v25.js",
+      "status": 200,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": [
+        "8cb0e1d",
+        "df12a96"
+      ]
+    },
+    {
+      "path": "assets/training-v21.js",
+      "status": 200,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": [
+        "8cb0e1d",
+        "df12a96"
+      ]
+    },
+    {
+      "path": "atacado/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": false,
+      "script_urls_same": false,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "autenticidade/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "business-desk/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "business-desk/recebido/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "contato/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": false,
+      "script_urls_same": false,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "conteudos/academia-lotada-organizar-treino/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "conteudos/acompanhar-progresso-treino/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "conteudos/alimento-cru-cozido-registro/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "conteudos/atacado-rio-como-avaliar-fornecedor/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "conteudos/como-consultar-disponibilidade-marcas/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "conteudos/como-ler-ficha-treino/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "conteudos/como-organizar-semana-treino/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "conteudos/como-verificar-procedencia-canais-oficiais/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": false,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "conteudos/descanso-entre-series-hipertrofia/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "conteudos/diario-de-treino-como-registrar/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "conteudos/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": false,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "conteudos/peptideos-o-que-sao/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "conteudos/planejar-compras-refeicoes-semana/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "conteudos/rir-o-que-significa/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "dieta/app-v21.js",
+      "status": 200,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": [
+        "8cb0e1d",
+        "df12a96"
+      ]
+    },
+    {
+      "path": "dieta/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": false,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/cadernos/alavancas-no-agachamento/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/cadernos/carboidrato-e-sessao-de-forca/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/cadernos/confiabilidade-do-teste-de-forca/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/cadernos/forca-e-longevidade/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/cadernos/hipertrofia-regional/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/cadernos/imc-e-composicao-corporal/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/cadernos/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/cadernos/pausas-no-tempo-sentado/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/cadernos/percepcao-de-recuperacao/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/cadernos/relogio-e-calorias/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/cadernos/retorno-ao-esporte/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/cadernos/sono-em-viagem/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/cadernos/unidades-motoras/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/guias/endocrino/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/guias/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/guias/nutricao/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/guias/recuperacao/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/guias/treino/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/metodologia/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/anastrozol/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/boldenona/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/clenbuterol/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/clomifeno/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/drostanolona/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/estanozolol-injetavel/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/estanozolol-oral/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/fluoximesterona/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/ghrp-6/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/hcg/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/igf-1/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/insulina/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/ipamorelina/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/letrozol/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/levotiroxina-t4/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/liotironina-t3/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/mesterolona/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/metandienona/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/metenolona-injetavel/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/nandrolona/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/oxandrolona/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/oximetolona/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/retatrutida/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/somatropina-gh/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/tamoxifeno/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/testosterona-cipionato/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/testosterona-enantato/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/testosterona-mistura-esteres/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/testosterona-propionato/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/testosterona-suspensao/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/testosterona-undecanoato-oral/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/tirzepatida/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/trembolona-acetato/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/trembolona-enantato/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "enciclopedia/substancias/turinabol/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "entregas/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "equipe/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "ferramentas/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": false,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "manifest-commercial-capture-20261122.json",
+      "status": 200,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": [
+        "8cb0e1d",
+        "df12a96"
+      ]
+    },
+    {
+      "path": "manifest-website-audit-20261203.json",
+      "status": 404
+    },
+    {
+      "path": "marcas/alpha-laboratory/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "marcas/alpha-x-prime/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "marcas/cooper-pharma/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "marcas/eminence-labs/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "marcas/eticos/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "marcas/geniqs-pharma/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "marcas/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": false,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "marcas/indufar/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": false,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "marcas/landerlan-gold/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "marcas/landerlan/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "marcas/life-peptideos/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "marcas/muscle-labs-india/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "marcas/oxygen-kw-pharma/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "marcas/quimfa/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "marcas/synedica/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "marcas/topharma/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "marcas/zphc/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "perguntas-frequentes/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "politica-editorial/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "privacidade.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "radar-performance/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [],
+      "raw_matches": []
+    },
+    {
+      "path": "radar-performance/recebido/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "release.json",
+      "status": 200,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": [
+        "8cb0e1d",
+        "df12a96"
+      ]
+    },
+    {
+      "path": "sobre/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "termos.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": true,
+      "script_urls_same": true,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "9da1c86",
+        "8cb0e1d",
+        "df12a96",
+        "debf1f3"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "treino/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": false,
+      "script_urls_same": false,
+      "form_attributes_same": false,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    },
+    {
+      "path": "varejo/index.html",
+      "status": 200,
+      "has_snake_rush": true,
+      "main_text_same": false,
+      "script_urls_same": false,
+      "form_attributes_same": true,
+      "matches_after_snippet_removal": [
+        "8cb0e1d",
+        "df12a96"
+      ],
+      "raw_matches": []
+    }
+  ],
+  "baseline_identical": 221,
+  "reference_matches": {
+    "9da1c86": {
+      "raw": 221,
+      "removing_exact_snippet": 296
+    },
+    "8cb0e1d": {
+      "raw": 233,
+      "removing_exact_snippet": 338
+    },
+    "df12a96": {
+      "raw": 230,
+      "removing_exact_snippet": 334
+    },
+    "debf1f3": {
+      "raw": 216,
+      "removing_exact_snippet": 285
+    }
+  },
+  "exception_for_8cb0e1d": {
+    "path": "radar-performance/index.html",
+    "after_exact_snippet_removal": "Identical to source once two Netlify Forms attributes are removed from the source opening form tag (47 bytes)."
+  },
+  "extra_historical_manifest_probe": {
+    "path": "manifest-indexacao-20261203.json",
+    "status": 404
+  },
+  "additional_preserved_file": {
+    "path": "manifest-ga4-attribution-20261202.json",
+    "status": 200,
+    "sha256_live": "fc0bf9e9b3336ca46779ebd13b16b60f15c728c9196605d087865849ac1b5760",
+    "sha256_8cb0e1d": "fc0bf9e9b3336ca46779ebd13b16b60f15c728c9196605d087865849ac1b5760",
+    "sha256_restored_candidate": "fc0bf9e9b3336ca46779ebd13b16b60f15c728c9196605d087865849ac1b5760",
+    "outside_initial_inventory": true
+  }
+}

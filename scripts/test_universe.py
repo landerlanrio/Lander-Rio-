@@ -133,8 +133,14 @@ class Universe(unittest.TestCase):
         after=(S/'index.html').read_text()
         extract=lambda s:re.search(r'<section\b[^>]*id="inicio"[^>]*>.*?</section>',s,re.S)[0]
         old,new=extract(before),extract(after)
-        for pattern in [r'<picture.*?</picture>',r'<h1.*?</h1>']:
-            self.assertEqual(re.search(pattern,old,re.S)[0],re.search(pattern,new,re.S)[0])
+        original_picture = re.search(r'<picture.*?</picture>', old, re.S)[0]
+        mobile_avif = '/assets/flagship-hero-mobile-rc2.avif'
+        responsive_picture = original_picture.replace(
+            f'srcset="{mobile_avif}"',
+            f'sizes="100vw" srcset="/assets/home/home-hero-mobile-rc2-756.avif 756w, {mobile_avif} 864w"',
+        ).replace('fetchpriority="high"', 'fetchpriority="auto"')
+        self.assertEqual(re.search(r'<picture.*?</picture>', new, re.S)[0], responsive_picture)
+        self.assertEqual(re.search(r'<h1.*?</h1>', old, re.S)[0], re.search(r'<h1.*?</h1>', new, re.S)[0])
         hero_links=[a for t,a in Doc(new).tags if t=='a' and a.get('data-placement')=='hero']
         self.assertEqual({a.get('data-profile'):a.get('href') for a in hero_links},{'atacado':'/atacado/','varejo':'/varejo/'})
         self.assertEqual(len(hero_links),2)

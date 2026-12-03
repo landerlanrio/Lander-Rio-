@@ -45,3 +45,38 @@ CHROME_PATH=/usr/bin/chromium lighthouse "$ROTA_LOCAL" \
 ```
 
 Os 18 JSON completos preservam configuração, auditorias, carregamento da página e resultados individuais. O arquivo compacto de métricas facilita recalcular as medianas. [Relatórios originais](evidence/performance/lighthouse-json.tar.xz) · [Métricas por execução](evidence/performance/runs.json)
+
+## Candidata de liberação de 3 de dezembro
+
+A home passou a carregar uma folha de estilo composta na ordem original da cascata. Os scripts de consentimento, métricas e funções da página continuam identificáveis individualmente. O navegador pode adiar o layout das seções que ainda estão fora da tela. A fonte variável do mesmo desenho de DM Sans atende aos pesos usados em português. O título usa um subconjunto de Barlow Condensed com os caracteres da própria chamada. A foto móvel e a assinatura têm variantes menores para as densidades em que há ganho.
+
+| Servidor local, cache frio | Performance antes → depois | LCP antes → depois | FCP antes → depois | Transferência antes → depois |
+|---|---:|---:|---:|---:|
+| Texto com gzip | 79 → 97 | 3.849 → 2.500 s | 2.424 → 1.526 s | 649.2 → 359.8 KiB |
+| Python sem compressão | 66 → 85 | 4.671 → 4.059 s | 3.310 → 2.109 s | 797.9 → 512.2 KiB |
+
+As medianas incluem todas as três execuções de cada grupo. Na candidata com gzip, o LCP mediano mediu **2.499,94 ms**. Duas execuções atingiram 95 pontos e 2.500 ms. Uma registrou 44 pontos, LCP de 5.471 ms e 5.101 ms de bloqueio da thread principal no executor compartilhado. A margem da mediana foi inferior a 1 ms. O controle sem compressão continuou acima do limite de LCP. Acessibilidade, boas práticas e SEO tiveram mediana de 100 nos quatro grupos. Os limites de desempenho de campo e o INP p75 ainda dependem de dados de visitantes. [Resultados e hashes](evidence/release-performance-home.json) · [12 relatórios Lighthouse](evidence/release-home/lighthouse-json.tar.xz)
+
+A posição e as dimensões do título, da legenda e dos dois CTAs coincidiram nas capturas a 390 e 1440 px. A diferença quadrática média normalizada em RGB foi 1,88% no celular e 0,77% no desktop. O teste acionou a galeria, navegou até as ferramentas e voltou à abertura. A navegação direta ao rodapé também atualizou o botão do guia. Com JavaScript desativado, os dois links comerciais permaneceram visíveis nas duas larguras. As imagens colocam a referência à esquerda e a candidata à direita. [390 px](evidence/release-home/comparacao-390.webp) · [1440 px](evidence/release-home/comparacao-1440.webp)
+
+### Manutenção dos ativos da home
+
+Edite as folhas listadas em `scripts/build_home_css.py` ou os ajustes em `content/home-performance.css`. Execute `python3 scripts/build_home_css.py` e depois `node --test scripts/home-css.test.cjs`. O teste compara o CSS servido com as fontes atuais.
+
+A fonte DM Sans corresponde ao arquivo `files/dm-sans-latin-wght-normal.woff2` do pacote npm `@fontsource-variable/dm-sans@5.3.0`. O licenciamento OFL acompanha as fontes em `site/assets/home/OFL.txt`. O HTML usa as fontes históricas como fallback para caracteres adicionais. Para reproduzir as três derivações locais, execute da raiz do checkout com FFmpeg 7.1.5, FontTools 4.57.0 com Brotli e Pillow 13.0.0. O diretório temporário permite comparar os resultados antes de integrar uma atualização.
+
+```sh
+qa_media_dir=$(mktemp -d)
+ffmpeg -hide_banner -loglevel error -i site/assets/flagship-hero-mobile-rc2.jpg \
+  -vf scale=756:1344:flags=lanczos -c:v libaom-av1 -threads 2 -still-picture 1 \
+  -crf 42 -cpu-used 4 -pix_fmt yuv420p "$qa_media_dir/home-hero-mobile-rc2-756.avif"
+python3 -m fontTools.subset site/assets/fonts-rc6/0ec6b3cca2df54f1.woff2 \
+  '--text=O LIMITEÉ SÓ OINÍCIO.' --flavor=woff2 \
+  --output-file="$qa_media_dir/home-heading.woff2"
+python3 - "$qa_media_dir/home-lockup-250.webp" <<'PY'
+from PIL import Image
+import sys
+image = Image.open('site/assets/lander-rio-lockup-v25.webp')
+image.resize((250, 52), Image.Resampling.LANCZOS).save(sys.argv[1], quality=93, method=6)
+PY
+```

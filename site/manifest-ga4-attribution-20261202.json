@@ -1,0 +1,8 @@
+{
+  "version": "ga4-attribution-20261202",
+  "base_manifest": "manifest-v23-10.json",
+  "source_base_commit": "fede503302df70897ef463b273b0a14a980de20b",
+  "files": {
+    "assets/ga4-intent.js": "c1040793c1b100753bf369afcfee864f94676d1a266499aeae5408566ce353e1"
+  }
+}

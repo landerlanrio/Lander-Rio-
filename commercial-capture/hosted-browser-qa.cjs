@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const {randomUUID}=require('node:crypto');
+const {createHash, randomUUID}=require('node:crypto');
 const {chromium}=require('playwright');
 const QA_ORIGIN='https://lander-rio-commercial-hml-20261122.netlify.app';
 const QA_SITE='3075d60e-df1e-4664-b5c5-9fbd3a189dc3';
@@ -25,7 +25,7 @@ assert.match(target.source_commit||'',/^[0-9a-f]{40}$/i,'The QA source commit mu
 assert(Number.isFinite(Date.parse(target.configuration_verified_at||'')),'Record when the deployed destinations were checked');
 const upstream=new URL(target.upstream_capture_url);
 assert.equal(upstream.origin,STAGING_ORIGIN,'Upstream must be the isolated Supabase project');
-assert.match(upstream.pathname,/^\/functions\/v1\/[a-z0-9-]+$/);
+assert.equal(upstream.pathname,'/functions/v1/commercial-capture-hml');
 assert(!upstream.username&&!upstream.password&&!upstream.search&&!upstream.hash,'Never put credentials in the QA target');
 assert.equal(target.health_path,'/api/commercial/health');
 const out=path.resolve(process.env.LR_HOSTED_QA_OUTPUT||'/tmp/lander-hosted-qa');
@@ -40,7 +40,7 @@ if(process.env.LR_QA_USE_ENV_PROXY==='1') {
 }
 const run='lr-hosted-'+randomUUID().slice(0,8);
 const results=[],expectedRows=[],submittedAttempts=[],blockedExternal=[];
-let browser,activePage,browserVersion,health=null;
+let browser,activePage,browserVersion,health=null,release=null;
 function persist(extra={}) {
   fs.writeFileSync(path.join(out,'hosted-browser-results.json'),JSON.stringify({
     run,environment:'isolated hosted Netlify QA with separate Supabase staging',
@@ -48,7 +48,7 @@ function persist(extra={}) {
       supabase_project_id:STAGING_PROJECT,upstream_capture_url:upstream.href,source_commit:target.source_commit,
       configuration_verified_at:target.configuration_verified_at},
     browserVersion,nodeVersion:process.version,playwrightVersion:require('playwright/package.json').version,environmentProxyUsed:Boolean(networkProxy),
-    health,results,expectedRows,submittedAttempts,blockedExternal,
+    health,release,results,expectedRows,submittedAttempts,blockedExternal,
     authenticatedDatabaseVerification:'pending separate operator SQL; an HTTP receipt alone is not proof of storage',
     liveCrmMessagesAnalyticsValidated:false,...extra
   },null,2)+'\n');
@@ -101,9 +101,32 @@ async function clean(state){assert.deepEqual(state.external,[]);assert.deepEqual
   browser=await chromium.launch(options);browserVersion=browser.version();
   // Read-only confirmation before the first form submission. Root has separately verified service routing.
   const preflight=await context(390);
+  // The staging site may still serve the previous release even when the database is healthy.
+  const expected = fs.readFileSync(path.join(__dirname, '../site/release.json'));
+  const metadata = JSON.parse(expected);
+  assert.match(metadata.manifest, /^manifest-[a-z0-9.-]+\.json$/);
+  const overlay = fs.readFileSync(path.join(__dirname, '../site', metadata.manifest));
+  const immutableOrigin = 'https://' + target.netlify_deploy_id + '--' + new URL(QA_ORIGIN).hostname;
+  for (const origin of [immutableOrigin, QA_ORIGIN]) {
+    const marker = await preflight.page.request.get(origin + '/qa-build.json', {maxRedirects: 0});
+    assert.equal(marker.status(), 200, 'Staging build marker must be available at ' + origin);
+    assert.deepEqual(await marker.json(), {source_commit: target.source_commit}, 'Staging build source differs at ' + origin);
+    const result = await preflight.page.request.get(origin + '/' + metadata.manifest, {maxRedirects: 0});
+    assert.equal(result.status(), 200, 'Staging release overlay must be available at ' + origin);
+    assert((await result.body()).equals(overlay), 'Staging release overlay differs at ' + origin);
+  }
+  const releaseResponse = await preflight.page.request.get(QA_ORIGIN + '/release.json', {maxRedirects: 0});
+  assert.equal(releaseResponse.status(), 200, 'Staging release metadata must be available');
+  assert((await releaseResponse.body()).equals(expected), 'Deploy the exact candidate to staging before submitting QA requests');
+  release = {version: metadata.version, sha256: createHash('sha256').update(expected).digest('hex'),
+    overlay_sha256: createHash('sha256').update(overlay).digest('hex'), verified_marker_commit: target.source_commit,
+    verified_immutable_origin: immutableOrigin};
   const response=await preflight.page.request.get(QA_ORIGIN+target.health_path,{maxRedirects:0});
   assert(response.ok(),'QA health must respond');assertQaHeaders(response.headers(),{api:true});
+  assert.equal(response.headers()['x-lander-qa-source'], target.source_commit, 'Staging health function has a different source');
+  const {STAGING_CAPTURE_VERSION} = await import('./staging-edge.mjs');
   const value=await response.json();
+  assert.equal(value.version, STAGING_CAPTURE_VERSION, 'Staging Edge health has a different version');
   assert.equal(value.environment,'isolated-staging');assert.equal(value.supabase_project_id,STAGING_PROJECT);
   assert.equal(value.storage_ready,true);assert.equal(value.capture_path,CAPTURE_PATH);
   assert.equal(value.outbound_enabled,false);assert.equal(value.crm_sync_enabled,false);

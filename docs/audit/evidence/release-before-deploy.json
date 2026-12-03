@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-12-03T11:15:02+00:00",
+  "requests_method": "GET",
+  "environments": {
+    "production": {
+      "origin": "https://landerrio.com.br",
+      "/release.json": {
+        "version": "commercial-capture-20261122",
+        "revision": "measurement-attribution-1",
+        "status": 200,
+        "sha256": "fa799b0004e01c9ddf01878576fdb808a0580c1d3511353af38e30420e40c51c"
+      },
+      "/api/commercial/health": {
+        "environment": "production",
+        "supabase_project_id": "artcokrtuqppgtawuczq",
+        "storage_ready": true,
+        "crm_sync_enabled": false,
+        "outbound_enabled": false,
+        "capture_path": "/api/commercial/lead",
+        "version": "capture-20261122-1",
+        "status": 200
+      }
+    },
+    "staging": {
+      "origin": "https://lander-rio-commercial-hml-20261122.netlify.app",
+      "/release.json": {
+        "version": "commercial-capture-20261122",
+        "revision": "measurement-attribution-1",
+        "status": 200,
+        "sha256": "fa799b0004e01c9ddf01878576fdb808a0580c1d3511353af38e30420e40c51c"
+      },
+      "/api/commercial/health": {
+        "environment": "isolated-staging",
+        "supabase_project_id": "riplqdzgwlggvhbznovm",
+        "storage_ready": true,
+        "crm_sync_enabled": false,
+        "outbound_enabled": false,
+        "capture_path": "/api/commercial/lead",
+        "version": "hml-20261122-1",
+        "status": 200
+      }
+    }
+  }
+}

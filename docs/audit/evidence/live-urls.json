@@ -1,0 +1,1428 @@
+{
+  "checked_at": "2026-12-03T11:06:02.453925+00:00",
+  "candidate": "e412a6eccaed51681d6dd47e7f33c19e47f4fb17",
+  "baseline": "9da1c86582fc3ccab1e2e28704483dba8e071783",
+  "policy_reference": "572dbe3e93cfbcd8ce6872c8465e6d360e69b02a",
+  "indexability_gate": {
+    "status": "PASS",
+    "mode": "live_http",
+    "pages_checked": 106,
+    "expected_indexable": 59,
+    "expected_noindex": 47,
+    "errors": []
+  },
+  "pages": [
+    {
+      "path": "404.html",
+      "canonical": "https://landerrio.com.br/404",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "atacado/index.html",
+      "canonical": "https://landerrio.com.br/atacado/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "autenticidade/index.html",
+      "canonical": "https://landerrio.com.br/autenticidade/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "business-desk/index.html",
+      "canonical": "https://landerrio.com.br/business-desk/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "business-desk/recebido/index.html",
+      "canonical": "https://landerrio.com.br/business-desk/recebido/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "contato/index.html",
+      "canonical": "https://landerrio.com.br/contato/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "conteudos/academia-lotada-organizar-treino/index.html",
+      "canonical": "https://landerrio.com.br/conteudos/academia-lotada-organizar-treino/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "conteudos/acompanhar-progresso-treino/index.html",
+      "canonical": "https://landerrio.com.br/conteudos/acompanhar-progresso-treino/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "conteudos/alimento-cru-cozido-registro/index.html",
+      "canonical": "https://landerrio.com.br/conteudos/alimento-cru-cozido-registro/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "conteudos/atacado-rio-como-avaliar-fornecedor/index.html",
+      "canonical": "https://landerrio.com.br/conteudos/atacado-rio-como-avaliar-fornecedor/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "conteudos/como-consultar-disponibilidade-marcas/index.html",
+      "canonical": "https://landerrio.com.br/conteudos/como-consultar-disponibilidade-marcas/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "conteudos/como-ler-ficha-treino/index.html",
+      "canonical": "https://landerrio.com.br/conteudos/como-ler-ficha-treino/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "conteudos/como-organizar-semana-treino/index.html",
+      "canonical": "https://landerrio.com.br/conteudos/como-organizar-semana-treino/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "conteudos/como-verificar-procedencia-canais-oficiais/index.html",
+      "canonical": "https://landerrio.com.br/conteudos/como-verificar-procedencia-canais-oficiais/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "conteudos/descanso-entre-series-hipertrofia/index.html",
+      "canonical": "https://landerrio.com.br/conteudos/descanso-entre-series-hipertrofia/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "conteudos/diario-de-treino-como-registrar/index.html",
+      "canonical": "https://landerrio.com.br/conteudos/diario-de-treino-como-registrar/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "conteudos/index.html",
+      "canonical": "https://landerrio.com.br/conteudos/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "conteudos/peptideos-o-que-sao/index.html",
+      "canonical": "https://landerrio.com.br/conteudos/peptideos-o-que-sao/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "conteudos/planejar-compras-refeicoes-semana/index.html",
+      "canonical": "https://landerrio.com.br/conteudos/planejar-compras-refeicoes-semana/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "conteudos/rir-o-que-significa/index.html",
+      "canonical": "https://landerrio.com.br/conteudos/rir-o-que-significa/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "dieta/index.html",
+      "canonical": "https://landerrio.com.br/dieta/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/guias/endocrino/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/guias/endocrino/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/guias/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/guias/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/guias/nutricao/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/guias/nutricao/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/guias/recuperacao/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/guias/recuperacao/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/guias/treino/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/guias/treino/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/metodologia/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/metodologia/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/anastrozol/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/anastrozol/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/boldenona/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/boldenona/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/clenbuterol/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/clenbuterol/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/clomifeno/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/clomifeno/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/drostanolona/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/drostanolona/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/estanozolol-injetavel/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/estanozolol-injetavel/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/estanozolol-oral/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/estanozolol-oral/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/fluoximesterona/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/fluoximesterona/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/ghrp-6/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/ghrp-6/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/hcg/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/hcg/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/igf-1/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/igf-1/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/insulina/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/insulina/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/ipamorelina/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/ipamorelina/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/letrozol/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/letrozol/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/levotiroxina-t4/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/levotiroxina-t4/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/liotironina-t3/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/liotironina-t3/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/mesterolona/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/mesterolona/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/metandienona/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/metandienona/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/metenolona-injetavel/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/metenolona-injetavel/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/nandrolona/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/nandrolona/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/oxandrolona/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/oxandrolona/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/oximetolona/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/oximetolona/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/retatrutida/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/retatrutida/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/somatropina-gh/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/somatropina-gh/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/tamoxifeno/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/tamoxifeno/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/testosterona-cipionato/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/testosterona-cipionato/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/testosterona-enantato/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/testosterona-enantato/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/testosterona-mistura-esteres/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/testosterona-mistura-esteres/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/testosterona-propionato/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/testosterona-propionato/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/testosterona-suspensao/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/testosterona-suspensao/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/testosterona-undecanoato-oral/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/testosterona-undecanoato-oral/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/tirzepatida/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/tirzepatida/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/trembolona-acetato/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/trembolona-acetato/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/trembolona-enantato/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/trembolona-enantato/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/substancias/turinabol/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/substancias/turinabol/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "entregas/index.html",
+      "canonical": "https://landerrio.com.br/entregas/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "equipe/index.html",
+      "canonical": "https://landerrio.com.br/equipe/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "ferramentas/index.html",
+      "canonical": "https://landerrio.com.br/ferramentas/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "index.html",
+      "canonical": "https://landerrio.com.br/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "marcas/alpha-laboratory/index.html",
+      "canonical": "https://landerrio.com.br/marcas/alpha-laboratory/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "marcas/alpha-x-prime/index.html",
+      "canonical": "https://landerrio.com.br/marcas/alpha-x-prime/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "marcas/cooper-pharma/index.html",
+      "canonical": "https://landerrio.com.br/marcas/cooper-pharma/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "marcas/eminence-labs/index.html",
+      "canonical": "https://landerrio.com.br/marcas/eminence-labs/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "marcas/eticos/index.html",
+      "canonical": "https://landerrio.com.br/marcas/eticos/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "marcas/geniqs-pharma/index.html",
+      "canonical": "https://landerrio.com.br/marcas/geniqs-pharma/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "marcas/index.html",
+      "canonical": "https://landerrio.com.br/marcas/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "marcas/indufar/index.html",
+      "canonical": "https://landerrio.com.br/marcas/indufar/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "marcas/landerlan-gold/index.html",
+      "canonical": "https://landerrio.com.br/marcas/landerlan-gold/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "marcas/landerlan/index.html",
+      "canonical": "https://landerrio.com.br/marcas/landerlan/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "marcas/life-peptideos/index.html",
+      "canonical": "https://landerrio.com.br/marcas/life-peptideos/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "marcas/muscle-labs-india/index.html",
+      "canonical": "https://landerrio.com.br/marcas/muscle-labs-india/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "marcas/oxygen-kw-pharma/index.html",
+      "canonical": "https://landerrio.com.br/marcas/oxygen-kw-pharma/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "marcas/quimfa/index.html",
+      "canonical": "https://landerrio.com.br/marcas/quimfa/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "marcas/synedica/index.html",
+      "canonical": "https://landerrio.com.br/marcas/synedica/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "marcas/topharma/index.html",
+      "canonical": "https://landerrio.com.br/marcas/topharma/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "marcas/zphc/index.html",
+      "canonical": "https://landerrio.com.br/marcas/zphc/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "perguntas-frequentes/index.html",
+      "canonical": "https://landerrio.com.br/perguntas-frequentes/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "politica-editorial/index.html",
+      "canonical": "https://landerrio.com.br/politica-editorial/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "privacidade.html",
+      "canonical": "https://landerrio.com.br/privacidade",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "radar-performance/index.html",
+      "canonical": "https://landerrio.com.br/radar-performance/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "radar-performance/recebido/index.html",
+      "canonical": "https://landerrio.com.br/radar-performance/recebido/",
+      "status": 200,
+      "expected_indexable": false,
+      "noindex": true,
+      "errors": []
+    },
+    {
+      "path": "sobre/index.html",
+      "canonical": "https://landerrio.com.br/sobre/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "termos.html",
+      "canonical": "https://landerrio.com.br/termos",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "treino/index.html",
+      "canonical": "https://landerrio.com.br/treino/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "varejo/index.html",
+      "canonical": "https://landerrio.com.br/varejo/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/cadernos/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/cadernos/alavancas-no-agachamento/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/alavancas-no-agachamento/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/cadernos/carboidrato-e-sessao-de-forca/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/carboidrato-e-sessao-de-forca/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/cadernos/confiabilidade-do-teste-de-forca/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/confiabilidade-do-teste-de-forca/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/cadernos/forca-e-longevidade/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/forca-e-longevidade/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/cadernos/hipertrofia-regional/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/hipertrofia-regional/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/cadernos/imc-e-composicao-corporal/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/imc-e-composicao-corporal/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/cadernos/pausas-no-tempo-sentado/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/pausas-no-tempo-sentado/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/cadernos/percepcao-de-recuperacao/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/percepcao-de-recuperacao/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/cadernos/relogio-e-calorias/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/relogio-e-calorias/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/cadernos/retorno-ao-esporte/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/retorno-ao-esporte/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/cadernos/sono-em-viagem/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/sono-em-viagem/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    },
+    {
+      "path": "enciclopedia/cadernos/unidades-motoras/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/unidades-motoras/",
+      "status": 200,
+      "expected_indexable": true,
+      "noindex": false,
+      "errors": []
+    }
+  ],
+  "read_only_probes": [
+    {
+      "route": "/",
+      "status": 200,
+      "final": "https://landerrio.com.br/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 0,
+      "hops": [
+        {
+          "status": 200,
+          "location": null
+        }
+      ],
+      "headers": {
+        "cache-control": "public,max-age=0,must-revalidate",
+        "content-security-policy": "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://region1.google-analytics.com; font-src 'self'; connect-src 'self' https://us.i.posthog.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests",
+        "content-type": "text/html; charset=UTF-8",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN"
+      },
+      "sha256_public": "160bf8877bccfb84339c662996bc5012193777306284c4524f442893fade78e1",
+      "sha256_baseline": "f344175b4a0121779e31153b4dcf6e4e98b918fa64b22c3da21d2019a836e373",
+      "sha256_candidate": "e6718dd4a77c69a5fefc07ca4ee1ace32443bba76b64442bac87cb724e380463",
+      "snake_rush_snippet": true
+    },
+    {
+      "route": "/release.json",
+      "status": 200,
+      "final": "https://landerrio.com.br/release.json",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 0,
+      "hops": [
+        {
+          "status": 200,
+          "location": null
+        }
+      ],
+      "headers": {
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://region1.google-analytics.com; font-src 'self'; connect-src 'self' https://us.i.posthog.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests",
+        "content-type": "application/json",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN"
+      },
+      "sha256_public": "fa799b0004e01c9ddf01878576fdb808a0580c1d3511353af38e30420e40c51c",
+      "sha256_baseline": "0fd08634cac046bf871768541ab12f82a6db250d5e8498874ac68763d5829a43",
+      "sha256_candidate": "b212ab2c5369187d95729940ddcfa25c70b627f7c0647a525ccdad7c6687a52f",
+      "release": "commercial-capture-20261122"
+    },
+    {
+      "route": "/robots.txt",
+      "status": 200,
+      "final": "https://landerrio.com.br/robots.txt",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 0,
+      "hops": [
+        {
+          "status": 200,
+          "location": null
+        }
+      ],
+      "sha256_public": "36133ce6a3cc5db349f460a2c31e55fb93cd3903d6b9c10cf12996639ed5ea79",
+      "sha256_baseline": "36133ce6a3cc5db349f460a2c31e55fb93cd3903d6b9c10cf12996639ed5ea79",
+      "sha256_candidate": "4e9cf89432e1bb4c0758aec798a9b0e9c5870b1af6cc5a773301ff5530610e3f"
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "final": "https://landerrio.com.br/sitemap.xml",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 0,
+      "hops": [
+        {
+          "status": 200,
+          "location": null
+        }
+      ],
+      "sha256_public": "d1f6e72ec6c835efd7a7ab885d0f9e34e8fe7d3651be5d836235f75b586a20df",
+      "sha256_baseline": "d1f6e72ec6c835efd7a7ab885d0f9e34e8fe7d3651be5d836235f75b586a20df",
+      "sha256_candidate": "d1f6e72ec6c835efd7a7ab885d0f9e34e8fe7d3651be5d836235f75b586a20df"
+    },
+    {
+      "route": "/assets/measurement-v23-2.js",
+      "status": 200,
+      "final": "https://landerrio.com.br/assets/measurement-v23-2.js",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 0,
+      "hops": [
+        {
+          "status": 200,
+          "location": null
+        }
+      ],
+      "headers": {
+        "cache-control": "public,max-age=600,must-revalidate",
+        "content-security-policy": "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://region1.google-analytics.com; font-src 'self'; connect-src 'self' https://us.i.posthog.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests",
+        "content-type": "application/javascript; charset=UTF-8",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN"
+      },
+      "sha256_public": "fa805269854fccc35f4bed09cb7d138109dcda7a7d5db0fce3b774770b153968",
+      "sha256_baseline": "1b50862e214c5e2ac1020de4ccdf79da9a96139507bb20dc7046a28cd1ea5cb8",
+      "sha256_candidate": "0155ee3d25550e12060b949586f88179a085bbf148ec23b38c9f4d5480142af2"
+    },
+    {
+      "route": "/assets/experience-rc9.js",
+      "status": 200,
+      "final": "https://landerrio.com.br/assets/experience-rc9.js",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 0,
+      "hops": [
+        {
+          "status": 200,
+          "location": null
+        }
+      ],
+      "sha256_public": "bf09d44a19a037e117e740b9cfce3fc35731f5a344169ba50f30312c847fbc9a",
+      "sha256_baseline": "bf09d44a19a037e117e740b9cfce3fc35731f5a344169ba50f30312c847fbc9a",
+      "sha256_candidate": "de0c945cb83e7419eec8d2c67139146402c838b613517b9bab92697734e69d4d"
+    },
+    {
+      "route": "/conteudos/como-ler-ficha-treino/",
+      "status": 200,
+      "final": "https://landerrio.com.br/conteudos/como-ler-ficha-treino/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 0,
+      "hops": [
+        {
+          "status": 200,
+          "location": null
+        }
+      ],
+      "sha256_public": "a3fd121052890da512b50dbf835ca0cf1bbf652f45f3825cedb7403923972499",
+      "sha256_baseline": "bd0db055e449fb18649c5711baa2f738c2f6297900c0321c5519292525509035",
+      "sha256_candidate": "a7f91fcc8e84470e297169a13531e1daa91429b19040f46021f28d2a51cf5952"
+    },
+    {
+      "route": "/404.html",
+      "status": 200,
+      "final": "https://landerrio.com.br/404.html",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 0,
+      "hops": [
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/auditoria-lander-rota-inexistente-2026-12-03/",
+      "status": 404,
+      "final": "https://landerrio.com.br/auditoria-lander-rota-inexistente-2026-12-03/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 0,
+      "hops": [
+        {
+          "status": 404,
+          "location": null
+        }
+      ],
+      "headers": {
+        "cache-control": "public,max-age=0,must-revalidate",
+        "content-security-policy": "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://region1.google-analytics.com; font-src 'self'; connect-src 'self' https://us.i.posthog.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests",
+        "content-type": "text/html; charset=utf-8",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN"
+      }
+    },
+    {
+      "route": "/favicon.ico",
+      "status": 200,
+      "final": "https://landerrio.com.br/favicon.png",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 1,
+      "hops": [
+        {
+          "status": 302,
+          "location": "/favicon.png"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/performance-lab/",
+      "status": 200,
+      "final": "https://landerrio.com.br/treino/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 1,
+      "hops": [
+        {
+          "status": 301,
+          "location": "/treino/"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/performance-lab/exemplo",
+      "status": 200,
+      "final": "https://landerrio.com.br/treino/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 1,
+      "hops": [
+        {
+          "status": 301,
+          "location": "/treino/"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/performance-club/",
+      "status": 200,
+      "final": "https://landerrio.com.br/treino/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 1,
+      "hops": [
+        {
+          "status": 301,
+          "location": "/treino/"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/atacado.html",
+      "status": 200,
+      "final": "https://landerrio.com.br/atacado/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 1,
+      "hops": [
+        {
+          "status": 301,
+          "location": "/atacado/"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/varejo.html",
+      "status": 200,
+      "final": "https://landerrio.com.br/varejo/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 1,
+      "hops": [
+        {
+          "status": 301,
+          "location": "/varejo/"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/marcas.html",
+      "status": 200,
+      "final": "https://landerrio.com.br/marcas/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 1,
+      "hops": [
+        {
+          "status": 301,
+          "location": "/marcas/"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/sobre.html",
+      "status": 200,
+      "final": "https://landerrio.com.br/sobre/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 1,
+      "hops": [
+        {
+          "status": 301,
+          "location": "/sobre/"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/contato.html",
+      "status": 200,
+      "final": "https://landerrio.com.br/contato/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 1,
+      "hops": [
+        {
+          "status": 301,
+          "location": "/contato/"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/faq",
+      "status": 200,
+      "final": "https://landerrio.com.br/perguntas-frequentes/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 1,
+      "hops": [
+        {
+          "status": 301,
+          "location": "/perguntas-frequentes/"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/privacidade.html",
+      "status": 200,
+      "final": "https://landerrio.com.br/privacidade.html",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 0,
+      "hops": [
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/termos.html",
+      "status": 200,
+      "final": "https://landerrio.com.br/termos.html",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 0,
+      "hops": [
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/dieta.html",
+      "status": 200,
+      "final": "https://landerrio.com.br/dieta/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 1,
+      "hops": [
+        {
+          "status": 301,
+          "location": "/dieta/"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/nutrition",
+      "status": 200,
+      "final": "https://landerrio.com.br/dieta/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 1,
+      "hops": [
+        {
+          "status": 301,
+          "location": "/dieta/"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/nutrition-blueprint",
+      "status": 200,
+      "final": "https://landerrio.com.br/dieta/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 1,
+      "hops": [
+        {
+          "status": 301,
+          "location": "/dieta/"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/procedencia",
+      "status": 200,
+      "final": "https://landerrio.com.br/autenticidade/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 1,
+      "hops": [
+        {
+          "status": 301,
+          "location": "/autenticidade/"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/procedencia/",
+      "status": 200,
+      "final": "https://landerrio.com.br/autenticidade/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 1,
+      "hops": [
+        {
+          "status": 301,
+          "location": "/autenticidade/"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/comece/",
+      "status": 200,
+      "final": "https://landerrio.com.br/contato/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 1,
+      "hops": [
+        {
+          "status": 301,
+          "location": "/contato/"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "route": "/comecar/",
+      "status": 200,
+      "final": "https://landerrio.com.br/contato/",
+      "ssl_verify_result": 0,
+      "http_version": "2",
+      "redirects": 1,
+      "hops": [
+        {
+          "status": 301,
+          "location": "/contato/"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ]
+    }
+  ],
+  "staging_read_only": [
+    {
+      "path": "/",
+      "status": 200,
+      "final": "https://lander-rio-commercial-hml-20261122.netlify.app/",
+      "ssl_verify_result": 0,
+      "sha256": "c55b5a8cbbd229679d17e49509d8d6e3283cc23d6c155dd71f6ccc13a4a413d5"
+    },
+    {
+      "path": "/release.json",
+      "status": 200,
+      "final": "https://lander-rio-commercial-hml-20261122.netlify.app/release.json",
+      "ssl_verify_result": 0,
+      "sha256": "fa799b0004e01c9ddf01878576fdb808a0580c1d3511353af38e30420e40c51c",
+      "version": "commercial-capture-20261122"
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "final": "https://lander-rio-commercial-hml-20261122.netlify.app/robots.txt",
+      "ssl_verify_result": 0,
+      "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
+      "blocks_all": true
+    },
+    {
+      "path": "/assets/measurement-v23-2.js",
+      "status": 200,
+      "final": "https://lander-rio-commercial-hml-20261122.netlify.app/assets/measurement-v23-2.js",
+      "ssl_verify_result": 0,
+      "sha256": "fa805269854fccc35f4bed09cb7d138109dcda7a7d5db0fce3b774770b153968"
+    }
+  ],
+  "pagespeed_insights": {
+    "url": "https://landerrio.com.br/",
+    "strategy": "mobile",
+    "status": 429,
+    "reason": "RATE_LIMIT_EXCEEDED",
+    "field_metrics": null
+  }
+}

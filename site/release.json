@@ -1,14 +1,14 @@
 {
-  "release": "website-audit-20261203",
-  "version": "website-audit-20261203",
+  "release": "website-release-20261203",
+  "version": "website-release-20261203",
   "prepared_on": "2026-12-03",
   "site_id": "1632727b-a57d-4edb-85f7-9fc99bc98842",
   "base_package": "LANDER_RIO_RC10_SITE_DEPLOY.zip",
   "required_workout_endpoint_version": "1.1.0-contact-only-20261106",
-  "release_note": "Revisão técnica da experiência móvel, captação comercial, privacidade e integridade do site.",
+  "release_note": "Revisão para homologação do site e da captação comercial.",
   "integrated_module": "enciclopedia-bodybuilding-v1-2026-11-09",
-  "status": "local-audit-candidate",
-  "manifest": "manifest-website-audit-20261203.json",
+  "status": "release-candidate",
+  "manifest": "manifest-website-release-20261203.json",
   "enciclopedia_release": "v23.8",
   "enciclopedia_status": "pre-publicação; revisão científica externa pendente",
   "production_deploy_at_audit": "6afe96a8a12db106eae1b9cd",
@@ -19,10 +19,10 @@
     "commercial_capture": "Verificada em infraestrutura isolada; homologação hospedada desta revisão pendente."
   },
   "visual_provenance": "Hero: imagens selecionadas pelo usuário, preservadas desde RC2. Logos: 14 arquivos recebidos e selecionados em 13/11/2026, WebP proporcional, sem recriação, retoque ou remoção de fundo. Ver docs/LOGOS_RC5_ASSETS.json. A seleção não comprova vínculo oficial com fabricantes.",
-  "source_branch": "audit/website-engineering-2026",
+  "source_branch": "release/website-deploy-20261203",
   "recovered_base": "LANDER_RIO_TITAN_RC2_FONTE.zip",
-  "previous_candidate_commit": "9da1c86582fc3ccab1e2e28704483dba8e071783",
-  "source_base_commit": "9da1c86582fc3ccab1e2e28704483dba8e071783",
+  "previous_candidate_commit": "e412a6eccaed51681d6dd47e7f33c19e47f4fb17",
+  "source_base_commit": "e412a6eccaed51681d6dd47e7f33c19e47f4fb17",
   "indexability_held_routes": [
     "/enciclopedia/substancias/anastrozol/",
     "/enciclopedia/substancias/boldenona/",
@@ -64,7 +64,7 @@
     "/marcas/synedica/",
     "/marcas/alpha-laboratory/"
   ],
-  "revision": "website-audit-1",
+  "revision": "website-release-1",
   "previous_release_changes": [
     "GA4 e CSP reconciliados com os arquivos publicados em 14/11; nenhuma ativação nova.",
     "Teste da Hero utiliza fixture RC9 com hash, permitindo verificar pacotes sem histórico Git.",
@@ -93,6 +93,9 @@
     "Preferência por movimento reduzido, fallback sem JavaScript e imagens AVIF/WebP."
   ],
   "changes": [
+    "Home com folha de estilos consolidada, fontes locais e imagens responsivas.",
+    "Varejo e Enciclopédia com menos CSS bloqueante.",
+    "Versão de mensuração atualizada e manifesto da correção de atribuição publicada preservado.",
     "CTAs Hero encaminham para Varejo e Revendedores.",
     "Formulários comerciais com confirmação apenas após recibo do armazenamento.",
     "Chave de idempotência preservada para clique duplo e repetição após timeout.",
@@ -100,7 +103,7 @@
     "Evento commercial_request_saved separado de WhatsApp e cadastros de ferramentas.",
     "Os 339 caminhos da baseline oficial foram conciliados com o ZIP do deploy identificado em production_deploy_at_audit."
   ],
-  "previous_candidate": "digital-flagship-2026-rc14",
+  "previous_candidate": "website-audit-20261203",
   "publication_state": "environment_specific",
   "rc13_changes": [
     "Dois modelos CSV públicos sem cadastro e sem coleta de dados.",
@@ -108,9 +111,9 @@
     "Metadados, breadcrumbs visíveis e JSON-LD alinhados ao conteúdo.",
     "Auditoria GSC/GA4, mapa de palavras-chave e evidências mantidos fora da pasta publicada."
   ],
-  "previous_release": "commercial-capture-20261122",
+  "previous_release": "website-audit-20261203",
   "source_reconciled": true,
-  "source_reconciliation": "Official Netlify deploy ZIP downloaded and compared byte-for-byte; all339original paths preserved. Netlify Forms preprocessing attributes restored in source.",
+  "source_reconciliation": "O inventário histórico de 339 caminhos foi conferido com o conteúdo servido pelo domínio antes desta revisão. Foram identificados o processamento da Netlify e o manifesto adicional da correção de atribuição.",
   "publication_gates": [
     "final-candidate-hosted-recheck",
     "production-storage-and-routing-health",
@@ -118,6 +121,6 @@
   ],
   "source_archive_sha256": "1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574",
   "source_archive_file_count": 339,
-  "publication_evidence": "O mesmo artefato pode ser usado em testes e em produção. Consulte o deploy ativo do domínio no Netlify para verificar publicação e origem.",
-  "validation_scope": "Candidata de auditoria local de dezembro. A homologação hospedada de novembro pertence à versão anterior."
+  "publication_evidence": "Homologação e produção usam pacotes separados, gerados do mesmo commit. A publicação é comprovada pelo deploy ativo do provedor e pela versão entregue no domínio.",
+  "validation_scope": "Consulte as evidências da revisão e o identificador do deploy ativo para confirmar o ambiente servido."
 }

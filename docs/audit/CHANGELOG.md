@@ -1,4 +1,6 @@
-# Alterações da candidata
+# Histórico da auditoria e da candidata
+
+## Auditoria integrada pelo PR 34
 
 | Prioridade | Mudança | Arquivos ou grupos principais |
 |---|---|---|
@@ -12,4 +14,15 @@
 | P2 | Exigir a identidade dos arquivos servidos, o comportamento de rota inexistente e os contratos de layout no CI | `scripts/smoke_http.py`, `scripts/qa/audit-layout.cjs`, workflow comercial |
 | P3 | Distinguir a candidata local da homologação histórica e preservar hashes anteriores | `site/release.json`, overlay da auditoria, verificador de integridade e teste de ancestralidade |
 
-A lista exata de arquivos pode ser obtida com `git diff --name-status 9da1c86582fc3ccab1e2e28704483dba8e071783...HEAD` na branch de auditoria. Os relatórios em `docs/audit/` e as evidências em `docs/audit/evidence/` acompanham o código. [Rollback](ROLLBACK.md)
+A lista de arquivos do PR 34 pode ser obtida com `git diff --name-status 9da1c86582fc3ccab1e2e28704483dba8e071783...HEAD` na branch de auditoria. Os relatórios em `docs/audit/` e as evidências em `docs/audit/evidence/` acompanham o código. [Rollback](ROLLBACK.md)
+
+## Candidata de publicação de 3 de dezembro
+
+| Área | Alteração e evidência |
+|---|---|
+| Home | Consolidação da cascata CSS e variantes locais de imagem e fontes. Com gzip, a transferência mediana caiu de 664.757 para 368.460 bytes. Os resultados brutos incluem a amostra de 44 pontos. [Medições](evidence/release-performance-home.json) |
+| Varejo e Enciclopédia | Remoção de folhas sem uso na rota e realocação das regras usadas. As comparações de tela em 390 e 1440 px tiveram zero pixels divergentes nas duas páginas. [Resultados por rota](evidence/release-performance-routes.json) |
+| Operação | Restauração do manifesto histórico de atribuição do Google, conferido em produção. GETs públicos cobriram 106 canônicas e 19 aliases. [Comparação hospedada](LIVE-VERIFICATION.md) |
+| Homologação | O executor confere o conteúdo integral de release.json antes de submeter dados sintéticos. Produção autorizada, com validação da candidata exata nos provedores ainda pendente. [Procedimento de entrega](RELEASE-20261203.md) |
+
+A revisão do PR 34 obteve 75,50/100. A candidata atingiu 77,00/100 na mesma rubrica após nova medição laboratorial de LCP. [Cálculo](SCORECARD.md)

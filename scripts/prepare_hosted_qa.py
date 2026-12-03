@@ -28,6 +28,9 @@ def main():
    if m.isdir():target.mkdir(parents=True,exist_ok=True);continue
    if not m.isfile():raise SystemExit('Unexpected archive entry type')
    data=archive.extractfile(m).read();target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data);target.chmod(m.mode&0o777);before[str(rel)]=sha(data)
+ marker=out/'site/qa-build.json'
+ if marker.exists():raise SystemExit('Staging build marker must be absent from the source site')
+ marker.write_text(json.dumps({'source_commit':commit},indent=2)+'\n')
  config='''"$schema" = "https://open-api.netlify.com/netlify.schema.json"
 # ISOLATED QA ONLY. No build hook, deploy command, credentials or production proxy.
 [build]
@@ -66,11 +69,13 @@ export const config={path:'/api/commercial/lead',method:['POST'],rateLimit:{acti
 export default async request=>{
  try{
   if(Netlify.env.get('COMMERCIAL_EDGE_ENVIRONMENT')!=='isolated-staging'||Netlify.env.get('COMMERCIAL_SUPABASE_URL')||Netlify.env.get('COMMERCIAL_SUPABASE_SERVICE_ROLE_KEY')||Netlify.env.get('COMMERCIAL_DIRECT_FIXTURE'))throw Error('isolated_qa_configuration_required');
-  return await createEdgeHealth({endpoint:Netlify.env.get('COMMERCIAL_EDGE_ENDPOINT'),key:Netlify.env.get('COMMERCIAL_EDGE_ANON_KEY'),origin:Netlify.env.get('COMMERCIAL_ALLOWED_ORIGIN'),environment:'isolated-staging'})(request);
+  const response=await createEdgeHealth({endpoint:Netlify.env.get('COMMERCIAL_EDGE_ENDPOINT'),key:Netlify.env.get('COMMERCIAL_EDGE_ANON_KEY'),origin:Netlify.env.get('COMMERCIAL_ALLOWED_ORIGIN'),environment:'isolated-staging'})(request);
+  response.headers.set('x-lander-qa-source','__SOURCE_COMMIT__');
+  return response;
  }catch{return Response.json({ok:false,error:'temporarily_unavailable'},{status:503,headers:{'cache-control':'no-store','x-robots-tag':'noindex, nofollow, noarchive'}});}
 };
 export const config={path:'/api/commercial/health',method:['GET']};
-''')
+'''.replace('__SOURCE_COMMIT__',commit))
  deny='''// QA only. No outbound calls, credentials, form writes or production forwarding.
 export default async ()=>Response.json({ok:false,error:'disabled_in_isolated_qa'},{status:503,headers:{'cache-control':'no-store','content-type':'application/json; charset=utf-8','x-robots-tag':'noindex, nofollow, noarchive'}});
 '''

@@ -1,0 +1,39 @@
+/* The packaged Latin variable font provides the five DM Sans weights used on the homepage. */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url('/assets/home/dm-sans-variable-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Home Heading';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('/assets/home/home-heading.woff2') format('woff2');
+}
+.lfx-page .lfx-hero h1 {
+  font-family: 'Home Heading', 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+}
+
+/* Keep the full flow and anchors while allowing offscreen sections to skip initial layout. */
+main#conteudo > section:not(#inicio) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--section-height, 700px);
+}
+#marcas { --section-height: 1150px; }
+#enciclopedia { --section-height: 1150px; }
+#universo { --section-height: 860px; }
+#ciencia { --section-height: 850px; }
+#rox { --section-height: 200px; }
+@media (max-width: 900px) {
+  #enciclopedia { --section-height: 1750px; }
+}
+@media (max-width: 600px) {
+  #ciencia { --section-height: 1650px; }
+}
+@media print {
+  main#conteudo > section:not(#inicio) { content-visibility: visible; }
+}

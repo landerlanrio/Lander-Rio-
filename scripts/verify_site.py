@@ -23,7 +23,7 @@ def verify_manifest():
     manifest = json.loads((SITE/'manifest-v23-10.json').read_text(encoding='utf-8'))
     records = dict(manifest.get('files', {}))
     manifest_files = {'manifest-v23-10.json'}
-    for overlay_name in ('manifest-flagship-v25.json', 'manifest-openseo-20261112.json', 'manifest-titan-v1.json', 'manifest-digital-flagship-2026.json', 'manifest-digital-flagship-2026-rc2.json', 'manifest-digital-flagship-2026-rc3.json', 'manifest-digital-flagship-2026-rc4.json', 'manifest-digital-flagship-2026-rc5.json','manifest-digital-flagship-2026-rc6.json','manifest-digital-flagship-2026-rc6.1.json','manifest-digital-flagship-2026-rc6.2.json','manifest-digital-flagship-2026-rc6.3.json','manifest-digital-flagship-2026-rc8.json','manifest-digital-flagship-2026-rc9.json','manifest-digital-flagship-2026-rc10.json','manifest-digital-flagship-2026-rc11.json','manifest-digital-flagship-2026-rc12.json','manifest-digital-flagship-2026-rc13.json','manifest-digital-flagship-2026-rc14.json','manifest-digital-flagship-2026-rc14.1.json','manifest-digital-flagship-2026-rc14.3.json','manifest-commercial-capture-20261122.json', 'manifest-website-audit-20261203.json'):
+    for overlay_name in ('manifest-flagship-v25.json', 'manifest-openseo-20261112.json', 'manifest-titan-v1.json', 'manifest-digital-flagship-2026.json', 'manifest-digital-flagship-2026-rc2.json', 'manifest-digital-flagship-2026-rc3.json', 'manifest-digital-flagship-2026-rc4.json', 'manifest-digital-flagship-2026-rc5.json','manifest-digital-flagship-2026-rc6.json','manifest-digital-flagship-2026-rc6.1.json','manifest-digital-flagship-2026-rc6.2.json','manifest-digital-flagship-2026-rc6.3.json','manifest-digital-flagship-2026-rc8.json','manifest-digital-flagship-2026-rc9.json','manifest-digital-flagship-2026-rc10.json','manifest-digital-flagship-2026-rc11.json','manifest-digital-flagship-2026-rc12.json','manifest-digital-flagship-2026-rc13.json','manifest-digital-flagship-2026-rc14.json','manifest-digital-flagship-2026-rc14.1.json','manifest-digital-flagship-2026-rc14.3.json','manifest-commercial-capture-20261122.json', 'manifest-website-audit-20261203.json', 'manifest-website-release-20261203.json'):
         overlay_path = SITE/overlay_name
         if not overlay_path.is_file():
             continue
@@ -205,6 +205,8 @@ def main():
         expected_version = 'commercial-capture-20261122'
     if (SITE/'manifest-website-audit-20261203.json').is_file():
         expected_version = 'website-audit-20261203'
+    if (SITE/'manifest-website-release-20261203.json').is_file():
+        expected_version = 'website-release-20261203'
     if release.get('version') != expected_version:fail('unexpected-version',str(release.get('version')))
     if html_count != (106 if (SITE/'manifest-digital-flagship-2026-rc14.3.json').is_file() else 88 if expected_version in ('digital-flagship-2026-rc10','digital-flagship-2026-rc11','digital-flagship-2026-rc12','digital-flagship-2026-rc13','digital-flagship-2026-rc14','digital-flagship-2026-rc14.1') else 87 if expected_version == 'digital-flagship-2026-rc9' else 85 if expected_version == 'digital-flagship-2026-rc8' else 84 if expected_version == 'digital-flagship-2026-rc6.3' else 81):fail('unexpected-pages',str(html_count))
     print(json.dumps({'status':'PASS' if not ISSUES else 'FAIL',

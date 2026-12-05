@@ -1,0 +1,12 @@
+{
+  "version": "redirects-20261204",
+  "base_manifest": "manifest-v23-10.json",
+  "previous_manifest": "manifest-whatsapp-cta-20261205.json",
+  "source_base_commit": "fef126570eaa5e651b93ad0c3490367b254672b6",
+  "replaces_sha256": {
+    "_redirects": "588da681c5bc0c6a37fd27655f7f102d50a8aea98e1b795f47750a8cef188664"
+  },
+  "files": {
+    "_redirects": "31639610b40a4c11ab4a72e3547a9d6e2e6710ae21af848cf5795035fadb0f42"
+  }
+}

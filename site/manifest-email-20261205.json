@@ -1,0 +1,14 @@
+{
+  "base_manifest": "manifest-v23-10.json",
+  "source_base_commit": "fef126570eaa5e651b93ad0c3490367b254672b6",
+  "files": {
+    "privacidade.html": "12ffad43aab1b87b59db94a13e0968d21573453f98bd8e8b48d7f1480f853ee1",
+    "index.html": "0e999ee71782482d357e7e371af28c7b4b05b774166a2389c1b2e5bd011937cf",
+    "varejo/index.html": "6988d228d8abbab626a0d97de57274b69e4377ccdf446f3eb59766eb983d1e5e",
+    "politica-editorial/index.html": "d98527e4eb3c08e726b4c51520b812dc3364fc5554a1d3a1c75472ce213dfef1",
+    "contato/index.html": "b595c588d3988ece8733afa7a61560367b8626ca16a421be60289c6da5215d2a",
+    "autenticidade/index.html": "73e73e9750af9be8acfabc748dc4873c8386ec87a8792eb0764414bf078cbf23",
+    "business-desk/index.html": "af4f1c29e17f4470d17ee231e4c0b3e43664eb31cf13827b5d1ad1d7f605bcbe",
+    "atacado/index.html": "3869697a145e8bd4fadf290922ddc7947707e023cf46551a07370550818cdb24"
+  }
+}

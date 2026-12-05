@@ -1,0 +1,10 @@
+{
+  "base_manifest": "manifest-v23-10.json",
+  "files": {
+    "assets/enciclopedia-home.css": "6838491c8cc05a821d19e2753c79c6254df5f0264f93aec845b2aae514b76226",
+    "assets/home/flagship-2026.css": "5a7754f391f206346115e6910153f53f0e25b7cfe7029fd996984a328109bafc",
+    "atacado/index.html": "c8f08a6bc3edca8a84cf35bbc2876d296893acfd0d46740dc95cdf03412f5c0d",
+    "index.html": "7f53c16a8c68f942caaab5cd5999024c1f997a7745eb6dc58d9883ca5f1b6825",
+    "varejo/index.html": "2d2bb36087d926fa0f0c7d0aaae47253bcdd57d8a076b612cc00485255a5a8c5"
+  }
+}

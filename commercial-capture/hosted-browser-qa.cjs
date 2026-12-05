@@ -142,7 +142,7 @@ async function clean(state){assert.deepEqual(state.external,[]);assert.deepEqual
       const landing=await page.goto(QA_ORIGIN+'/?utm_source=ig&utm_medium=social&utm_campaign=lr-261122',{waitUntil:'networkidle'});assertQaHeaders(landing.headers());
       await page.getByRole('button',{name:'Somente necessário',exact:true}).click();
       const navigation=page.waitForResponse(r=>r.url()===QA_ORIGIN+'/'+profile+'/'&&r.request().isNavigationRequest());
-      await page.locator('.hero-cta[data-profile="'+profile+'"]').click();await page.waitForURL(QA_ORIGIN+'/'+profile+'/');
+      await page.locator('.lfx-hero-actions a[href="/'+profile+'/"]').click();await page.waitForURL(QA_ORIGIN+'/'+profile+'/');
       assertQaHeaders((await navigation).headers());
       const form=page.locator('[data-commercial-request]'),email=run+'-'+width+'-'+profile+'@example.test';
       await form.locator('[name=name]').fill('Pessoa Fictícia '+width+' '+profile);

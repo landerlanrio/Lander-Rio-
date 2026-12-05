@@ -793,7 +793,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;line-height:
   .flagship-2026 #lr-privacy button { font-family: Arial, sans-serif; }
 }
 
-/* LANDER RIO RC14.3 — legible, equal-priority commercial paths. No new font or JS request. */
+/* Commercial paths in the homepage hero. */
 .flagship-2026 .lfx-hero-actions .hero-cta {
   min-height: 58px!important;
   font-size: clamp(12px, 1.08vw, 14px)!important;
@@ -819,6 +819,35 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;line-height:
 }
 @media (max-width: 360px) {
   .flagship-2026 .lfx-hero-actions .hero-cta { font-size: 12px!important; }
+}
+
+/* Direct contact comes first; both service pages stay within reach. */
+.flagship-2026 .lfx-hero-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+}
+.flagship-2026 .lfx-hero-actions .hero-cta {
+  grid-column: 1 / -1;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 16px!important;
+}
+.flagship-2026 .lr-profile-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 0;
+  color: #f2f4ec;
+  text-align: center;
+  font: 600 14px/1.3 'DM Sans', Arial, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.flagship-2026 .lr-profile-link:hover { color: #b7e32b; }
+.flagship-2026 .lfx-hero-actions a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 /* content/home-performance.css */
 /* The packaged Latin variable font provides the five DM Sans weights used on the homepage. */

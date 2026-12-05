@@ -643,6 +643,12 @@
       "canonical": "https://landerrio.com.br/enciclopedia/cadernos/unidades-motoras/",
       "indexable": true,
       "reason": "published_public_content"
+    },
+    {
+      "path": "ferramentas/custo-da-proteina/index.html",
+      "canonical": "https://landerrio.com.br/ferramentas/custo-da-proteina/",
+      "indexable": true,
+      "reason": "proposed_educational_utility_pending_release_approval"
     }
   ]
 }

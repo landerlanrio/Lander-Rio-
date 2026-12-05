@@ -1,0 +1,32 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.join(__dirname,'..','site');
+const html=fs.readFileSync(path.join(root,'ferramentas/custo-da-proteina/index.html'),'utf8');
+const source=fs.readFileSync(path.join(root,'assets/prumo-v1.js'),'utf8');
+function fixture(){
+  let focus=null; const elements=new Map(),storage=new Map();
+  function el(id='') { return {id,value:'',hidden:false,textContent:'',dataset:{},children:[],attrs:{},handlers:{},className:'',classList:{add(){},remove(){}},append(...a){this.children.push(...a)},replaceChildren(...a){this.children=a},setAttribute(k,v){this.attrs[k]=v},removeAttribute(k){delete this.attrs[k]},addEventListener(k,f){this.handlers[k]=f},focus(){focus=this.id},closest(){return {open:false}},select(){}}; }
+  const get=id=>{if(!elements.has(id))elements.set(id,el(id));return elements.get(id)};
+  const document={getElementById:get,createElement:()=>el(),querySelectorAll(s){return s==='.field-error'?[...elements.values()].filter(x=>x.id.endsWith('-error')):[...elements.values()].filter(x=>x.attrs['aria-invalid'])},querySelector(s){return this.querySelectorAll(s)[0]},execCommand(){return false}};
+  const ctx={document,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},navigator:{},window:{isSecureContext:false},console,Intl};
+  vm.createContext(ctx);
+  // Expose closure functions only in test VM, never in the shipped script.
+  vm.runInContext(source.replace('$("compare-fields").disabled=false;\nrefreshSaved();\ncompare(false);','globalThis.qa={parseNumber,calculate,readInputs,compare,fill,examples,validStored,escapeXML,summary,svgCard};'),ctx);
+  return {q:ctx.qa,get,storage,focus:()=>focus,run:(id,event='click')=>get(id).handlers[event]({preventDefault(){}})};
+}
+const almost=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
+test('Fórmula A e B',()=>{let {q}=fixture();q.fill(q.examples);let [a,b]=q.calculate(q.readInputs());almost(a.totalProtein,720);almost(a.food25,31.25);almost(a.cost25,120*25/720);almost(b.cost25,5.25);almost(b.food25,37.5)});
+for(const [raw,want] of [['120,00',120],['1.000',1000],['1.000,50',1000.5],['0,01',.01],['20.5',20.5],[' 25 ',25]])test('Número '+raw,()=>almost(fixture().q.parseNumber(raw),want));
+for(const raw of ['','-1','1e4','NaN','Infinity','1,2,3','R$ 10'])test('Rejeita '+JSON.stringify(raw),()=>assert.ok(Number.isNaN(fixture().q.parseNumber(raw))));
+for(const [field,val] of [['a-price','0'],['a-net','0'],['a-serving','901'],['a-protein','31'],['a-protein','0'],['b-price','100001'],['a-name',''],['a-name','a\u0000b']])test('Validação '+field+'='+JSON.stringify(val),()=>{let f=fixture();f.q.fill(f.q.examples);f.get(field).value=val;assert.equal(f.q.readInputs(),null);assert.equal(f.get(field).attrs['aria-invalid'],'true')});
+test('Resultado obsoleto é ocultado na edição',()=>{const f=fixture();f.q.fill(f.q.examples);assert.equal(f.q.compare(),true);assert.equal(f.get('results').hidden,false);f.run('compare-form','input');assert.equal(f.get('results').hidden,true)});
+test('Submit válido move foco ao resultado',()=>{const f=fixture();f.q.fill(f.q.examples);f.run('compare-form','submit');assert.equal(f.focus(),'results-title')});
+test('Submit inválido move foco ao campo',()=>{const f=fixture();f.q.fill(f.q.examples);f.get('a-price').value='0';f.run('compare-form','submit');assert.equal(f.focus(),'a-price')});
+test('Subcentavos: valores exibidos distintos',()=>{const f=fixture();f.q.fill(f.q.examples);for(const prefix of ['a','b'])for(const field of ['net','serving','protein'])f.get(prefix+'-'+field).value='25';f.get('a-price').value='4,004';f.get('b-price').value='4,006';f.q.compare();assert.match(f.get('insight').textContent,/menos de R\$ 0,01/)});
+test('Subcentavos: empate na apresentação',()=>{const f=fixture();f.q.fill(f.q.examples);for(const prefix of ['a','b'])for(const field of ['net','serving','protein'])f.get(prefix+'-'+field).value='25';f.get('a-price').value='4,004';f.get('b-price').value='4,003';f.q.compare();assert.match(f.get('insight').textContent,/equivalentes/)});
+test('Salvar, restaurar e excluir somente a chave própria',()=>{const f=fixture();f.q.fill(f.q.examples);f.q.compare();assert.equal(f.storage.size,0);f.storage.set('outra-chave','intacta');f.run('save');assert.ok(f.storage.has('landerlan.prumo.v1'));f.get('a-price').value='9';f.run('restore');assert.equal(f.get('a-price').value,'120,00');f.run('erase');assert.equal(f.storage.has('landerlan.prumo.v1'),false);assert.equal(f.storage.get('outra-chave'),'intacta');assert.equal(f.get('a-price').value,'')});
+test('Dados corrompidos e propriedade herdada não aceitos',()=>{const {q}=fixture();assert.equal(q.validStored({version:2,rows:q.examples,origin:'example'}),false);assert.equal(q.validStored({version:1,rows:[{...q.examples[0],basis:'__proto__'},q.examples[1]],origin:'example'}),false)});
+test('Nome tratado como texto e exportação XML escapada',()=>{const f=fixture();f.q.fill(f.q.examples);f.get('a-name').value='<svg/onload=alert(1)>';f.q.compare();const s=f.q.svgCard();assert.ok(!s.includes('<svg/onload'));assert.match(s,/&lt;svg\/onload=alert\(1\)&gt;/);assert.match(s,/width="1080" height="1350"/);assert.match(s,/Não é recomendação por refeição/);assert.match(s,/landerrio\.com\.br\/ferramentas\/custo-da-proteina/)});
+test('HTML: scripts externos, formulário sem name e desabilitado sem JS',()=>{assert.match(html,/<script defer src="\/assets\/prumo-v1\.js"><\/script>/);assert.doesNotMatch(html,/<script(?:\s[^>]*)?>\s*[^<\s]/);assert.match(html,/<fieldset id="compare-fields" disabled>/);assert.doesNotMatch(html,/<(?:input|select)[^>]*\sname=/);assert.match(html,/form-action 'none'/);assert.match(html,/connect-src 'none'/);assert.match(html,/id="example-title"/);assert.match(html,/id="method-title"/)});
+test('HTML: canonical, H1 único e ausência de captação',()=>{assert.match(html,/<link rel="canonical" href="https:\/\/landerrio\.com\.br\/ferramentas\/custo-da-proteina\/">/);assert.equal((html.match(/<h1\b/g)||[]).length,1);assert.doesNotMatch(html,/wa\.me|type="(?:tel|email)"|posthog|googletagmanager/);assert.match(html,/<meta name="robots" content="index,follow">/)});
+test('JS: não há rede, rastreador ou dependência',()=>{assert.doesNotMatch(source,/\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket|gtag|posthog)\s*\(/);assert.doesNotMatch(source,/\b(?:eval|Function)\s*\(/)});

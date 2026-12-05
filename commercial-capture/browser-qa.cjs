@@ -67,7 +67,7 @@ async function prepare(width,profile,suffix,{consent=false}={}) {
   const state=await context(width); const {page}=state;
   await page.goto(host+'/?utm_source=ig&utm_medium=social&utm_campaign=lr-261122',{waitUntil:'networkidle'});
   await page.getByRole('button',{name:consent?'Permitir medição':'Somente necessário',exact:true}).click();
-  await page.locator('.hero-cta[data-profile="'+profile+'"]').click();
+  await page.locator('.lfx-hero-actions a[href="/'+profile+'/"]').click();
   await page.waitForURL(host+'/'+profile+'/');
   const form=page.locator('[data-commercial-request]');
   const email=run+'-'+suffix+'@example.test';
@@ -311,7 +311,7 @@ async function verifyNoLeaks(state) {assert.deepEqual(state.external,[]); assert
     await page.addInitScript(()=>window.addEventListener('lander:measurement',event=>window.recordSyntheticMeasurement(event.detail)));
     await page.goto(host+'/?utm_source=ig&utm_medium=social&utm_campaign=lr-261122',{waitUntil:'networkidle'});
     await page.getByRole('button',{name:'Permitir medição',exact:true}).click();
-    await page.locator('.hero-cta[data-profile="'+profile+'"]').click(); await page.waitForURL(host+'/'+profile+'/');
+    await page.locator('.lfx-hero-actions a[href="/'+profile+'/"]').click(); await page.waitForURL(host+'/'+profile+'/');
     await page.waitForTimeout(150);
     const expected=profile==='varejo'?'retail_selected':'wholesale_selected';
     assert.equal(events.filter(e=>e.event===expected).length,1); assert.equal(events.filter(e=>e.event==='whatsapp_open_click').length,0);

@@ -70,7 +70,18 @@
  function selectTab(index,focus=false){const data=panels[index];if(!data)return;$$('[data-tab]').forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));b.tabIndex=i===index?0:-1;b.classList.toggle('active',i===index);b.lastElementChild.textContent=i===index?'●':'↗';if(i===index&&focus)b.focus();});$('#universe-panel').setAttribute('aria-labelledby','universe-tab-'+index);$('.lfx-universe-content>small').textContent=data.eyebrow;$('.lfx-universe-content>h3').textContent=data.heading;$('.lfx-universe-content>p').textContent=data.copy;$('.lfx-universe-photo').className='lfx-universe-photo lfx-panel-'+data.image;$('#universe-link').href=data.href;$('#universe-link').firstChild.textContent=data.cta+' ';}
  $$('[data-tab]').forEach((b,index)=>{b.addEventListener('click',()=>selectTab(index));b.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(index+1)%3;if(e.key==='ArrowLeft')next=(index+2)%3;if(e.key==='Home')next=0;if(e.key==='End')next=2;if(next!==undefined){e.preventDefault();selectTab(next,true);}});});
  $$('[data-rox-open]').forEach(b=>b.addEventListener('click',()=>{const launcher=$('[data-rox-launcher]');if(launcher&&launcher.getAttribute('aria-expanded')!=='true')launcher.click();}));
- document.addEventListener('click',e=>{const brand=e.target.closest('[data-brand]');if(brand)window.LanderMeasurement?.push('brand_interaction',{placement:brand.closest('#inicio')?'hero':'brand-directory'});const profile=e.target.closest('.hero-cta');if(profile)window.LanderMeasurement?.push(profile.dataset.profile==='atacado'?'wholesale_selected':'retail_selected',{profile:profile.dataset.profile,placement:'hero'});});
+ document.addEventListener('click', event => {
+  const brand = event.target.closest('[data-brand]');
+  if (brand) window.LanderMeasurement?.push('brand_interaction', {placement: brand.closest('#inicio') ? 'hero' : 'brand-directory'});
+
+  const link = event.target.closest('.lfx-hero-actions a[data-profile]:not([data-wa])');
+  if (!link) return;
+  const profile = link.dataset.profile;
+  if (profile === 'atacado' || profile === 'varejo') {
+   const name = profile === 'atacado' ? 'wholesale_selected' : 'retail_selected';
+   window.LanderMeasurement?.push(name, {profile, placement: 'hero'});
+  }
+ });
  let heroSeen=false,heroVisible=false;const measureHero=()=>{if(!heroSeen&&heroVisible&&window.LanderMeasurement?.push('hero_view',{placement:'hero'}))heroSeen=true;};
  if('IntersectionObserver' in window){new IntersectionObserver(([entry])=>{heroVisible=entry.isIntersecting;measureHero();},{threshold:.2}).observe($('#inicio'));window.addEventListener('lander:consent',measureHero);
   const animationObserver=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('lfx-in-view',e.isIntersecting)),{rootMargin:'100px'});$$('.lfx-marquee,.lfx-rox').forEach(e=>animationObserver.observe(e));}

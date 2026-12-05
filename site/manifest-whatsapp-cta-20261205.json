@@ -1,0 +1,12 @@
+{
+  "base_manifest": "manifest-v23-10.json",
+  "files": {
+    "assets/enciclopedia-home.css": "6838491c8cc05a821d19e2753c79c6254df5f0264f93aec845b2aae514b76226",
+    "assets/experience-rc9.css": "b2cc7d847d0a6b8b4452767439d08d989eac8b60d4b48c659adcfbbd9efe4f8f",
+    "assets/flagship-reference-rc6.js": "e85dcf78d21104ef72517ca10fc8bd816073693abf58b12bd61842e2fa875f71",
+    "assets/home/flagship-2026.css": "1b211813ced712f15f8ceab112d1251c69705c8c3e593d89b27799734a84e9ec",
+    "atacado/index.html": "c3ed9a0ace208a5d3683fdd7195d89d98f8e3af2b0016816bc9078aea860e49e",
+    "index.html": "9d5f6aa9459cbbd3e0fe3fd470797b66de41f5ce98af6c87a9091c6c5978e9a9",
+    "varejo/index.html": "cd69e26d9575811203e5589b3ae08767ecc4e545080b98bb119b709cabab3aea"
+  }
+}

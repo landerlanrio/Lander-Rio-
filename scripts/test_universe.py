@@ -142,9 +142,14 @@ class Universe(unittest.TestCase):
         self.assertEqual(re.search(r'<picture.*?</picture>', new, re.S)[0], responsive_picture)
         self.assertEqual(re.search(r'<h1.*?</h1>', old, re.S)[0], re.search(r'<h1.*?</h1>', new, re.S)[0])
         hero_links=[a for t,a in Doc(new).tags if t=='a' and a.get('data-placement')=='hero']
-        self.assertEqual({a.get('data-profile'):a.get('href') for a in hero_links},{'atacado':'/atacado/','varejo':'/varejo/'})
-        self.assertEqual(len(hero_links),2)
-        self.assertTrue(all('data-wa' not in a and 'target' not in a for a in hero_links))
+        self.assertEqual(len(hero_links), 3)
+        primary, *routes = hero_links
+        self.assertEqual(primary.get('data-profile'), 'geral')
+        self.assertIn('data-wa', primary)
+        self.assertTrue(primary['href'].startswith('https://wa.me/5521920043538?text='))
+        self.assertEqual({a.get('data-profile'): a.get('href') for a in routes},
+                         {'atacado': '/atacado/', 'varejo': '/varejo/'})
+        self.assertTrue(all('data-wa' not in a and 'target' not in a for a in routes))
     def test_directory_without_javascript_has_all_destinations(self):
         text=(S/'marcas/index.html').read_text(); tags=Doc(text).tags
         cards=[a for t,a in tags if t=='a' and 'data-brand' in a]

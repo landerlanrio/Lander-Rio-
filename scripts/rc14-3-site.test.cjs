@@ -7,21 +7,47 @@ const root = path.resolve(__dirname, '..');
 const site = path.join(root, 'site');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 
-test('the hero has legible, differentiated commercial paths and an honest handoff', () => {
+test('the homepage leads with a direct WhatsApp link and keeps both service paths', () => {
   const home = read('site/index.html');
-  const css = read('site/assets/enciclopedia-home.css');
-  assert.equal((home.match(/class="lr-hero-handoff"/g) || []).length, 1);
-  assert.match(home, /a mensagem pronta só é enviada se você confirmar/i);
-  const hero = home.slice(home.indexOf('<div class="lfx-hero-actions">'), home.indexOf('</div>', home.indexOf('<div class="lfx-hero-actions">')));
-  assert.equal((hero.match(/class="[^"]*hero-cta/g) || []).length, 2);
-  assert.match(hero, /data-profile="atacado"/);
-  assert.match(hero, /data-profile="varejo"/);
-  assert.match(hero, /href="\/atacado\/"/);
-  assert.match(hero, /href="\/varejo\/"/);
-  assert.doesNotMatch(hero, /data-wa|wa\.me|target="_blank"/);
-  assert.match(css, /LANDER RIO RC14\.3/);
-  assert.match(css, /font-size:\s*13px!important/);
-  assert.match(css, /min-height:\s*56px!important/);
+  const start = home.indexOf('<div class="lfx-hero-actions">');
+  assert.ok(start >= 0);
+  const hero = home.slice(start, home.indexOf('</div>', start));
+  const links = [...hero.matchAll(/<a ([^>]+)>([^<]*)/g)];
+  assert.equal(links.length, 3);
+  const [, first, label] = links[0];
+  const target = new URL(first.match(/href="([^"]+)"/)[1]);
+  assert.equal(target.origin, 'https://wa.me');
+  assert.equal(target.pathname, '/5521920043538');
+  assert.match(target.searchParams.get('text'), /Vim pelo site da LANDER RIO/);
+  assert.match(label, /Falar no WhatsApp/i);
+  for (const attr of ['data-wa=""', 'data-placement="hero"', 'data-profile="geral"']) {
+    assert.ok(first.includes(attr));
+  }
+  assert.match(links[1][1], /href="\/atacado\/"/);
+  assert.match(links[2][1], /href="\/varejo\/"/);
+  assert.match(home, /Você pode editar a mensagem antes de enviar/);
+});
+
+test('each service page leads with its WhatsApp draft and keeps the email form', () => {
+  for (const profile of ['atacado', 'varejo']) {
+    const page = read('site/' + profile + '/index.html');
+    const start = page.indexOf('<div class="actions">', page.indexOf('<section class="document-head">'));
+    assert.ok(start >= 0);
+    const actions = page.slice(start, page.indexOf('</div>', start));
+    const links = [...actions.matchAll(/<a ([^>]+)>([^<]*)/g)];
+    assert.equal(links.length, 3);
+    const attrs = links[0][1];
+    assert.ok(attrs.includes('data-profile="' + profile + '"'));
+    assert.match(attrs, /data-placement="hero"/);
+    assert.match(attrs, /data-wa=/);
+    const target = new URL(attrs.match(/href="([^"]+)"/)[1]);
+    assert.equal(target.origin + target.pathname, 'https://wa.me/5521920043538');
+    assert.ok(target.searchParams.get('text').includes(profile));
+    assert.match(links[0][2], /WhatsApp/);
+    assert.match(links[1][1], /href="#solicitacao"/);
+    assert.match(links[2][1], /href="#consulta"/);
+    assert.match(page, /data-commercial-request/);
+  }
 });
 
 test('14 curated brands navigate to real educational pages, not a checkout', () => {

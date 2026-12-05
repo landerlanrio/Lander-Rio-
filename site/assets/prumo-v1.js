@@ -110,6 +110,22 @@ $("download").addEventListener("click",()=>{
  try{const blob=new Blob([svgCard()],{type:"image/svg+xml;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="landerlan-prumo-comparacao.svg";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$("action-status").textContent="Cartão SVG preparado para download, com identificação da calculadora e método.";}
  catch(e){$("action-status").textContent="Não foi possível gerar o cartão neste navegador. Você pode copiar o resumo.";}
 });
+$("download-png").addEventListener("click",async()=>{
+ if(!current)return;
+ const button=$("download-png");button.disabled=true;
+ try{
+  const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgCard());
+  await img.decode();
+  const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1350;
+  const ctx=canvas.getContext("2d");if(!ctx)throw Error("canvas");
+  ctx.drawImage(img,0,0,1080,1350);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+  if(!blob)throw Error("png");
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="landerlan-prumo-comparacao.png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+  $("action-status").textContent="Cartão PNG preparado para download. Você escolhe onde compartilhar.";
+ }catch(e){$("action-status").textContent="Não foi possível gerar o PNG neste navegador. Baixe o SVG ou copie o resumo.";}
+ finally{button.disabled=false;}
+});
 $("compare-fields").disabled=false;
 refreshSaved();
 compare(false);

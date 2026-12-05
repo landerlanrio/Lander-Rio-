@@ -1,10 +1,16 @@
 {
   "base_manifest": "manifest-v23-10.json",
   "files": {
-    "ferramentas/custo-da-proteina/index.html": "3dbad63063a809995f20a87670399d6af1543683508645861bf9a834125ee2f3",
+    "ferramentas/custo-da-proteina/index.html": "15fb547fc53aa144d20a6f821d1b8cf2eca82b94f769843d98c642497b31c5ec",
     "assets/prumo-v1.css": "42516a782da22c2548a01e88d59615b25de7f1651f2730081aaef6c2cf23b0df",
-    "assets/prumo-v1.js": "acd1a8f51564ba553518c32540d4b38675cf9709f2d039f82005794d4a602b1e",
+    "assets/prumo-v1.js": "05e249e2137bcbff9734ad0e29007904a86b475ec327d783adf8e0a419d08989",
     "ferramentas/index.html": "135fc891353ceae05da37265fd3e838469893864b5cb16a9d91e967e5777b5e2",
-    "sitemap.xml": "b1c896728d7073f86975bde63c63d6875774df0dae4226569d81d0548de31da4"
+    "sitemap.xml": "b1c896728d7073f86975bde63c63d6875774df0dae4226569d81d0548de31da4",
+    "dieta/index.html": "a1921ec6847c71afb64a84a32316c80db2b337f6c77d1dbca81493ca815a7f32",
+    "dieta/app-v21.js": "93bbb044f91590064046206c5bf6a1212e2a2bf7fea1ea0f0b3d563e312b280d",
+    "treino/index.html": "59b3ee6f4e47126190127e1bcbdbd27c5b8b19914da8254a2d8bac2b3340d6ad",
+    "assets/training-v21.js": "04cda7b6b708c08e03ceece57513c7e0e548aef5f7a9c76ed5da45575ed2fa6a",
+    "conteudos/planejar-compras-refeicoes-semana/index.html": "56afd4aa66b0749d8480ca43586322a464d9a220133d4776a4238c5b207c0bd4",
+    "conteudos/alimento-cru-cozido-registro/index.html": "402e518f2e5ba2aadd5563b0781afb5fb8cea807f611b1cd2427ba0fb55e3181"
   }
 }

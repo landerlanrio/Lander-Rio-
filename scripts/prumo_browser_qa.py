@@ -142,6 +142,13 @@ def main():
             event.value.save_as(str(file))
             svg = file.read_text()
             check("SVG exports valid dimensions, fictional label and no script", 'width="1080" height="1350"' in svg and "EXEMPLOS E PREÇOS FICTÍCIOS" in svg and "<script" not in svg)
+            with page.expect_download(timeout=10000) as png_event:
+                page.locator("#download-png").click()
+            png_file = Path(temp) / "test-card.png"
+            png_event.value.save_as(str(png_file))
+            png = png_file.read_bytes()
+            check("PNG share card signature and 1080 x 1350 dimensions",
+                  png[:8] == b"\x89PNG\r\n\x1a\n" and int.from_bytes(png[16:20],"big") == 1080 and int.from_bytes(png[20:24],"big") == 1350 and len(png) > 10000)
             for prefix, price in (("a", "4,004"), ("b", "4,006")):
                 for field in ("net", "serving", "protein"):
                     page.locator(f"#{prefix}-{field}").fill("25")

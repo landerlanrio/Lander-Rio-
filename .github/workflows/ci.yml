@@ -60,6 +60,7 @@ jobs:
         run: |
           python3 -m pip install --disable-pip-version-check playwright==1.57.0
           python3 scripts/prumo_browser_qa.py
+          python3 scripts/utility_preview_browser_qa.py
 
 # IMPORTANT: No deploy job. Production stays on manual Netlify deploy.
 

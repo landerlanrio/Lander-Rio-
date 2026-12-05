@@ -1,4 +1,4 @@
-/* LANDER RIO — direct contact, optional context. No automatic message sending. */
+/* LANDERLAN RIO — direct contact, optional context. No automatic message sending. */
 (()=>{'use strict';
 const PHONE='5521920043538',body=document.body,menu=document.querySelector('.menu-toggle');
 const profiles={geral:'',varejo:'no varejo',atacado:'como revendedor no atacado'};
@@ -6,7 +6,7 @@ const subjects={consulta:'Podem me informar disponibilidade e condições de ate
 const select=document.querySelector('#profile-select'),subject=document.querySelector('#subject-select'),city=document.querySelector('#city-input'),volume=document.querySelector('#reseller-volume-select');
 let profile=body.dataset.profile||'geral';
 const track=(name,params)=>window.LanderMeasurement?.push(name,params);
-function message(p=profile){let msg='Olá! Vim pelo site da LANDER RIO.';if(profiles[p])msg+=' Quero atendimento '+profiles[p]+'.';msg+=' '+(subjects[subject?.value]||subjects.consulta);const place=(city?.value||'').trim().replace(/[\r\n\u0000-\u001f]/g,' ').slice(0,60);if(place)msg+=' Minha cidade: '+place+'.';const amount=volume?.value||'';if(p==='atacado'&&amount)msg+=' Volume estimado para revenda: '+amount+'.';return msg;}
+function message(p=profile){let msg='Olá! Vim pelo site da LANDERLAN RIO.';if(profiles[p])msg+=' Quero atendimento '+profiles[p]+'.';msg+=' '+(subjects[subject?.value]||subjects.consulta);const place=(city?.value||'').trim().replace(/[\r\n\u0000-\u001f]/g,' ').slice(0,60);if(place)msg+=' Minha cidade: '+place+'.';const amount=volume?.value||'';if(p==='atacado'&&amount)msg+=' Volume estimado para revenda: '+amount+'.';return msg;}
 function update(){profile=select?.value||profile;const text=message();document.querySelectorAll('[data-dynamic-wa]').forEach(a=>{a.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(text);a.dataset.profile=profile;});const preview=document.querySelector('#message-preview');if(preview)preview.textContent=text;document.querySelectorAll('[data-wa-web]').forEach(a=>a.href='https://web.whatsapp.com/send?phone='+PHONE+'&text='+encodeURIComponent(text));}
 select?.addEventListener('change',()=>{update();track('profile_selected',{profile,placement:'optional-context'})});
 subject?.addEventListener('change',()=>{update();track('cta_interaction',{profile,placement:'optional-context',action:'subject_changed'})});city?.addEventListener('input',update);volume?.addEventListener('change',update);if(select)update();

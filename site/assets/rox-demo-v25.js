@@ -1,4 +1,4 @@
-/* LANDER RIO — ROX offline FAQ demonstrator. No API, storage, persistence or auto messages.
+/* LANDERLAN RIO — ROX offline FAQ demonstrator. No API, storage, persistence or auto messages.
    Not the ROX 2.0 backend. Only links to an explicit WhatsApp chat after visitor consent. */
 (()=>{'use strict';
 const root=document.querySelector('[data-rox-root]');if(!root)return;
@@ -28,17 +28,17 @@ return 'unknown';}
 const answers={
 medical:'Temos conteúdos educativos sobre ciência e saúde, mas não indicamos doses, uso, aquisição ou tratamento de medicamentos. Para questões clínicas, procure um profissional habilitado.',
 human:'Posso abrir o WhatsApp oficial. A equipe precisa confirmar informações comerciais; nenhuma mensagem é enviada automaticamente por mim.',
-wholesale:'A LANDER RIO tem atendimento específico para revendedores. Confira /atacado/; quantidade, disponibilidade e condições são confirmadas diretamente com a equipe.',
+wholesale:'A LANDERLAN RIO tem atendimento específico para revendedores. Confira /atacado/; quantidade, disponibilidade e condições são confirmadas diretamente com a equipe.',
 retail:'Para consultas individuais, há um caminho próprio em /varejo/. A equipe confirma quais solicitações pode atender e as condições aplicáveis.',
-partners:'Para propor uma parceria, apresente sua atuação e proposta pelo canal de contato da LANDER RIO. Não posso prometer aprovação ou condições.',
+partners:'Para propor uma parceria, apresente sua atuação e proposta pelo canal de contato da LANDERLAN RIO. Não posso prometer aprovação ou condições.',
 commerce:'Preço, estoque, condições, pagamento, prazo e envio exigem confirmação humana. Posso preparar um encaminhamento para o WhatsApp oficial, sem enviar por você.',
 training:'Você pode começar pela ferramenta gratuita de treino em /treino/. Ela organiza uma ficha educativa conforme dados informados, sem substituir orientação profissional.',
 diet:'A ferramenta de dieta está em /dieta/: estimativas de energia, refeições e organização alimentar. É educativa e não constitui prescrição individual.',
 recovery:'Explore nossos guias sobre treino, descanso e organização da rotina. São conteúdos educativos; dificuldades persistentes para dormir precisam de avaliação profissional.',
 science:'Nossos guias ficam em /conteudos/ e a enciclopédia informativa em /enciclopedia/. Eles não substituem avaliação profissional.',
 privacy:'Este ROX de demonstração não transmite nem armazena o texto digitado. Confira os termos em /privacidade para conhecer as práticas gerais do site.',
-aboutrox:'Sou a demonstração offline do ROX, guia digital da LANDER RIO. Respondo dúvidas básicas e indico caminhos. O agente de IA conectado ainda não está ativo nesta versão.',
-brand:'LANDER RIO — PERFORMANCE CULTURE reúne conteúdo sobre musculação e ciência da performance, ferramentas gratuitas e atendimento por caminhos separados.',
+aboutrox:'Sou a demonstração offline do ROX, guia digital da LANDERLAN RIO. Respondo dúvidas básicas e indico caminhos. O agente de IA conectado ainda não está ativo nesta versão.',
+brand:'LANDERLAN RIO — PERFORMANCE CULTURE reúne conteúdo sobre musculação e ciência da performance, ferramentas gratuitas e atendimento por caminhos separados.',
 hello:'Olá! Sou o ROX. Quer saber sobre treino, dieta, ciência, varejo, revenda ou atendimento?',
 thanks:'À disposição. Quer explorar alguma ferramenta ou falar com nossa equipe?',
 unknown:'Não tenho uma resposta verificada para isso nesta demonstração. Posso ajudar com treino, dieta, conteúdos, varejo, revenda e atendimento humano.'};
@@ -46,12 +46,12 @@ function append(text,who){const el=document.createElement('div');el.className='v
 // Trusted internal destinations only; user input is always rendered as plain text.
 function appendActions(message,kind,mode){
  if(mode==='clinical'||kind==='medical')return;
- const routes={training:[['Abrir ferramenta de treino','/treino/']],diet:[['Abrir ferramenta de dieta','/dieta/']],science:[['Explorar conteúdos','/conteudos/']],recovery:[['Explorar conteúdos de treino e recuperação','/conteudos/']],privacy:[['Ver política de privacidade','/privacidade']],brand:[['Conhecer a LANDER RIO','/sobre/']]};
+ const routes={training:[['Abrir ferramenta de treino','/treino/']],diet:[['Abrir ferramenta de dieta','/dieta/']],science:[['Explorar conteúdos','/conteudos/']],recovery:[['Explorar conteúdos de treino e recuperação','/conteudos/']],privacy:[['Ver política de privacidade','/privacidade']],brand:[['Conhecer a LANDERLAN RIO','/sobre/']]};
  const links=routes[mode==='privacy'?'privacy':kind];if(!links)return;
  const nav=document.createElement('nav');nav.className='lr-rox-actions';nav.setAttribute('aria-label','Caminhos sugeridos');
  links.forEach(([label,href])=>{const link=document.createElement('a');link.textContent=label;link.href=href;nav.appendChild(link)});message.appendChild(nav);log.scrollTop=log.scrollHeight;
 }
-function setHandoff(kind){const category={human:'atendimento humano',wholesale:'atacado e revenda',retail:'atendimento individual',partners:'parcerias',commerce:'informações comerciais'}[kind];if(!category)return;handoff.hidden=false;handoff.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá! Vim pelo ROX no site da LANDER RIO e gostaria de orientação sobre '+category+'.');handoff.dataset.profile=kind==='wholesale'?'atacado':kind==='retail'?'varejo':'geral';}
+function setHandoff(kind){const category={human:'atendimento humano',wholesale:'atacado e revenda',retail:'atendimento individual',partners:'parcerias',commerce:'informações comerciais'}[kind];if(!category)return;handoff.hidden=false;handoff.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá! Vim pelo ROX no site da LANDERLAN RIO e gostaria de orientação sobre '+category+'.');handoff.dataset.profile=kind==='wholesale'?'atacado':kind==='retail'?'varejo':'geral';}
 async function ask(raw){
  if(turns>=MAX)return;
  const value=String(raw||'').trim().slice(0,240);

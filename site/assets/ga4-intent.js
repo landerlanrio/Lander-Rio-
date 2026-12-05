@@ -45,7 +45,7 @@
    tag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
    tag('js',new Date());
    searchReferrer=approvedSearchOrigin();
-   tag('config',id,{...landingCampaign(),send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:cleanLocation(),page_referrer:searchReferrer,page_title:'LANDER RIO'});
+   tag('config',id,{...landingCampaign(),send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:cleanLocation(),page_referrer:searchReferrer,page_title:'Landerlan Rio'});
    const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;script.referrerPolicy='no-referrer';document.head.appendChild(script);
   }
   if(!granted){window['ga-disable-'+id]=false;tag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});granted=true;}
@@ -57,7 +57,7 @@
   let event=data.event;if(event==='site_visit'){if(pageSent)return false;pageSent=true;event='page_view';}
   // This upstream event requires backend_confirmed=true in measurement-v23-2.js.
   if(event==='utility_registration_confirmed')event='generate_lead';
-  const params={send_to:id,page_location:cleanLocation(),page_referrer:searchReferrer,page_title:'LANDER RIO',page_type:data.page,measurement_version:'intent-0.3.1'};
+  const params={send_to:id,page_location:cleanLocation(),page_referrer:searchReferrer,page_title:'Landerlan Rio',page_type:data.page,measurement_version:'intent-0.3.1'};
   for(const [key,options]of Object.entries(values))if(options.includes(data[key]))params[key]=data[key];
   if(event==='generate_lead')params.lead_type='utility_registration';
   if(config.debug===true)params.debug_mode=true;

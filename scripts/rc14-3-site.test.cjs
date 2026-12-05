@@ -18,7 +18,7 @@ test('the homepage leads with a direct WhatsApp link and keeps both service path
   const target = new URL(first.match(/href="([^"]+)"/)[1]);
   assert.equal(target.origin, 'https://wa.me');
   assert.equal(target.pathname, '/5521920043538');
-  assert.match(target.searchParams.get('text'), /Vim pelo site da LANDER RIO/);
+  assert.match(target.searchParams.get('text'), /Vim pelo site da LANDERLAN RIO/);
   assert.match(label, /Falar no WhatsApp/i);
   for (const attr of ['data-wa=""', 'data-placement="hero"', 'data-profile="geral"']) {
     assert.ok(first.includes(attr));

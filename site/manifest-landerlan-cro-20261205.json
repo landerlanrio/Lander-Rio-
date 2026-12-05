@@ -1,0 +1,17 @@
+{
+  "base_manifest": "manifest-v23-10.json",
+  "files": {
+    "index.html": "b9419fe5817783d5b6577d34e67fb92c7ec68d6ea3a05296b14e65af9e3911be",
+    "atacado/index.html": "8efa39363eeea9bd7fcd6ad306a340f2f1b5f93ea63df8fc23ca2f6065368935",
+    "varejo/index.html": "06eaf38b0bb41bf38b537f77d9bff89dc9cba47007dccbb3beb8126a1fc8d3e3",
+    "contato/index.html": "e717073bb4a9c603f7c360409fced7a75e72d821b5652d3fba2a1afdb1d8852c",
+    "perguntas-frequentes/index.html": "59494f5bd456730b26570da456d5bb30349743b190564164e15b5ad19f7784c8",
+    "sobre/index.html": "869eb0514203145d670bc5f5d2768a749fd4639094b62a1e53d8dbbe473487b2",
+    "autenticidade/index.html": "db1d2640392c279b8a94d94fb8e40ec821b292a39a901a97d3be2435fae09c57",
+    "assets/commerce-v21.js": "a5e25c58e9664422035802b8c45c194f53614710ec00fbb40e3ed41ee5d0b0b8",
+    "assets/commerce-v23-1.js": "3a5f7ed092e30bcc76068717b66513579b892de621a3fc60324b713a5c910ee0",
+    "assets/rox-demo-v25.js": "393ac34552fffe0872361ef4b157c3dc00b4233779f7c670ecc20ad172537c88",
+    "assets/ga4-intent.js": "21866341dc0bbf06c69eeb1c6d759e67010ceff311bfd3d962370200495e56b8",
+    "assets/landerlan-cro.css": "193a1a7e2e7f2ca2a570d019bd7f73992c167703e7eb68e1756afc6151409451"
+  }
+}

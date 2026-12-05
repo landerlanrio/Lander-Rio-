@@ -55,6 +55,11 @@ jobs:
         run: node --experimental-strip-types --test scripts/*.test.cjs scripts/test_seo_metadata.cjs prototypes/rox-ai-v2/*.test.mjs prototypes/rox-ai-v2/preview-private/server.test.mjs revenue-intelligence/test-*.cjs commercial-capture/*.test.mjs
       - name: Read-only HTTP smoke tests
         run: python3 scripts/smoke_http.py
+      - name: PRUMO real-browser QA (isolated local server)
+        if: hashFiles('site/manifest-prumo-educacional-20261205.json') != ''
+        run: |
+          python3 -m pip install --disable-pip-version-check playwright==1.57.0
+          python3 scripts/prumo_browser_qa.py
 
 # IMPORTANT: No deploy job. Production stays on manual Netlify deploy.
 

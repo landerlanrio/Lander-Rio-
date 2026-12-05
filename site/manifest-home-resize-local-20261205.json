@@ -1,0 +1,12 @@
+{
+  "version": "home-resize-local-20261205",
+  "base_manifest": "manifest-v23-10.json",
+  "previous_manifest": "manifest-editorial-instagram-20261204.json",
+  "source_base_commit": "7352967fb82d635cc30f90c37806e479ec864289",
+  "files": {
+    "assets/commerce-v21.js": "d876738d7871fa7a96d776c4a5c988de5a3d8bb02ae9d97631ee99454fb61e75"
+  },
+  "replaces_sha256": {
+    "assets/commerce-v21.js": "0f9e66e252b683d1be42c702db97317dcceef02304db428030f2ccedc860dae8"
+  }
+}

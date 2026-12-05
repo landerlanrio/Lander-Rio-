@@ -24,7 +24,7 @@ def verify_manifest():
     records = dict(manifest.get('files', {}))
     manifest_files = {'manifest-v23-10.json'}
     for overlay_name in ('manifest-flagship-v25.json', 'manifest-openseo-20261112.json', 'manifest-titan-v1.json', 'manifest-digital-flagship-2026.json', 'manifest-digital-flagship-2026-rc2.json', 'manifest-digital-flagship-2026-rc3.json', 'manifest-digital-flagship-2026-rc4.json', 'manifest-digital-flagship-2026-rc5.json','manifest-digital-flagship-2026-rc6.json','manifest-digital-flagship-2026-rc6.1.json','manifest-digital-flagship-2026-rc6.2.json','manifest-digital-flagship-2026-rc6.3.json','manifest-digital-flagship-2026-rc8.json','manifest-digital-flagship-2026-rc9.json','manifest-digital-flagship-2026-rc10.json','manifest-digital-flagship-2026-rc11.json','manifest-digital-flagship-2026-rc12.json','manifest-digital-flagship-2026-rc13.json','manifest-digital-flagship-2026-rc14.json','manifest-digital-flagship-2026-rc14.1.json','manifest-digital-flagship-2026-rc14.3.json','manifest-commercial-capture-20261122.json', 'manifest-website-audit-20261203.json', 'manifest-website-release-20261203.json', 'manifest-editorial-instagram-20261204.json', 'manifest-whatsapp-cta-20261205.json',
-                         'manifest-email-20261205.json', 'manifest-redirects-20261204.json', 'manifest-landerlan-cro-20261205.json'):
+                         'manifest-email-20261205.json', 'manifest-redirects-20261204.json', 'manifest-landerlan-cro-20261205.json', 'manifest-prumo-educacional-20261205.json'):
         overlay_path = SITE/overlay_name
         if not overlay_path.is_file():
             continue
@@ -209,7 +209,9 @@ def main():
     if (SITE/'manifest-website-release-20261203.json').is_file():
         expected_version = 'website-release-20261203'
     if release.get('version') != expected_version:fail('unexpected-version',str(release.get('version')))
-    if html_count != (106 if (SITE/'manifest-digital-flagship-2026-rc14.3.json').is_file() else 88 if expected_version in ('digital-flagship-2026-rc10','digital-flagship-2026-rc11','digital-flagship-2026-rc12','digital-flagship-2026-rc13','digital-flagship-2026-rc14','digital-flagship-2026-rc14.1') else 87 if expected_version == 'digital-flagship-2026-rc9' else 85 if expected_version == 'digital-flagship-2026-rc8' else 84 if expected_version == 'digital-flagship-2026-rc6.3' else 81):fail('unexpected-pages',str(html_count))
+    expected_pages = (106 if (SITE/'manifest-digital-flagship-2026-rc14.3.json').is_file() else 88 if expected_version in ('digital-flagship-2026-rc10','digital-flagship-2026-rc11','digital-flagship-2026-rc12','digital-flagship-2026-rc13','digital-flagship-2026-rc14','digital-flagship-2026-rc14.1') else 87 if expected_version == 'digital-flagship-2026-rc9' else 85 if expected_version == 'digital-flagship-2026-rc8' else 84 if expected_version == 'digital-flagship-2026-rc6.3' else 81)
+    if (SITE/'manifest-prumo-educacional-20261205.json').is_file(): expected_pages += 1
+    if html_count != expected_pages:fail('unexpected-pages',str(html_count))
     print(json.dumps({'status':'PASS' if not ISSUES else 'FAIL',
          'version':release.get('version'),'manifest_verified_sha256':manifest_count,
          'html_pages':html_count,'html_local_references_checked':references,

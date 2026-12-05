@@ -1,0 +1,10 @@
+{
+  "base_manifest": "manifest-v23-10.json",
+  "files": {
+    "ferramentas/custo-da-proteina/index.html": "3dbad63063a809995f20a87670399d6af1543683508645861bf9a834125ee2f3",
+    "assets/prumo-v1.css": "42516a782da22c2548a01e88d59615b25de7f1651f2730081aaef6c2cf23b0df",
+    "assets/prumo-v1.js": "acd1a8f51564ba553518c32540d4b38675cf9709f2d039f82005794d4a602b1e",
+    "ferramentas/index.html": "135fc891353ceae05da37265fd3e838469893864b5cb16a9d91e967e5777b5e2",
+    "sitemap.xml": "b1c896728d7073f86975bde63c63d6875774df0dae4226569d81d0548de31da4"
+  }
+}

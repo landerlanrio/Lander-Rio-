@@ -19,7 +19,7 @@
 - Aplica cor ocre `#D6A84A` aos elementos selecionados por CSS aditivo, com contraste no preto, sem alegar reformulação visual integral. Direção aprovada: Brand OS 1.1, Cartaz de rua.
 - Ajusta posição `closing` no CTA final da home, permitida pelo esquema existente de eventos, preservando consentimento e links HTML.
 - Mensagem editável pelo visitante; nenhuma mensagem é enviada automaticamente. No site, `whatsapp_open_click` permanece um clique, não uma conversão comprovada.
-- Mantém intactos o encaminhamento WhatsApp Business/Meta, as funções comerciais, pagamentos, políticas de privacidade e as integrações analíticas.
+- Mantém intactos o encaminhamento WhatsApp Business/Meta, as funções comerciais, pagamentos, políticas de privacidade e as integrações analíticas. O GA4 conserva seu arquivo com fingerprint auditado (restaurado após falha justificada no CI).
 
 ## Critérios e validação
 - O quality gate GitHub verifica o manifesto SHA-256 aditivo, 106 HTML existentes, SEO, imagens, JS, CSS, segurança e testes de navegação. O novo teste `scripts/landerlan-cro.test.cjs` cobre 7 rotas, 4 caminhos WA, formulário e sinal de consentimento.

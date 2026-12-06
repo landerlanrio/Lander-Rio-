@@ -1,6 +1,6 @@
 'use strict';
 const {chromium,firefox,webkit,devices}=require('playwright');
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),https=require('node:https'),os=require('node:os'),{execFileSync}=require('node:child_process');
 const out=process.argv[2];assert.ok(out);
 const root=path.resolve('site'),route='/ferramentas/custo-da-proteina/';
 const routes=new Map([[route,['ferramentas/custo-da-proteina/index.html','text/html; charset=utf-8']],['/assets/prumo-v1.js',['assets/prumo-v1.js','text/javascript; charset=utf-8']],['/assets/prumo-v1.css',['assets/prumo-v1.css','text/css; charset=utf-8']]]);
@@ -8,7 +8,11 @@ const csp=fs.readFileSync(path.join(root,'_headers'),'utf8').split(/\r?\n/).find
 const axe=fs.readFileSync('scripts/browser-qa/axe.min.js','utf8');
 const rows=[],failures=[];
 fs.mkdirSync(out,{recursive:true});
-const server=http.createServer((req,res)=>{
+// Ephemeral loopback TLS. WebKit upgrades HTTP subresources under the unchanged production CSP.
+const certDir=fs.mkdtempSync(path.join(os.tmpdir(),'prumo-loopback-'));
+const key=path.join(certDir,'key.pem'),cert=path.join(certDir,'cert.pem');
+execFileSync('openssl',['req','-x509','-newkey','rsa:2048','-nodes','-days','1','-subj','/CN=127.0.0.1','-addext','subjectAltName=IP:127.0.0.1','-keyout',key,'-out',cert],{stdio:'ignore'});
+const server=https.createServer({key:fs.readFileSync(key),cert:fs.readFileSync(cert)},(req,res)=>{
  const u=new URL(req.url,'http://localhost');
  if(req.method==='GET'&&u.pathname==='/favicon.ico'&&!u.search){res.writeHead(204);res.end();return}
  const file=routes.get(u.pathname);
@@ -23,7 +27,7 @@ async function runEngine(name,engine,origin){
    const label=name+(mobile?'-iphone13-emulated':'');
    const row={engine:label,version:browser.version(),checks:[],violations:[],errors:[],requests:[]};
    rows.push(row);
-   const ctx=await browser.newContext({...mobile?devices['iPhone 13']:{viewport:{width:1280,height:900}},reducedMotion:'reduce',acceptDownloads:true});
+   const ctx=await browser.newContext({...mobile?devices['iPhone 13']:{viewport:{width:1280,height:900}},reducedMotion:'reduce',acceptDownloads:true,ignoreHTTPSErrors:true});
    const check=(label,value)=>{row.checks.push({name:label,pass:!!value});if(!value)throw Error(label);};
    try{
     await ctx.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin!==origin||r.request().method()!=='GET'||u.search||!routes.has(u.pathname)&&u.pathname!=='/favicon.ico'){row.errors.push('Blocked unexpected request '+u.origin+u.pathname);return r.abort()}row.requests.push(u.pathname);return r.continue()});
@@ -66,8 +70,8 @@ async function runEngine(name,engine,origin){
 }
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
- const origin='http://127.0.0.1:'+server.address().port;
+ const origin='https://127.0.0.1:'+server.address().port;
  try{for(const [name,engine] of Object.entries({chromium,firefox,webkit}))await runEngine(name,engine,origin)}
- finally{server.close();const result={source_commit:process.env.PRUMO_SOURCE_SHA,rows,failures,checks:rows.flatMap(r=>r.checks).length,passed:rows.flatMap(r=>r.checks).filter(r=>r.pass).length};fs.writeFileSync(path.join(out,'matrix.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({checks:result.checks,passed:result.passed,failures},null,2))}
+ finally{server.close();fs.rmSync(certDir,{recursive:true,force:true});const result={source_commit:process.env.PRUMO_SOURCE_SHA,rows,failures,checks:rows.flatMap(r=>r.checks).length,passed:rows.flatMap(r=>r.checks).filter(r=>r.pass).length};fs.writeFileSync(path.join(out,'matrix.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({checks:result.checks,passed:result.passed,failures},null,2))}
  assert.equal(failures.length,0,'Cross-browser failures');
 })().catch(e=>{console.error(e);process.exitCode=1});

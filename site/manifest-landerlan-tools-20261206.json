@@ -1,0 +1,8 @@
+{
+  "base_manifest": "manifest-v23-10.json",
+  "files": {
+    "treino/index.html": "2e37c83ebc75881b7ed8ea2c49487be740613d43b3d889ba52d08745df8a6bf7",
+    "dieta/index.html": "bab8fd44ab6bc8aafd72ad88da63ba593ace29eaffec77b6e51084b580776e09",
+    "assets/landerlan-tools.css": "c519070b905d899ae51768f5a5b2efba75ba9bd3516a857f7777b21c1d0b2c45"
+  }
+}

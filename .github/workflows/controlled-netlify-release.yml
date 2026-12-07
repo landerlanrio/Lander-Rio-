@@ -1,0 +1,137 @@
+name: LANDER RIO - controlled Netlify promotion
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/controlled-netlify-release.yml'
+      - 'scripts/website-release/ci_promote.py'
+      - 'scripts/website-release/test_ci_promote.py'
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Full approved source SHA
+        required: true
+        type: string
+      quality_run:
+        description: Successful exact-SHA quality gate run ID
+        required: true
+        type: string
+      isolation_run:
+        description: Successful exact-SHA isolated QA run ID
+        required: true
+        type: string
+      package_run:
+        description: Successful official package run ID
+        required: true
+        type: string
+      target:
+        description: Destination (verify checks staging package without publishing)
+        required: true
+        type: choice
+        default: verify
+        options: [verify, staging, production]
+      expected_deploy:
+        description: Currently published deploy ID (required for writes)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: lander-controlled-netlify-promotion
+  cancel-in-progress: false
+
+jobs:
+  test-guards:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/website-release/test_ci_promote.py -v
+
+  verify:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: test-guards
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SOURCE_SHA: ${{ inputs.source_sha }}
+      QUALITY_RUN: ${{ inputs.quality_run }}
+      ISOLATION_RUN: ${{ inputs.isolation_run }}
+      PACKAGE_RUN: ${{ inputs.package_run }}
+      TARGET: ${{ inputs.target == 'verify' && 'staging' || inputs.target }}
+      EXPECTED_DEPLOY: ${{ inputs.expected_deploy }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Check exact source SHA and three approved workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/website-release/ci_promote.py runs
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: PRUMO-promotion-${{ inputs.source_sha }}
+          run-id: ${{ inputs.package_run }}
+          github-token: ${{ github.token }}
+          path: verified-release
+          digest-mismatch: error
+      - name: Verify hashes, source, package, functions and production acceptance
+        run: python3 scripts/website-release/ci_promote.py verify verified-release
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: controlled-release-${{ github.run_id }}
+          path: verified-release/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.target != 'verify'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: ${{ inputs.target == 'production' && 'lander-netlify-production' || 'lander-netlify-staging' }}
+    env:
+      SOURCE_SHA: ${{ inputs.source_sha }}
+      TARGET: ${{ inputs.target }}
+      EXPECTED_DEPLOY: ${{ inputs.expected_deploy }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: controlled-release-${{ github.run_id }}
+          path: verified-release
+          digest-mismatch: error
+      - name: Install reviewed CLI without deploy credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/lander-cli" --no-audit --no-fund netlify-cli@27.22.0
+          npm audit --prefix "$RUNNER_TEMP/lander-cli" --audit-level=high
+          node -e 'const p=require(process.argv[1]);if(p.version!=="27.22.0")process.exit(1)' "$RUNNER_TEMP/lander-cli/node_modules/netlify-cli/package.json"
+          sha256sum "$RUNNER_TEMP/lander-cli/package-lock.json"
+      - name: Deploy only the verified project and confirm provider identity
+        env:
+          DEPLOY_ENABLED: ${{ vars.LR_NETLIFY_DEPLOY_ENABLED }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: python3 scripts/website-release/ci_promote.py deploy verified-release "$RUNNER_TEMP/lander-cli/node_modules/.bin/netlify"

@@ -1,0 +1,31 @@
+name: Post-deploy verification 6b160dec (read only)
+on:
+  push:
+    branches: ['qa/validacao-pos-deploy-6b160dec']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Check out the verification script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Check candidate against production and immutable deploy URL
+        run: python3 scripts/qa/postdeploy-8777957.py
+      - name: Audit all 106 HTML routes with reviewed policy
+        if: always()
+        run: python3 scripts/audit_indexability.py --live --out postdeploy-evidence/indexability.json
+      - name: Store read-only evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: postdeploy-6b160dec-evidence
+          path: postdeploy-evidence/
+          if-no-files-found: error
+          retention-days: 14

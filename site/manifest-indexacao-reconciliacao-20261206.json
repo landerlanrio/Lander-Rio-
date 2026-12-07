@@ -1,0 +1,14 @@
+{
+  "version": "indexacao-reconciliacao-20261206",
+  "base_manifest": "manifest-v23-10.json",
+  "previous_manifest": "manifest-landerlan-cro-20261205.json",
+  "source_base_commit": "8b8e21cf8f81194a3117973568bf6d9166908bd6",
+  "replaces_sha256": {
+    "sitemap.xml": "d1f6e72ec6c835efd7a7ab885d0f9e34e8fe7d3651be5d836235f75b586a20df",
+    "enciclopedia/sitemap-enciclopedia.xml": "f4ad9a42a62e00fa02acbb63bd930213b11b8170a900e5ca7b46a01fa61ef129"
+  },
+  "files": {
+    "sitemap.xml": "7eb7615c4ae516c2455258d1d956eff570c95c0f631949ef6cca3e135d0de931",
+    "enciclopedia/sitemap-enciclopedia.xml": "0868c8c0ccf51b337395b7f5632283fc99de8b676babf9fbb69a1845d5b6a051"
+  }
+}

@@ -1,0 +1,28 @@
+/* Landerlan Rio | Brand OS 1.1 — scoped tool accents (screen only). */
+body.tool-page{--lime:#D6A84A}
+.tool-page .lr-header :focus-visible,.tool-page #lr-privacy :focus-visible{outline-color:#D6A84A}
+.tool-page .lr-wordmark strong span{color:#D6A84A!important}
+.tool-page .lr-wordmark small{color:#F5F1E8!important}
+.training-page .tb-eyebrow.dark,.training-page .tb-btn--text,.training-page .tb-consent a{color:#D6A84A}
+.training-page .tb-btn--text:hover{color:#F5F1E8}
+.training-page .tb-choice:has(input:checked)>span:not(.tb-choice__symbol),
+.training-page .tb-chip input:checked+span,.training-page .tb-focus input:checked+span{
+  background:#30271A;border-color:#D6A84A;box-shadow:inset 0 0 0 1px #D6A84A;color:#F5F1E8
+}
+.training-page .tb-btn--primary:hover{background:#E4BD6C;color:#101011}
+.training-page .tb-table thead th{background:#30271A;color:#F5F1E8}
+.training-page .tb-consent b{color:#F5F1E8}
+.nutrition-page .option input:checked+span{background:#30271A;border-color:#D6A84A;color:#F5F1E8}
+.nutrition-page .primary{background:#D6A84A;color:#101011}
+@media(max-width:360px){
+  .tool-page .lr-header{gap:10px;padding-inline:16px}
+  .tool-page .lr-wordmark strong{font-size:20px}
+}
+
+/* Educational hub only — same approved wordmark accents as the tool pages. */
+.landerlan-tools-hub .lr-wordmark strong span{color:#D6A84A!important}
+.landerlan-tools-hub .lr-wordmark small{color:#F5F1E8!important}
+@media(max-width:360px){
+  .landerlan-tools-hub .lr-header{gap:10px;padding-inline:16px}
+  .landerlan-tools-hub .lr-wordmark strong{font-size:20px}
+}

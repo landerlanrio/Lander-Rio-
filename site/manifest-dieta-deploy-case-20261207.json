@@ -1,0 +1,18 @@
+{
+  "version": "dieta-deploy-case-20261207",
+  "base_manifest": "manifest-v23-10.json",
+  "previous_manifest": "manifest-article-dates-20261207.json",
+  "source_base_commit": "60358fcd1814b8d99bf006e8fb516932945b7eee",
+  "replaces_sha256": {
+    "dieta/app-v21.js": "93bbb044f91590064046206c5bf6a1212e2a2bf7fea1ea0f0b3d563e312b280d",
+    "dieta/substitutionengine.js": "9bf901b066d74975d0a1b06b7f57d3f60f5ef0aecb06f2f8ccc81b6fac92bb3a",
+    "dieta/substitutionEngine.js": "9bf901b066d74975d0a1b06b7f57d3f60f5ef0aecb06f2f8ccc81b6fac92bb3a",
+    "dieta/index.html": "7ad2bcab4c8f07f9b22b835c3d1decb3a179bca5c0f3d2d8adaf63041b09c0bb"
+  },
+  "files": {
+    "dieta/app-v21.js": "29b57340336ebee2c515f1f445b5a30c25601b28ffbbdfc5d98db5c5bbf3faeb",
+    "dieta/substitutionengine.js": "441822dd35d3bdc19d3a51bf8e9982c0ea3b0f17a168957c817752caecf23abc",
+    "dieta/substitutionEngine.js": "441822dd35d3bdc19d3a51bf8e9982c0ea3b0f17a168957c817752caecf23abc",
+    "dieta/index.html": "b9818f4bffb808623ad954d5a554098dbf0d1c95e10281ff73add09c9b392664"
+  }
+}

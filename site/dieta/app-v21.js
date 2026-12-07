@@ -1,8 +1,8 @@
 import { CONFIG } from './config.js';
-import { calculateTargets, adaptCalories } from './nutritionEngine.js';
-import { generatePlan, planTotals } from './mealGenerator.js';
+import { calculateTargets, adaptCalories } from './nutritionengine.js';
+import { generatePlan, planTotals } from './mealgenerator.js';
 import { FOOD_MAP, nutrients, CATALOG_INFO, sourceLabel, validateFoodCatalog } from './foods.js';
-import { getSwapCandidates, swapFood } from './substitutionEngine.js';
+import { getSwapCandidates, swapFood } from './substitutionengine.js';
 import { track, getUtm } from './analytics-v20.js';
 import { save, load, clearAll } from './storage.js';
 

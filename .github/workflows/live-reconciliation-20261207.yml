@@ -1,0 +1,17 @@
+name: Live reconciliation 2026-12-07 (read only)
+on:
+  push:
+    branches: ['qa/live-reconciliation-20261207']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare public and immutable deploys to pinned revisions
+        run: python3 scripts/qa/live-reconciliation-20261207.py

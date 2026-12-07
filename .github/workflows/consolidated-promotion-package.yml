@@ -1,0 +1,67 @@
+name: Consolidated candidate - verified packages (no deploy)
+on:
+  push:
+    branches: ['qa/package-consolidacao-20261206']
+permissions:
+  contents: read
+concurrency:
+  group: consolidated-package-20261206
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out exact validated candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 8777957e1d4b0a5ffa8e7e523b9e3e32a7568b1d
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Generate packages using PUBLICACAO.md
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=$(git rev-parse HEAD)
+          test "$ref" = "8777957e1d4b0a5ffa8e7e523b9e3e32a7568b1d"
+          export LR_QA_TOOLS_DIR="$RUNNER_TEMP/consolidated-review-tools"
+          mkdir -p "$LR_QA_TOOLS_DIR"
+          git show "$ref:scripts/commercial-homologation-tools/package.json" > "$LR_QA_TOOLS_DIR/package.json"
+          git show "$ref:scripts/commercial-homologation-tools/package-lock.json" > "$LR_QA_TOOLS_DIR/package-lock.json"
+          npm ci --prefix "$LR_QA_TOOLS_DIR" --no-audit --no-fund
+          npm audit --prefix "$LR_QA_TOOLS_DIR" --audit-level=high
+          destino="$RUNNER_TEMP/consolidated-promotion"
+          bash scripts/website-release/build-review.sh "$ref" "$destino"
+          (cd "$destino" && sha256sum -c SHA256SUMS)
+          python3 - "$destino" "$ref" <<'PY'
+          import json, sys, zipfile
+          from pathlib import Path
+          root, ref = Path(sys.argv[1]), sys.argv[2]
+          proof = json.loads((root / 'project-proof.json').read_text())
+          assert proof['source_commit'] == ref and proof['deployed'] is False
+          for kind in ('candidate', 'staging'):
+              with zipfile.ZipFile(next(root.glob(f'{kind}-project-*.zip'))) as z:
+                  assert z.testzip() is None
+                  assert 'site/assets/landerlan-tools.css' in z.namelist()
+                  assert 'site/manifest-indexacao-reconciliacao-20261206.json' in z.namelist()
+                  assert 'site/manifest-home-resize-local-20261206.json' in z.namelist()
+                  assert 'site/ferramentas/custo-da-proteina/index.html' not in z.namelist()
+                  if kind == 'staging':
+                      marker = json.loads(z.read('site/qa-build.json'))
+                      assert marker['source_commit'] == ref
+                      assert b'X-Robots-Tag: noindex' in z.read('site/_headers')
+              assert proof['results'][kind]['http_smoke'] == 'PASS'
+          print(json.dumps(proof,indent=2))
+          PY
+      - name: Upload the verified promotion packages without deployment
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: LANDERLAN-consolidacao-promotion-8777957e1d4b0a5ffa8e7e523b9e3e32a7568b1d
+          path: ${{ runner.temp }}/consolidated-promotion/
+          if-no-files-found: error
+          retention-days: 14

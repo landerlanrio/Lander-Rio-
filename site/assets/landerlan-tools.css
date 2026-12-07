@@ -18,3 +18,11 @@ body.tool-page{--lime:#D6A84A}
   .tool-page .lr-header{gap:10px;padding-inline:16px}
   .tool-page .lr-wordmark strong{font-size:20px}
 }
+
+/* Educational hub only — same approved wordmark accents as the tool pages. */
+.landerlan-tools-hub .lr-wordmark strong span{color:#D6A84A!important}
+.landerlan-tools-hub .lr-wordmark small{color:#F5F1E8!important}
+@media(max-width:360px){
+  .landerlan-tools-hub .lr-header{gap:10px;padding-inline:16px}
+  .landerlan-tools-hub .lr-wordmark strong{font-size:20px}
+}

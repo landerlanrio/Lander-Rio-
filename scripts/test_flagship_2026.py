@@ -38,7 +38,8 @@ class Flagship(unittest.TestCase):
         for a in links:
             u=urlsplit(a['href']);self.assertEqual(u.scheme,'https');self.assertEqual(u.netloc,'wa.me');self.assertEqual(u.path,'/5521920043538');self.assertIn('text',parse_qs(u.query));self.assertIn('noopener',a.get('rel',''))
     def test_original_routes_preserved(self):
-        self.assertEqual(len(list(SITE.rglob('*.html'))),106)
+        self.assertEqual(len(list(SITE.rglob('*.html'))),107)
+        self.assertTrue((SITE/'ferramentas/custo-da-proteina/index.html').is_file())
         for x in ('treino','dieta','atacado','varejo','conteudos','enciclopedia','marcas','ferramentas','sobre','contato'):
             self.assertIn('href="/'+x+'/"',self.html);self.assertTrue((SITE/x/'index.html').is_file())
     def test_images_have_dimensions_and_local_sources(self):

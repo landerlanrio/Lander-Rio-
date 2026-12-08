@@ -6,6 +6,8 @@ on:
       - '.github/workflows/controlled-netlify-release.yml'
       - 'scripts/website-release/ci_promote.py'
       - 'scripts/website-release/test_ci_promote.py'
+      - 'scripts/website-release/prepare-netlify-cli.sh'
+      - 'scripts/website-release/netlify-cli/**'
   workflow_dispatch:
     inputs:
       source_sha:
@@ -56,9 +58,22 @@ jobs:
           python-version: '3.12'
       - run: python3 scripts/website-release/test_ci_promote.py -v
 
+  check-toolchain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - name: Install and audit locked CLI before any deployment approval
+        run: bash scripts/website-release/prepare-netlify-cli.sh "$RUNNER_TEMP/lander-cli"
+
   verify:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    needs: test-guards
+    needs: [test-guards, check-toolchain]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -123,13 +138,7 @@ jobs:
           path: verified-release
           digest-mismatch: error
       - name: Install reviewed CLI without deploy credentials
-        shell: bash
-        run: |
-          set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/lander-cli" --no-audit --no-fund netlify-cli@27.22.0
-          npm audit --prefix "$RUNNER_TEMP/lander-cli" --audit-level=high
-          node -e 'const p=require(process.argv[1]);if(p.version!=="27.22.0")process.exit(1)' "$RUNNER_TEMP/lander-cli/node_modules/netlify-cli/package.json"
-          sha256sum "$RUNNER_TEMP/lander-cli/package-lock.json"
+        run: bash scripts/website-release/prepare-netlify-cli.sh "$RUNNER_TEMP/lander-cli"
       - name: Deploy only the verified project and confirm provider identity
         env:
           DEPLOY_ENABLED: ${{ vars.LR_NETLIFY_DEPLOY_ENABLED }}

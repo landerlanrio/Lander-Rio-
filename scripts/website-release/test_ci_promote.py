@@ -1,5 +1,8 @@
 import importlib.util
+import json
 import pathlib
+import subprocess
+import tempfile
 import unittest
 
 spec = importlib.util.spec_from_file_location("promote", pathlib.Path(__file__).with_name("ci_promote.py"))
@@ -7,6 +10,28 @@ p = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(p)
 
 class PromotionTests(unittest.TestCase):
+    def test_cli_and_tar_match_reviewed_lock(self):
+        root = pathlib.Path(__file__).parent / "netlify-cli"
+        manifest = json.loads((root / "package.json").read_text())
+        locked = json.loads((root / "package-lock.json").read_text())["packages"]
+        self.assertEqual(manifest["dependencies"]["netlify-cli"], p.CLI_VERSION)
+        self.assertEqual(locked["node_modules/netlify-cli"]["version"], p.CLI_VERSION)
+        self.assertEqual(manifest["overrides"]["tar"], "8.1.5")
+        versions = {row["version"] for key, row in locked.items() if key.endswith("/node_modules/tar") or key == "node_modules/tar"}
+        self.assertEqual(versions, {manifest["overrides"]["tar"]})
+
+    def test_cli_setup_rejects_deploy_credential_before_install(self):
+        script = pathlib.Path(__file__).with_name("prepare-netlify-cli.sh")
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = pathlib.Path(tmp) / "cli"
+            result = subprocess.run(["/bin/bash", str(script), str(dest)],
+                                    env={"NETLIFY_AUTH_TOKEN": "synthetic-test-only", "PATH": tmp},
+                                    capture_output=True, text=True, timeout=5)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("Refusing to prepare tooling", result.stderr)
+            self.assertNotIn("synthetic-test-only", result.stderr + result.stdout)
+            self.assertFalse(dest.exists())
+
     def setUp(self):
         self.sha = "a" * 40
         self.previous = "b" * 24

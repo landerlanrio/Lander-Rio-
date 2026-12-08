@@ -17,6 +17,7 @@
   }
   $('.search-status').textContent=count?`${count} caminho${count===1?'':'s'} encontrado${count===1?'':'s'}.`:'Nenhum resultado. Tente outra palavra.';
  }
+ if(open&&menu&&summary&&query&&typeof dialog?.showModal==='function')open.hidden=false;
  open?.addEventListener('click',()=>{
   menu.open=false;
   dialog.showModal();

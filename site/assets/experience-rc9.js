@@ -36,7 +36,13 @@
   document.addEventListener('focusin', event => {
    if (menu.open && !menu.contains(event.target)) menu.open = false;
   });
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.open&&!document.querySelector('dialog[open]')){menu.open=false;menu.querySelector('summary').focus();}});
+  const summary=menu.querySelector('summary');
+  summary?.addEventListener('keydown',event=>{
+   if(event.key!=='Tab'||event.shiftKey||event.altKey||event.ctrlKey||event.metaKey||!menu.open)return;
+   const first=sheet?.querySelector('a[href],button:not([disabled]):not([hidden])');
+   if(first){event.preventDefault();first.focus();}
+  });
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.open&&!document.querySelector('dialog[open]')){menu.open=false;summary?.focus();}});
   document.addEventListener('click',event=>{if(menu.open&&(!menu.contains(event.target)||event.target.closest('a')))menu.open=false;});
  }
  const path=location.pathname.replace(/\/$/,'')||'/';

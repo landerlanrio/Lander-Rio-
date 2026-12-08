@@ -114,7 +114,7 @@ def run(engine):
                 summary.focus(); p.keyboard.press('Enter')
                 p.locator('#site-menu[open] .lr-menu-sheet').wait_for(state='visible')
                 p.keyboard.press('Tab')
-                assert p.locator('#site-menu a').first.evaluate('a=>a===document.activeElement')
+                assert p.locator('#site-menu a').first.evaluate('a=>a===document.activeElement'), p.evaluate('document.activeElement.outerHTML.slice(0, 300)')
                 p.keyboard.press('Escape');assert summary.evaluate('s=>s===document.activeElement')
                 records.append(dict(kind='keyboard',ok=True))
                 op(p,320);p.locator('#site-menu .search-toggle').tap()

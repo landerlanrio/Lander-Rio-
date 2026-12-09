@@ -38,3 +38,13 @@ test('actual Netlify handler supports only one configured backend and never expo
 test('health bridge rejects missing or stale runtime versions instead of claiming the expected release',async()=>{
  for(const version of [undefined,'obsolete-release']){const h=createEdgeHealth({...config,fetchImpl:async()=>Response.json({environment:'isolated-staging',supabase_project_id:'riplqdzgwlggvhbznovm',storage_ready:true,crm_sync_enabled:false,outbound_enabled:false,version})});const r=await h(new Request(STAGING_ALLOWED_ORIGIN+'/api/commercial/health'));assert.equal(r.status,503);}
 });
+
+test('bridge rejects a non-string receipt from a malformed upstream response', async () => {
+ const handler = createEdgeBridge({
+  ...config,
+  fetchImpl: async () => Response.json({ok: true, saved: true, receipt: ['LR-' + '0'.repeat(32)]})
+ });
+ const result = await handler(req());
+ assert.equal(result.status, 503);
+ assert.deepEqual(await result.json(), {ok: false, error: 'temporarily_unavailable'});
+});

@@ -121,3 +121,33 @@ test('uma página aberta após revogação descarta a sessão e a atribuição a
   assert.equal(visits[0].body.properties.source, undefined);
   assert.equal(visits[0].body.properties.medium, undefined);
 });
+
+test('reautorizar na mesma página não repete visita nem etapas já medidas', () => {
+  const p = setup('/treino/');
+  p.event('lander:utility-started');
+  p.event('lander:utility-result');
+  for (const choice of ['denied', 'granted']) {
+    p.window.localStorage.setItem('lr_measurement_consent_v20', choice);
+    p.window.dispatchEvent({type: 'storage', key: 'lr_measurement_consent_v20'});
+  }
+  p.event('lander:utility-started');
+  p.event('lander:utility-result');
+  for (const [posthog, ga4] of [['site_visit','page_view'], ['utility_started','utility_started'], ['utility_result_displayed','utility_result_displayed']]) {
+    assert.equal(p.requests.filter(request => request.body.event === posthog).length, 1, posthog);
+    assert.equal(p.events(ga4).length, 1, ga4);
+  }
+  assert.equal(p.api.push('cta_interaction', {action:'tool-training'}), true);
+});
+
+test('a API e os eventos DOM compartilham os marcos das ferramentas', () => {
+  const tool = setup('/dieta/');
+  const home = setup('/');
+  for (const [name, trigger] of [['utility_started','lander:utility-started'], ['utility_result_displayed','lander:utility-result']]) {
+    assert.equal(home.api.push(name), false);
+    assert.equal(tool.api.push(name), true);
+    tool.event(trigger);
+    assert.equal(tool.api.push(name), false);
+    assert.equal(tool.events(name).length, 1);
+  }
+  assert.equal(tool.api.push('site_visit'), false);
+});

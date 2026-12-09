@@ -135,7 +135,9 @@ function repsAndRest(type,p){
  return {reps:'10–15',rest:'60–90 s'};
 }
 function plan(input){
- const p=validated(input),patternKeys=selectPattern(p.dias,p.divisao),cardio=cardioSetup(p);
+ const p=validated(input);
+ if(p.limitacao)throw Error('Você informou dor, lesão ou restrição. Procure orientação individual antes de montar sua ficha.');
+ const patternKeys=selectPattern(p.dias,p.divisao),cardio=cardioSetup(p);
  const totals=Object.fromEntries(Object.keys(LABEL).map(g=>[g,0]));
  const sessionsPlaceholder=Object.fromEntries(Object.keys(LABEL).map(g=>[g,0]));
  const sessions=patternKeys.map((key,index)=>{
@@ -196,10 +198,9 @@ function plan(input){
  if(p.divisao==='abcde')tips.push('ABCDE oferece sessões com foco muscular, mas alguns grupos têm apenas um grande dia semanal. Distribuir estímulo duas vezes na semana pode ser vantajoso conforme a recuperação.');
  if(p.divisao==='fullbody'&&p.dias>=5)tips.push('Corpo inteiro em 5–6 dias exige atenção à recuperação. O sistema reduz séries por sessão; considere alternar sessões leves ou escolher outra divisão.');
  if(p.equipamentos==='corporal')tips.push('Somente peso corporal limita especialmente o estímulo de dorsais e bíceps. Para treino mais completo, inclua equipamento de puxada seguro ou busque orientação profissional.');
- if(p.limitacao)tips.push('Você relatou dor, lesão ou restrição. A ferramenta não avalia sua condição nem troca exercícios por critérios clínicos. Não siga uma ficha que provoque sintomas; procure orientação individual.');
  if(cardio.target<150)tips.push('O volume aeróbico escolhido é menor que a recomendação geral de pelo menos 150 minutos moderados por semana para adultos.');
  if(cardio.target)tips.push('O cardio é uma sugestão independente. Execute após a musculação ou em outro horário, sem cortar exercícios de força para encaixá-lo.');
- return {profile:p,sessions,cardio,weeklySets:totals,tips,splitName:p.divisao==='automatico'?'Divisão recomendada':({fullbody:'Corpo inteiro',upperlower:'Superior / inferior',ppl:'Push / Pull / Legs',abcde:'ABCDE · por grupo'}[p.divisao]),planVersion:'18.0'};
+ return {profile:p,sessions,cardio,weeklySets:totals,tips,splitName:p.dias<=2?'Corpo inteiro':p.divisao==='automatico'?'Divisão recomendada':({fullbody:'Corpo inteiro',upperlower:'Superior / inferior',ppl:'Push / Pull / Legs',abcde:'ABCDE · por grupo'}[p.divisao]),planVersion:'18.0'};
 }
 function toText(r){const p=r.profile;let lines=['LANDER RIO | TRAINING BLUEPRINT V18','Ficha educativa · landerrio.com.br/treino/','',`Objetivo: ${p.objetivo} | ${p.dias} dia(s)/semana | Nível: ${p.nivel} | Equipamentos: ${p.equipamentos}`,'Tempo: estimado a partir dos exercícios e intervalos, nunca utilizado como limite.',''];
  for(const s of r.sessions){lines.push(`DIA ${s.day} · ${s.name}`);for(const [i,e] of s.exercises.entries())lines.push(`${i+1}. ${e.name} · ${e.sets}×${e.reps} · descanso ${e.rest} · RIR ${e.rir}`);lines.push(`Aquecimento: ${s.warmup} min + séries leves de aproximação | Cardio: ${s.cardioMinutes} min (opcional, após musculação ou separado) | Estimativa musculação: ${s.durationEstimate} min`,'');}

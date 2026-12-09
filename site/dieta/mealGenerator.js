@@ -247,6 +247,7 @@ export function validateMealSemantics(meal) {
 }
 
 export function generatePlan(profile, targets) {
+  const excluded=excludedFoodIds(profile);
   const slots=mealSlots(profile), weights=slotWeights(slots,profile);
   const usedSignatures=[];
   const meals=slots.map((slot,i)=>{
@@ -317,7 +318,6 @@ export function generatePlan(profile, targets) {
     // Vegetarianos: se fontes existentes não bastarem, claras são uma opção culinária
     // simples e econômica em café/almoço/jantar. Veganos: proteína vegetal em pó entra
     // apenas como último recurso para evitar volumes irreais de PTS/tofu.
-    const excluded=excludedFoodIds(profile);
     if(need>3 && profile.dietType==='vegetarian' && !excluded.has('clara_ovo')){
       for(const m of meals.filter(m=>['breakfast','lunch','dinner'].includes(m.slot))){
         if(need<=3)break;
@@ -361,7 +361,7 @@ export function generatePlan(profile, targets) {
   // Corrige déficit de gordura/calorias apenas em refeições principais, associado a
   // salada/legumes/preparo. Nunca aparece isolado, no café da manhã ou no pré-treino.
   day=planTotals(meals);
-  if(day.f<targets.fat*.85){
+  if(day.f<targets.fat*.85 && !excluded.has('azeite')){
     for(const m of meals.filter(m=>['lunch','dinner'].includes(m.slot))){
       if(day.f>=targets.fat*.98)break;
       if(!m.items.some(it=>FOOD_MAP[it.id].role==='veg'))continue;
@@ -382,7 +382,7 @@ export function generatePlan(profile, targets) {
   // Se ovos inteiros empurraram a gordura muito acima da meta, troca parte deles
   // por claras preservando proteína e mantendo uma refeição culinariamente normal.
   day=planTotals(meals);
-  if(day.f>targets.fat*1.15 && profile.dietType!=='vegan'){
+  if(day.f>targets.fat*1.15 && profile.dietType!=='vegan' && !excluded.has('clara_ovo')){
     for(const m of meals){
       if(day.f<=targets.fat*1.08)break;
       const egg=m.items.find(it=>it.id==='ovo');if(!egg||egg.grams<=50)continue;
@@ -397,7 +397,7 @@ export function generatePlan(profile, targets) {
   // Em dietas veganas com gordura ainda baixa, uma pequena porção de pasta de
   // amendoim no café/lanche é mais coerente do que despejar mais azeite no dia.
   day=planTotals(meals);
-  if(day.f<targets.fat*.80 && !excludedFoodIds(profile).has('pasta_amendoim')){
+  if(day.f<targets.fat*.80 && !excluded.has('pasta_amendoim')){
     for(const m of meals.filter(m=>['breakfast','snack','ceia'].includes(m.slot))){
       if(day.f>=targets.fat*.90)break;
       if(m.items.some(it=>FOOD_MAP[it.id].role==='fat'))continue;
@@ -430,7 +430,6 @@ export function generatePlan(profile, targets) {
       x.it.grams=Math.max(min,x.it.grams-cut);x.m.totals=totals(x.m.items);day=planTotals(meals);
     }
     let proteinNeed=Math.max(0,targets.protein*.94-day.p);
-    const excluded=excludedFoodIds(profile);
     const powder=(profile.dietType==='vegetarian'&&!excluded.has('whey'))?'whey':(!excluded.has('proteina_vegetal')?'proteina_vegetal':null);
     if(proteinNeed>2 && powder){
       const pf=FOOD_MAP[powder], eligible=meals.filter(m=>['breakfast','snack','pre','post','ceia'].includes(m.slot));
@@ -455,7 +454,6 @@ export function generatePlan(profile, targets) {
     const arr=[];meals.forEach(m=>m.items.forEach(it=>{const f=FOOD_MAP[it.id];if(f.role==='protein')arr.push({m,it,f})}));
     arr.sort((a,b)=>(b.f.p/b.f.kcal)-(a.f.p/a.f.kcal));
     for(const x of arr){if(need<=2)break;const room=pmax(x.f.id,x.m.slot)-x.it.grams;if(room<=0)continue;const add=Math.min(room,need/(x.f.p/100||.01));x.it.grams=round5(x.it.grams+add);x.m.totals=totals(x.m.items);day=planTotals(meals);need=targets.protein*.94-day.p;}
-    const excluded=excludedFoodIds(profile);
     if(need>2 && profile.dietType==='vegetarian' && !excluded.has('clara_ovo')){
       for(const m of meals.filter(m=>['breakfast','lunch','dinner'].includes(m.slot))){if(need<=2)break;let it=m.items.find(x=>x.id==='clara_ovo');if(!it){it={id:'clara_ovo',grams:0};m.items.push(it);}const room=200-it.grams;if(room<=0)continue;const add=Math.min(room,need/(FOOD_MAP.clara_ovo.p/100));it.grams=round5(it.grams+add);m.totals=totals(m.items);day=planTotals(meals);need=targets.protein*.94-day.p;}
     }
@@ -484,8 +482,22 @@ export function generatePlan(profile, targets) {
 
   day=planTotals(meals);
   if(day.f<targets.fat*.82){
-    const excluded=excludedFoodIds(profile), n=(+profile.mealsPerDay||4);
-    for(const m of meals.filter(m=>['lunch','dinner'].includes(m.slot))){if(day.f>=targets.fat*.90)break;if(!m.items.some(it=>FOOD_MAP[it.id].role==='veg'))continue;let oil=m.items.find(it=>it.id==='azeite');if(!oil){oil={id:'azeite',grams:0};m.items.push(oil);}const maxOil=20,room=maxOil-oil.grams;if(room<=0)continue;const add=Math.min(room,Math.max(5,(targets.fat*.90-day.f)));oil.grams=Math.min(maxOil,round5(oil.grams+add));m.totals=totals(m.items);day=planTotals(meals);}
+    if (!excluded.has('azeite')) {
+      for (const meal of meals.filter(m => ['lunch','dinner'].includes(m.slot))) {
+        if (day.f >= targets.fat * .90) break;
+        if (!meal.items.some(it => FOOD_MAP[it.id].role === 'veg')) continue;
+        let oil = meal.items.find(it => it.id === 'azeite');
+        if (!oil) {
+          oil = {id:'azeite', grams:0};
+          meal.items.push(oil);
+        }
+        const room = 20 - oil.grams;
+        if (room <= 0) continue;
+        oil.grams = Math.min(20, round5(oil.grams + Math.min(room, Math.max(5, targets.fat * .90 - day.f))));
+        meal.totals = totals(meal.items);
+        day = planTotals(meals);
+      }
+    }
     if(day.f<targets.fat*.85 && !excluded.has('pasta_amendoim')){
       for(const m of meals.filter(m=>['breakfast','snack','ceia'].includes(m.slot))){if(day.f>=targets.fat*.90)break;if(m.items.some(it=>FOOD_MAP[it.id].role==='fat'))continue;const maxPb=profile.budget==='economy'?15:30,need=Math.max(0,targets.fat*.90-day.f),g=Math.min(maxPb,Math.max(5,need/(FOOD_MAP.pasta_amendoim.f/100)));m.items.push({id:'pasta_amendoim',grams:round5(g)});m.totals=totals(m.items);day=planTotals(meals);}
     }
@@ -503,7 +515,6 @@ export function generatePlan(profile, targets) {
   // almoço ou jantar quando o usuário escolheu apenas 3 refeições.
   day=planTotals(meals);
   if(day.p<targets.protein*.88){
-    const excluded=excludedFoodIds(profile);
     const ids=profile.dietType==='vegan'
       ? ['proteina_vegetal']
       : profile.dietType==='vegetarian'

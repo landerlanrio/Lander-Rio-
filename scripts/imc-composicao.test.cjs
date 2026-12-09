@@ -4,7 +4,18 @@ const root=path.join(__dirname,'../site'), route='enciclopedia/cadernos/imc-e-co
 const s=fs.readFileSync(path.join(root,route,'index.html'),'utf8');
 const canonical='https://landerrio.com.br/'+route;
 const graph=JSON.parse(s.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];
-t('retains indexable canonical, original sitemap entry and no fabricated dates',()=>{a.ok(s.includes('<link rel="canonical" href="'+canonical+'">'));a.ok(!/name="robots"[^>]*noindex/i.test(s));a.ok(!/datePublished|dateModified/.test(s));a.equal(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').split('<loc>'+canonical+'</loc>').length,2);});
+t('canonical and documented revision date match the sitemap and visible article', () => {
+ const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+ const article = graph.find(node => node['@type'] === 'Article');
+ const date = '2026-12-08';
+ a.ok(s.includes('<link rel="canonical" href="' + canonical + '">'));
+ a.ok(!/name="robots"[^>]*noindex/i.test(s));
+ a.equal(sitemap.split('<loc>' + canonical + '</loc>').length, 2);
+ a.ok(sitemap.includes('<loc>' + canonical + '</loc><lastmod>' + date + '</lastmod>'));
+ a.ok(s.includes('<time datetime="' + date + '">8 de dezembro de 2026</time>'));
+ a.equal(article.dateModified, date);
+ a.equal(article.datePublished, undefined);
+});
 t('aligns single H1, title, metadata and Article graph',()=>{const h=s.match(/<h1>([^<]+)<\/h1>/g);a.equal(h.length,1);a.equal(graph.find(x=>x['@type']==='Article').headline,h[0].replace(/<[^>]+>/g,''));a.ok(s.includes('<title>'+graph[0].name+' | LANDER RIO</title>'));a.ok(s.includes('name="description" content="'+graph[0].description+'"'));});
 t('holds example math and distinctions for all four measurement methods',()=>{a.equal((80/(1.8**2)).toFixed(1),'24.7');a.ok(s.includes('24,7 kg/m²'));for(const x of ['IMC','Circunferência da cintura','Bioimpedância','DXA']) a.ok(s.includes('<dt><strong>'+x+'</strong></dt>'));});
 t('links each cited source and matches the two JSON-LD citation lists',()=>{const urls=graph[0].citation;a.deepEqual(urls,graph[2].citation);a.equal(urls.length,4);for(const url of urls)a.ok(s.includes('href="'+url+'"'));for(const id of ['stojkovic','ode','rubino','nana']){a.equal(s.split('id="fonte-'+id+'"').length,2);a.ok(s.includes('href="#fonte-'+id+'"'));}});

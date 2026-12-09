@@ -1,7 +1,8 @@
+import { validCheckin } from './safety.js';
 import { CONFIG } from './config.js';
 import { calculateTargets, adaptCalories } from './nutritionengine.js';
 import { generatePlan, planTotals } from './mealgenerator.js';
-import { FOOD_MAP, nutrients, CATALOG_INFO, sourceLabel, validateFoodCatalog } from './foods.js';
+import { FOOD_MAP, nutrients, excludedFoodIds, CATALOG_INFO, sourceLabel, validateFoodCatalog } from './foods.js';
 import { getSwapCandidates, swapFood } from './substitutionengine.js';
 import { track, getUtm } from './analytics-v20.js';
 import { save, load, clearAll } from './storage.js';
@@ -14,14 +15,14 @@ const rawCheckins=load('checkins',[]);
 const state={step:0,profile:safeProfile,targets:null,plan:null,lead:load('lead'),checkins:Array.isArray(rawCheckins)?rawCheckins.filter(validCheckin).map(normalizeCheckin).slice(-104):[]};
 const accessValid=lead=>lead?.access===true&&Number.isFinite(Date.parse(lead.created_at))&&Date.now()-Date.parse(lead.created_at)>=0&&Date.now()-Date.parse(lead.created_at)<31536000000;
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function validCheckin(c){return c&&typeof c==='object'&&Number.isFinite(Date.parse(c.date))&&Date.parse(c.date)<=Date.now()&&Object.entries({weight:[35,250],adherence:[0,100],hunger:[1,5],performance:[1,5],steps:[0,100000],trainings:[0,7]}).every(([k,[min,max]])=>c[k]!==''&&Number.isFinite(+c[k])&&+c[k]>=min&&+c[k]<=max)}
 function normalizeCheckin(c){return Object.fromEntries(['date','weight','adherence','hunger','performance','steps','trainings'].map(k=>[k,k==='date'?new Date(c.date).toISOString():+c[k]]))}
 function profileSignature(p){return JSON.stringify(profileFields.map(k=>[k,p[k]??null]).concat([['dislikes',[...(p.dislikes||[])].sort()]]))}
 function restorePlan(){
   if(!accessValid(state.lead))return false;
   const target=calculateTargets(state.profile);if(target.errors?.length||target.blocked)return false;
+  const excluded = excludedFoodIds(state.profile);
   const p=load('plan');
-  if(!p||p.profileSignature!==profileSignature(state.profile)||!Array.isArray(p.meals)||p.meals.length!==+state.profile.mealsPerDay||p.meals.some(m=>!m||typeof m.id!=='string'||!/^[a-z0-9_-]{1,40}$/i.test(m.id)||!['breakfast','snack','pre','post','lunch','dinner','ceia'].includes(m.slot)||typeof m.title!=='string'||typeof m.template!=='string'||!Array.isArray(m.items)||!m.items.length||m.items.some(i=>!i||!Object.hasOwn(FOOD_MAP,i.id)||typeof i.grams!=='number'||!Number.isFinite(i.grams)||i.grams<=0||i.grams>2000)))return false;
+  if(!p||p.profileSignature!==profileSignature(state.profile)||!Array.isArray(p.meals)||p.meals.length!==+state.profile.mealsPerDay||p.meals.some(m=>!m||typeof m.id!=='string'||!/^[a-z0-9_-]{1,40}$/i.test(m.id)||!['breakfast','snack','pre','post','lunch','dinner','ceia'].includes(m.slot)||typeof m.title!=='string'||typeof m.template!=='string'||!Array.isArray(m.items)||!m.items.length||m.items.some(i=>!i||!Object.hasOwn(FOOD_MAP,i.id)||excluded.has(i.id)||typeof i.grams!=='number'||!Number.isFinite(i.grams)||i.grams<=0||i.grams>2000)))return false;
   state.plan={...p,meals:p.meals.map(m=>({...m,totals:m.items.reduce((a,i)=>{const n=nutrients(i.id,i.grams);for(const key of Object.keys(a))a[key]+=n[key];return a},{kcal:0,p:0,c:0,f:0,fiber:0})}))};
   state.plan.totals=planTotals(state.plan.meals);state.targets=target;return true;
 }
@@ -48,7 +49,11 @@ function syncProfile(){
   p.dislikes=($('[name="dislikes"]')?.value||'').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean).map(nameToFoodId).filter(Boolean);
   save('profile',p);
 }
-function nameToFoodId(x){ return Object.values(FOOD_MAP).find(f=>f.name.toLowerCase().includes(x))?.id || null; }
+function nameToFoodId(text) {
+  const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const key = normalize(text);
+  return Object.values(FOOD_MAP).find(f => f.id === key || normalize(f.name).includes(key))?.id;
+}
 
 function renderStep(){
   $('#stepLabel').textContent=`${state.step+1} de ${steps.length} · ${steps[state.step]}`;
@@ -65,7 +70,7 @@ function hydrate(){
     const radios=$$(`[name="${k}"]`); if(radios.some(e=>e.type==='radio')) radios.forEach(e=>e.checked=e.value===String(v));
     else {const el=$(`[data-view="wizard"] [name="${k}"]`); if(el){ if(el.type==='checkbox')el.checked=v===true; else if(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===String(v)))el.value=v??''; }}
   });
-  $('[name="dislikes"]').value=(p.dislikes||[]).map(id=>FOOD_MAP[id]?.name).filter(Boolean).join(', ');
+  $('[name="dislikes"]').value=(p.dislikes||[]).map(id=>FOOD_MAP[id]?.name.split(',')[0]).filter(Boolean).join(', ');
 }
 
 function demo(){
@@ -99,7 +104,6 @@ function renderReferral(s){
 function fmt(n){return Math.round(n)}
 function renderResults(){
   if(!state.plan||!state.targets)return;
-  window.dispatchEvent(new Event('lander:utility-result'));
   const catalogAudit=validateFoodCatalog();
   const catalogEl=$('#catalogStatus');
   if(catalogEl) catalogEl.textContent=`Catálogo ${CATALOG_INFO.version} · ${CATALOG_INFO.foods} alimentos · ${CATALOG_INFO.directVerified} validados diretamente na TBCA · ${catalogAudit.ok?'integridade OK':'revisão necessária'}`;
@@ -112,6 +116,7 @@ function renderResults(){
   $('#mealList').innerHTML=state.plan.meals.map(m=>`<article class="meal-card"><div class="meal-head"><div><span class="eyebrow">${escapeHTML(m.template)}</span><h3>${escapeHTML(m.title)}</h3></div><div class="meal-kcal">${fmt(m.totals.kcal)} kcal</div></div>${m.items.map((it,idx)=>{const f=FOOD_MAP[it.id];return `<div class="food-row"><div><strong>${f.name}</strong><small>${f.state} · ${fmt(it.grams)} g · ${sourceLabel(f)}${f.requiresLabelConfirmation?' · confirmar rótulo':''}</small></div><div class="food-macros">P ${fmt(f.p*it.grams/100)} · C ${fmt(f.c*it.grams/100)} · G ${fmt(f.f*it.grams/100)}</div><button class="swap-btn" data-meal="${m.id}" data-index="${idx}" aria-label="Trocar ${escapeHTML(f.name)}">Trocar</button></div>`}).join('')}</article>`).join('');
   $$('.swap-btn').forEach(b=>b.onclick=()=>openSwap(b.dataset.meal,+b.dataset.index));
   renderShopping(); renderCheckins(); setView('results');
+  window.dispatchEvent(new Event('lander:utility-result'));
 }
 function openSwap(mealId,index){
   const meal=state.plan.meals.find(m=>m.id===mealId), item=meal?.items[index];if(!item)return;
@@ -215,9 +220,9 @@ async function submitLead(e){
 }
 
 function submitCheckin(e){
-  e.preventDefault(); const fd=new FormData(e.currentTarget); const c=Object.fromEntries(fd.entries()); c.date=new Date().toISOString(); c.weight=+c.weight;c.adherence=+c.adherence;c.hunger=+c.hunger;c.performance=+c.performance;c.steps=+c.steps;c.trainings=+c.trainings;
+  e.preventDefault(); const fd=new FormData(e.currentTarget); const c=Object.fromEntries(fd.entries()); c.date=new Date().toISOString();
   if(!e.currentTarget.reportValidity()||!validCheckin(c)){$('#checkinError').textContent='Revise os valores do check-in antes de registrar.';$('#checkinError').hidden=false;return;}$('#checkinError').hidden=true;state.checkins.push(normalizeCheckin(c));state.checkins=state.checkins.slice(-104); save('checkins',state.checkins);
-  const adj=adaptCalories({currentCalories:state.targets.calories,goal:state.profile.goal,checkins:state.checkins});
+  const adj=adaptCalories({currentCalories:state.targets.calories,bmr:state.targets.bmr,goal:state.profile.goal,checkins:state.checkins});
   $('#adjustment').innerHTML=`<strong>${adj.change===0?'Sem mudança':`${adj.change>0?'+':''}${adj.change} kcal`}</strong><p>${adj.reason}</p>`;
   track('diet_checkin_submitted',{objective:state.profile.goal}); renderCheckins(); e.currentTarget.reset();
 }

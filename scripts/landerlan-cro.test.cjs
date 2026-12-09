@@ -6,7 +6,14 @@ const pages=['index.html','atacado/index.html','varejo/index.html','contato/inde
 test('approved Landerlan Rio identity on conversion and trust routes',()=>{
  for(const p of pages){const html=read('site/'+p);
   assert.match(html,/LANDERLAN RIO/i,p);assert.doesNotMatch(html,/LANDER RIO/,p);
-  assert.match(html,/\/assets\/landerlan-cro\.css\?v=20261205/,p);
+  if (p === 'index.html') {
+   assert.match(html, /href="\/assets\/home\/flagship-2026\.css\?v=[\da-f]+"/);
+   assert.doesNotMatch(html, /href="\/assets\/landerlan-cro\.css/);
+   const homepageStyles = read('site/assets/home/flagship-2026.css');
+   assert.ok(homepageStyles.trimEnd().endsWith(read('site/assets/landerlan-cro.css').trimEnd()));
+  } else {
+   assert.match(html, /\/assets\/landerlan-cro\.css\?v=20261205/, p);
+  }
   assert.match(html,/href="https:\/\/landerrio\.com\.br\//,p);
  }
 });

@@ -1,0 +1,14 @@
+{
+  "version": "landerlan-hub-20261206",
+  "base_manifest": "manifest-v23-10.json",
+  "previous_manifest": "manifest-landerlan-tools-20261206.json",
+  "source_base_commit": "8777957e1d4b0a5ffa8e7e523b9e3e32a7568b1d",
+  "replaces_sha256": {
+    "ferramentas/index.html": "85b07966aa947517fc4b40582f8e408035e534c9cf72fbc45235c767a638d4b3",
+    "assets/landerlan-tools.css": "c519070b905d899ae51768f5a5b2efba75ba9bd3516a857f7777b21c1d0b2c45"
+  },
+  "files": {
+    "ferramentas/index.html": "ab997ddc9a4cfb3f05b3a6857fb02b01906a84766bfe3ba07e93d7f3b994e6f6",
+    "assets/landerlan-tools.css": "8ae4d4592b4a4f3c54de88c0b94a1b6b9c6a1e95eb2efe7935bfa3e0b6dec8f8"
+  }
+}

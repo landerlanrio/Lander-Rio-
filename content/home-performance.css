@@ -37,3 +37,10 @@ main#conteudo > section:not(#inicio) {
 @media print {
   main#conteudo > section:not(#inicio) { content-visibility: visible; }
 }
+
+/* On phones, let the home hero end where its contents end. */
+@media (max-width: 600px) {
+  .flagship-2026 .lfx-hero { min-height: 0; }
+  .flagship-2026 .lfx-hero-content { padding-bottom: 28px; }
+  .flagship-2026:has(#lr-privacy) .lfx-hero-content { padding-bottom: 200px; }
+}

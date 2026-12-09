@@ -74,6 +74,13 @@
 /* Avoid runtime SVG turbulence during interaction; portrait already supplies texture. */
 .lfx-grain{display:none}
 .lr-header{isolation:isolate}.lr-menu-sheet{contain:layout style;transform:translateZ(0)}
+/* Give the scrollable menu only the unobstructed space above the privacy notice. */
+.lr-menu-sheet {
+  max-height:min(calc(100svh - 110px),var(--lr-menu-available-height,100svh));
+  overscroll-behavior-y:contain;
+  scroll-padding-block:12px;
+}
+.lr-menu-sheet button[hidden]{display:none;}
 
 /* RC11: shared usability corrections; no new production stylesheet or dependency. */
 #lr-privacy{position:fixed;inset:auto 16px max(16px,env(safe-area-inset-bottom));z-index:110;margin:0 auto;max-width:1120px;max-height:48svh;overflow:auto;background:#171d17;color:#f1f3ea;border:1px solid #869277;box-shadow:0 12px 44px #0006;padding:18px 22px;font-family:'DM Sans',Arial,sans-serif}

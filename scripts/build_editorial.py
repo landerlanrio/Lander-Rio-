@@ -41,6 +41,11 @@ def title_for(sl):
     return unescape(re.sub('<[^>]+>','',re.search(r'<h1[^>]*>(.*?)</h1>',html,re.S)[1]))
 def hub():
     h=head('Conhecimento: treino, marcas e ciência | LANDER RIO','Guias de treino e alimentação, leitura de evidências e informações sobre marcas. Explore o conhecimento editorial da LANDER RIO por assunto.','/conteudos/')
+    # Stabilize desktop typography before the stylesheet discovers these fonts.
+    font_files = ('0ec6b3cca2df54f1', 'b0ae3e89a7d3ef2b', '376427b5322148d8')
+    preloads = ''.join(f'<link rel="preload" href="/assets/fonts-rc6/{name}.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 901px)">' for name in font_files)
+    font_sheet = '<link rel="stylesheet" href="/assets/reference-fonts-rc6.css">'
+    h = h.replace(font_sheet, preloads + font_sheet, 1)
     h+='''<main id="conteudo"><section class="ba-universe-hero"><div><p class="ba-eyebrow">THE LANDER JOURNAL / CONHECIMENTO</p><h1>IDEIAS QUE<br><em>MOVEM.</em></h1><p class="ba-universe-lede">Treino, ciência e informação.<br>Da pergunta certa à próxima leitura.</p></div><div class="ba-universe-aside"><span class="ba-orbit" aria-hidden="true">↗</span><p>Conteúdo para quem<br>treina sério.</p><a href="/marcas/">Universo de Marcas ↗</a></div></section><nav class="ba-jump" aria-label="Assuntos">'''+''.join(f'<a href="#{c[0]}">{label}</a>' for c,label in zip(CLUSTERS,['Treinamento','Nutrição','Ciência','Confiança']))+'</nav>'
     for ident,title,desc,slugs in CLUSTERS:
         cards = ''.join(f'<a href="/conteudos/{s}/"><span>GUIA EDITORIAL</span><strong>{e(title_for(s))}</strong><span aria-hidden="true">↗</span></a>' for s in slugs)

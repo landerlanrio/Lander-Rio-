@@ -55,3 +55,11 @@ Para remover o acesso institucional, remover somente o snippet **LANDER RIO — 
 Para suspender novas solicitações do jogo, usar a pausa operacional no painel privado. Revogar códigos específicos quando necessário. O rollback do jogo é independente da chamada institucional; manter a compatibilidade da API e preservar os registros de auditoria.
 
 Referência do mecanismo de publicação: https://docs.netlify.com/build/post-processing/snippet-injection/
+
+## Revisão isolada de 08/12/2026
+
+Na produção de 08/12 o HTML de todas as 60 URLs do sitemap recebeu a chamada e o fallback, inclusive nas páginas de privacidade e educação. O corpo servido, do comentário inicial ao final de noscript, confere com o arquivo v3 sem a quebra de linha final. A configuração do painel não foi exportada nesta conferência.
+
+O comando local `python integrations/snake-rush/prepare-scoped-demo.py /tmp/lander-snake-revisao` exige destino novo e monta uma cópia estática para testes. O link é HTML comum apenas na home. A cópia não é pacote de deploy. A lista proposta é conservadora, sem ampliação para outras rotas. Não publique a cópia, pois a injeção global duplicaria o link e o manifesto de publicação não corresponde a ela. O procedimento protege a versão atual.
+
+Antes de migrar, exporte do painel o texto exato, nome, posição e estado do snippet, compare com a captura, valide o escopo com o titular, incorpore a alteração à fonte numa revisão própria com manifesto aditivo e teste em HML sem injeção global. Em uma janela autorizada, desative a injeção global e promova somente a revisão homologada. Verifique uma única chamada na home e nenhuma nas páginas institucionais ou científicas, com e sem JavaScript. Em caso de reversão previamente autorizada, desfaça primeiro o HTML local e restaure a configuração exata do painel somente após conferir a ausência de duplicidade. O rollback do deploy não reverte o snippet administrado separadamente.

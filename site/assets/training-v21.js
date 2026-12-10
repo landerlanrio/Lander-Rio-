@@ -76,9 +76,26 @@ function dayHTML(s){return `<article class="tb-day-card"><div class="tb-day-card
 function renderDay(r){$('#day-card').innerHTML=dayHTML(r.sessions[selectedDay]);$$('.tb-print-days').forEach(x=>x.remove());const all=document.createElement('div');all.className='tb-print-days';all.hidden=true;all.innerHTML=r.sessions.map(dayHTML).join('');$('#day-card').after(all)}
 function exportText(){if(!lastPlan)return;const text=E.toText(lastPlan);const blob=new Blob([text],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='LANDER_RIO_Meu_Treino.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);$('#result-feedback').textContent='Ficha preparada para baixar.';}
 $('#download-btn').addEventListener('click',exportText);
+// Only the displayed exercise prescription is copied, never the profile or lead.
+$('#performance-workout')?.addEventListener('click',()=>{
+  if(!lastPlan||result.hidden||!gate.hidden)return;
+  const feedback=$('#performance-workout-status');
+  try{
+    if(!hasAccess())throw new Error('access');
+    const sessions=lastPlan.sessions.map(({day,name,exercises})=>({
+      day,name,exercises:exercises.map(({name,label,sets,reps,rest,rir})=>({name,label,sets,reps,rest,rir}))
+    }));
+    localStorage.setItem('lr.import.workout.v1',JSON.stringify({sessions,selectedDay}));
+  }catch{
+    feedback.textContent='Não foi possível abrir a sessão. Verifique o acesso à ficha e o armazenamento do navegador. Você ainda pode baixar ou imprimir.';
+    return;
+  }
+  feedback.textContent='';
+  location.assign('/meu-treino/#importar');
+});
 $('#print-btn').addEventListener('click',()=>{if(lastPlan)window.print()});
 $('#save-btn').addEventListener('click',()=>{if(!lastPlan)return;try{localStorage.setItem(STORAGE,JSON.stringify({profile:lastPlan.profile,planVersion:'19.0',savedAt:new Date().toISOString()}));showSavedBanner();$('#result-feedback').textContent='Ficha salva neste dispositivo. Ela não é sincronizada com outros aparelhos.';}catch(e){$('#result-feedback').textContent='O navegador não permitiu salvar dados. Use a opção de baixar ou imprimir.'}});
-$('#clear-saved').addEventListener('click',()=>{try{localStorage.removeItem(STORAGE);localStorage.removeItem(LEGACY);const saved=$('#saved-resume');if(saved)saved.hidden=true;$('#result-feedback').textContent='Ficha salva removida deste dispositivo.';}catch(e){$('#result-feedback').textContent='Não foi possível remover os dados locais.'}});
+$('#clear-saved').addEventListener('click',()=>{try{localStorage.removeItem(STORAGE);localStorage.removeItem(LEGACY);localStorage.removeItem('lr.import.workout.v1');const saved=$('#saved-resume');if(saved)saved.hidden=true;$('#result-feedback').textContent='Ficha removida do planejador. Para apagar a cópia do diário, acesse Minha Performance.';}catch(e){$('#result-feedback').textContent='Não foi possível remover os dados locais.'}});
 function showSavedBanner(){const banner=$('#saved-resume');if(banner)banner.hidden=false;}
 function restore(){try{const v=JSON.parse(localStorage.getItem(STORAGE)||localStorage.getItem(LEGACY)||'null');if(!v||!v.profile)return;const p=E.validated(v.profile);showSavedBanner();Object.entries(p).forEach(([key,val])=>{if(key==='enfase'||key==='limitacao')return;const els=$$(`[name="${key}"]`);els.forEach(el=>{if(el.type==='radio')el.checked=String(el.value)===String(val);else el.value=val})});$$('input[name="enfase"]').forEach(el=>el.checked=p.enfase.includes(el.value));$('#limited').checked=p.limitacao;updateDivision();$('#focus-hint').textContent='Preferências anteriores recuperadas deste dispositivo.';if(!steps[0].querySelector('.tb-legacy-notice')){const banner=document.createElement('p');banner.className='tb-help tb-legacy-notice';banner.textContent='Preferências recuperadas neste aparelho. A nova ficha usa critérios de volume muscular, não limite de tempo.';steps[0].append(banner);}}catch(e){/* ignore malformed/local storage unavailable */}}
 $('#resume-btn').addEventListener('click',()=>{try{const v=JSON.parse(localStorage.getItem(STORAGE)||localStorage.getItem(LEGACY)||'null');if(!v||!v.profile)throw Error('Ficha não encontrada.');if(v.profile.limitacao){go(3);announce('Você informou uma restrição. Revise seu treino com um profissional antes de continuar.',true);return;}lastPlan=E.plan(v.profile);selectedDay=0;advance();if(!result.hidden)$('#result-feedback').textContent='Ficha anterior recuperada neste aparelho e atualizada com as regras atuais. Confira antes de treinar.';}catch(e){announce('Não foi possível recuperar a ficha. Gere uma nova.',true)}});

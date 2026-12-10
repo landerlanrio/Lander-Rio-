@@ -221,6 +221,27 @@ function submitCheckin(e){
   track('diet_checkin_submitted',{objective:state.profile.goal}); renderCheckins(); e.currentTarget.reset();
 }
 function setup(){
+  $('#performance-food')?.addEventListener('click',()=>{
+    if(!state.plan||$('[data-view="results"]').hidden)return;
+    const message=$('#performance-food-status');
+    if(!accessValid(state.lead)){message.textContent='Atualize a página e confirme seu acesso ao plano.';return;}
+    try{
+      // Include preparation state and the edited portions, without health or contact data.
+      const meals=state.plan.meals.map(m=>({
+        name:m.title,
+        items:m.items.map(item=>{
+          const food=FOOD_MAP[item.id];
+          return `${food.name} · ${food.state} · ${fmt(item.grams)} g${food.requiresLabelConfirmation?' · confirmar rótulo':''}`;
+        })
+      }));
+      localStorage.setItem('lr.import.food.v1',JSON.stringify({meals}));
+    }catch{
+      message.textContent='O navegador não conseguiu salvar as refeições. Confira o armazenamento ou use a opção de imprimir.';
+      return;
+    }
+    message.textContent='';
+    location.assign('/meu-treino/#alimentacao');
+  });
   $('#startBtn').onclick=()=>{window.dispatchEvent(new Event('lander:utility-started'));track('diet_started',{...getUtm()});setView('wizard');renderStep()};
   $('#demoBtn').onclick=()=>{window.dispatchEvent(new Event('lander:utility-started'));demo();setView('wizard')};
   $('#prevBtn').onclick=()=>{clearError();syncProfile();state.step=Math.max(0,state.step-1);renderStep()};
@@ -229,7 +250,7 @@ function setup(){
   $('#leadForm').onsubmit=submitLead; $('#checkinForm').onsubmit=submitCheckin;
   $('#shoppingBtn').onclick=()=>{track('diet_shopping_list_viewed',{objective:state.profile.goal});$('#shoppingPanel').scrollIntoView({behavior:'smooth'})};
   $('#downloadBtn').onclick=()=>{track('diet_downloaded',{objective:state.profile.goal});window.print()};
-  $('#eraseBtn').onclick=()=>{if(confirm('Apagar os dados deste app salvos neste aparelho?')){clearAll();location.href='/dieta/'}};
+  $('#eraseBtn').onclick=()=>{if(confirm('Apagar os dados deste planejador? A cópia enviada para Minha Performance deve ser apagada lá.')){clearAll();try{localStorage.removeItem('lr.import.food.v1')}catch{}location.href='/dieta/'}};
   $('#closeSwap').onclick=()=>$('#swapDialog').close();
   $('#backHome').onclick=()=>setView('landing'); $('#referralHome').onclick=()=>setView('landing');
   $('#whatsappBtn').onclick=e=>{track('diet_whatsapp_clicked',{objective:state.profile.goal});if(CONFIG.WHATSAPP_NUMBER){e.currentTarget.href=`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent('Olá! Preciso de ajuda com o acesso a uma ferramenta gratuita da LANDER RIO.')}`}else{e.preventDefault();alert('Defina WHATSAPP_NUMBER em config.js antes do deploy.')}};

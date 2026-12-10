@@ -643,6 +643,12 @@
       "canonical": "https://landerrio.com.br/enciclopedia/cadernos/unidades-motoras/",
       "indexable": true,
       "reason": "published_public_content"
+    },
+    {
+      "path": "meu-treino/index.html",
+      "canonical": "https://landerrio.com.br/meu-treino/",
+      "indexable": false,
+      "reason": "personal_training_utility"
     }
   ]
 }

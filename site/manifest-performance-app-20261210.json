@@ -1,0 +1,37 @@
+{
+  "version": "performance-app-20261210",
+  "base_manifest": "manifest-v23-10.json",
+  "previous_manifest": "manifest-landerlan-tools-20261206.json",
+  "source_base_commit": "9aeb53cb361a41ad7161e2c36a4ebd68a78a639a",
+  "files": {
+    "assets/performance-link.css": "a0e75b868a401268af47d541a583106cc4c616bcd67b92e29b1c7e01ff928c94",
+    "assets/training-v21.js": "dc5561a30258ce7753a4cc3158a3077757a244425f732e22002c1d663214b727",
+    "dieta/app-v21.js": "d048857c354ee7b211d188c33abd66568bd8ab2c41a6c3e59899a4fb7ef0c0e1",
+    "dieta/index.html": "75d41f771a4c321e374081a2d1655586d51291f075b35db9270aa8d8cb074570",
+    "ferramentas/index.html": "5c0b18a9d5b81edea35f3326e59572d183d7a3d0ad2ee1d4dc40911a3bca260e",
+    "meu-treino/app.css": "977573a21838c2e14b789afa484277d026ec975b5e45158fd4a35cc17c5a3d74",
+    "meu-treino/app.js": "08007847a5c73cb586e282c87484248144b1e57289b4ee38055a2fefb43f5a03",
+    "meu-treino/app.webmanifest": "2b3ee081197822c19a113245ae758a9ebdd1269f5551bd444a1e76a5fcf4b615",
+    "meu-treino/icone-180.png": "932b17b83f1ebd5d0807a9ad2e8a575cc703a133f340e4fea6dfefc93396a225",
+    "meu-treino/icone-192.png": "040680acd80a1953f44187640a4b24f0cecdb6b301843a82c3bab9acb22450b2",
+    "meu-treino/icone-512.png": "9888193f5f860bc1b2fc3766893e2bb84d505f443f9ccdfefed39709150d828c",
+    "meu-treino/index.html": "9ad6976df08875064415d5fe09b85abfd6369f663b99ab68760a9f6805f858d8",
+    "meu-treino/session.css": "5e34b03e67d9082b04ba2a7be6054c8b965d6d204b154ead192887c25b9d1e70",
+    "meu-treino/session.js": "ca91ec57e41d33e79aad0ab872c71646768743adc826e29f038371c87642e66c",
+    "meu-treino/stats.css": "d99f687f791127720af4878454c6c8f988644eededecc16b5eb1b70fa9162235",
+    "meu-treino/stats.js": "83ce41603ca823ea04dd7f7fd31266eb39515fc54accfcd82624e8bba44897c2",
+    "meu-treino/summary.css": "d812f56cf7b5674c63a108695c8123aab12f2ce646c51f770e48cb7cb4a6c6da",
+    "meu-treino/summary.js": "02a2d9b7e94b0c2decfba41cd39d55490266f75159e84ab8fb6cc21070a01bd1",
+    "meu-treino/sw.js": "d572abdd3cabff5e845c4c132205f52ddea6cd268f8c4dbcf99fa8173069271d",
+    "release.json": "e9ec0a46f825325653499d2c22f1a165a86b016c9fb7a8cdbd2834db472ff812",
+    "treino/index.html": "cfd74c308a4bf37e1124c418fde22dfdf7cc0a8136d2d4c7a552fb46fc420179"
+  },
+  "replaces_sha256": {
+    "assets/training-v21.js": "bc4d238efb1a9c1a0a0c1a8cf11fb2a2aaa796bec1d63b993cbd81cac15f7d7b",
+    "dieta/app-v21.js": "21ac56229e4b3bdbdfd90a497f1871beb53c23a34bcc3c495c648a6e20c44a28",
+    "dieta/index.html": "bab8fd44ab6bc8aafd72ad88da63ba593ace29eaffec77b6e51084b580776e09",
+    "ferramentas/index.html": "85b07966aa947517fc4b40582f8e408035e534c9cf72fbc45235c767a638d4b3",
+    "release.json": "7d27e17bbe955be9360644f3777fecccb6d4ad3e358f400c7bd4946b232082ca",
+    "treino/index.html": "2e37c83ebc75881b7ed8ea2c49487be740613d43b3d889ba52d08745df8a6bf7"
+  }
+}

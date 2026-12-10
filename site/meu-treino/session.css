@@ -1,0 +1,149 @@
+/* O modo de treino mantém os controles de uma série na mesma linha. */
+#ts-session {
+  --ts-accent: #e4c282;
+  --ts-muted: #b2b3b2;
+  --ts-line: #ffffff18;
+  color:#f6f4ee;
+  max-width:720px;
+  margin-inline:auto;
+  font-variant-numeric:tabular-nums;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+#ts-session [hidden] {display:none!important}
+#ts-session :where(button,input) {font:inherit; min-width:0; box-sizing:border-box}
+#ts-session button:not(.btn) {
+  appearance:none; color:inherit; background:none; border:0; cursor:pointer;
+  padding:0; min-height:44px; display:inline-flex; align-items:center; justify-content:center;
+  gap:6px; font-size:14px; font-weight:600; border-radius:10px; touch-action:manipulation;
+}
+#ts-session button:not(.btn):disabled {cursor:default}
+#ts-session :focus-visible {outline:2px solid var(--ts-accent); outline-offset:2px}
+#ts-session :where(h1,h2,h3,p) {margin:0}
+#ts-session .ts-summary {
+  display:grid; grid-template-columns:44px minmax(0,1fr) auto; align-items:center; gap:10px;
+}
+#ts-session .ts-summary button {border:1px solid var(--ts-line); border-radius:50%}
+#ts-session .ts-kicker,#ts-session .ts-labels {
+  color:var(--ts-accent); text-transform:uppercase; letter-spacing:.11em;
+  font-size:10.5px; line-height:1.4; font-weight:700;
+}
+#ts-session .ts-summary h1 {
+  color:#f6f4ee; font-size:16px; font-weight:650; line-height:1.25; letter-spacing:-.02em;
+}
+#ts-session .ts-elapsed {
+  display:inline-flex; gap:5px; align-items:center; font-size:14px; font-weight:600;
+}
+#ts-session .ts-progress {
+  display:flex; align-items:center; gap:10px; font-size:12px; color:var(--ts-muted);
+  margin:14px 0 16px;
+}
+#ts-session .ts-progress b {color:var(--ts-accent)}
+#ts-session progress {
+  appearance:none; flex:1; width:auto; min-width:0; height:5px; border:0; border-radius:9px;
+  background:#37383a; overflow:hidden; accent-color:var(--ts-accent);
+}
+#ts-session progress::-webkit-progress-bar {background:#37383a}
+#ts-session progress::-webkit-progress-value {background:var(--ts-accent); border-radius:9px}
+#ts-session progress::-moz-progress-bar {background:var(--ts-accent); border-radius:9px}
+#ts-session .ts-card,#ts-session .ts-rest,#ts-session .ts-modal {
+  background:#191a1b; border:1px solid var(--ts-line); border-radius:16px; color:#f6f4ee;
+  padding:clamp(12px,3.6vw,22px); box-sizing:border-box;
+}
+#ts-session .ts-card {padding-top:7px; padding-bottom:14px}
+#ts-session .ts-head,#ts-session .ts-modal-head {
+  background:none; padding:0; margin:0; border:0; display:flex; align-items:center;
+  justify-content:space-between; position:static; gap:10px;
+}
+#ts-session .ts-head button {font-size:13px}
+#ts-session h2 {
+  font-size:clamp(24px,5.6vw,31px); font-weight:650; letter-spacing:-.04em;
+  line-height:1.14; margin:4px 0 7px; color:#f6f4ee;
+}
+#ts-session h2:focus {outline:none}
+#ts-session .ts-target {font-size:13px; color:#cccac5; line-height:1.4}
+#ts-session .ts-grid {
+  display:grid; align-items:center; text-align:center;
+  grid-template-columns: .52fr 1.25fr 1.15fr 1fr 44px; gap:clamp(5px,1.6vw,13px);
+}
+#ts-session .ts-labels {
+  font-size:10px; color:var(--ts-muted); letter-spacing:.045em; margin:22px 0 4px;
+}
+#ts-session .ts-row {padding:6px 0}
+#ts-session .ts-number {font-size:14px; font-weight:650}
+#ts-session .ts-blank {color:#929392}
+#ts-session .ts-row .ts-prior {
+  color:#e8dfd0; font-size:12px; font-weight:500; line-height:1.3; letter-spacing:-.01em;
+}
+#ts-session .ts-row .ts-prior:enabled {
+  text-decoration:underline; text-decoration-color:#e4c28280; text-underline-offset:4px;
+}
+#ts-session .ts-row input {
+  background:#111213; color:#fff; border:1px solid #555657; border-radius:10px;
+  font-weight:600; font-size:16px; padding:4px 2px; width:100%; min-width:0; min-height:44px;
+  text-align:center; appearance:none; box-shadow:none; margin:0;
+}
+#ts-session .ts-row input::placeholder {color:#969799}
+#ts-session .ts-row input[aria-invalid=true] {border-color:#ffac94}
+#ts-session .ts-row .ts-check {border:1px solid #646565; color:#c6c7c7; background:#27292a}
+#ts-session .is-done .ts-check {background:var(--ts-accent); color:#121212; border-color:transparent}
+#ts-session .is-done .ts-number {color:var(--ts-accent)}
+#ts-session .is-done input {color:#eddbb6; background:#e4c2820a; border-color:#e4c28233}
+#ts-session .ts-caption,#ts-session .ts-error {font-size:12px; color:var(--ts-muted); margin:9px 0 0}
+#ts-session .ts-error {color:#ffbfaa; font-size:14px}
+#ts-session .ts-rest {
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:12px 0;
+  background:linear-gradient(105deg,#29251e,#1b1c1e 80%); border-color:#e4c28229;
+}
+#ts-session .ts-rest-left {position:relative; width:48px; height:48px}
+#ts-session .ts-dial {
+  display:block; width:100%; height:100%; transform:rotate(-90deg); fill:none; stroke:#e4c28226;
+  stroke-width:3.5; stroke-linecap:round;
+}
+#ts-session .ts-arc {stroke:var(--ts-accent)}
+#ts-session [data-ts="toggle"] {
+  width:100%; height:100%; position:absolute; inset:0; border-radius:50%; color:var(--ts-accent);
+}
+#ts-session [data-ts="toggle"] span {display:flex}
+#ts-session .ts-clock {flex:1; min-width:66px}
+#ts-session [data-rest-label] {display:block; font-size:11px; line-height:1.1; color:#d7d1c6}
+#ts-session [data-rest] {display:block; font-size:24px; line-height:1.18; letter-spacing:-.025em}
+#ts-session .ts-adjust {display:flex; gap:4px}
+#ts-session .ts-adjust button {
+  background:#ffffff0d; color:#f6f4ee; font-size:13px;
+  padding:0 6px; min-width:44px; border:1px solid var(--ts-line);
+}
+#ts-session .ts-adjust button:disabled {opacity:.5}
+#ts-session [data-ts="skip"] {color:var(--ts-accent); font-size:13px; min-width:44px}
+#ts-session .ts-actions {
+  display:flex; gap:10px; margin-top:14px; align-items:center;
+}
+#ts-session .ts-actions .btn {min-height:50px; flex:1; width:auto; gap:8px}
+#ts-session .ts-actions .btn:not(:last-child) {flex:0 0 50px; padding:0}
+#ts-session button.ts-end {display:flex; width:100%; margin-top:7px; color:#d3d2ce}
+#ts-session .ts-modal {
+  position:fixed; inset:0; width:min(420px,92vw); max-height:82vh; max-height:82dvh;
+  padding:20px; margin:auto; box-shadow:0 15px 100px #0009; overflow:auto;
+}
+#ts-session .ts-modal::backdrop {background:#050607cc}
+#ts-session .ts-modal h3 {font-size:22px; font-weight:650; letter-spacing:-.03em; color:#f6f4ee}
+#ts-session .ts-modal p {font-size:15px; color:#c9c9c8; margin:14px 0}
+#ts-session .ts-modal .btn {display:flex; width:100%; justify-content:center; margin-top:9px}
+#ts-session .ts-modal-head button {width:44px}
+#ts-session .ts-modal [data-pick] {
+  display:grid; grid-template-columns:25px 1fr 36px; gap:8px; width:100%;
+  min-height:52px; padding:8px 4px; border-bottom:1px solid var(--ts-line); border-radius:0;
+}
+#ts-session .ts-modal [data-pick] strong {text-align:left; font-weight:550}
+#ts-session .ts-modal [data-pick] span {font-size:12px; color:var(--ts-muted)}
+#ts-session .ts-modal [aria-current] {color:var(--ts-accent)}
+@media (max-width:380px) {
+  #ts-session .ts-rest {padding:10px; gap:6px}
+  #ts-session .ts-rest-left {width:44px; height:44px}
+  #ts-session .ts-labels {font-size:9px}
+  #ts-session .ts-summary {gap:7px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #ts-session .ts-check,#ts-session .ts-row input {transition:background .15s,border-color .15s,transform .15s}
+  #ts-session .ts-check:active {transform:scale(.92)}
+}

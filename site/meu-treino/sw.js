@@ -1,9 +1,9 @@
 /* Escopo de registro restrito a /meu-treino/. Troca de versão somente após fechar a versão anterior. */
 'use strict';
 const prefix='lr-meutreino-static-';
-const cacheName=prefix+'7568557433cc642e';
+const cacheName=prefix+'5c400a3d9c6c2c10';
 const here=self.registration.scope;
-const files=['./','app.css','app.js','stats.js','stats.css','session.js','session.css',
+const files=['./','app.css','app.js','motion-model.js','motion.js','motion.css','stats.js','stats.css','session.js','session.css',
  'summary.js','summary.css','icone-192.png','icone-180.png','icone-512.png','app.webmanifest',
  '/assets/home/dm-sans-variable-latin.woff2','/assets/lander-training-engine-v18.js',
  '/assets/training-640-v20.webp','/assets/flagship-nutrition-v25.webp'];

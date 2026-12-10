@@ -100,6 +100,7 @@
         </header>
         <h2 tabindex="-1">${esc(ex.name)}</h2>
         <p class="ts-target">${ex.logs.length} ${ex.logs.length === 1 ? 'série' : 'séries'} · ${esc(ex.reps)}${timed(ex) ? '' : ' rep.'}${ex.rest ? ' · ' + esc(ex.rest) + ' de descanso' : ''}</p>
+        ${LR.motionLink?.(ex.name)||''}
         <div class="ts-grid ts-labels" aria-hidden="true"><span>Série</span><span>Anterior</span><span>kg</span><span>${timed(ex) ? 'Seg.' : 'Rep.'}</span><span>Feito</span></div>
         ${ex.logs.map((row, i) => seriesRow(row, i, past, timed(ex))).join('')}
         <p class="ts-caption">${past ? 'Toque no registro anterior para repeti-lo.' : 'Sem carga externa? Deixe o campo kg vazio.'}</p>

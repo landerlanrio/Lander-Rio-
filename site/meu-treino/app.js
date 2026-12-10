@@ -5,6 +5,9 @@ const LR=window.LR=window.LR||{};
 const $=s=>document.querySelector(s), view=$('#view'), modal=$('#modal');
 const storage='lr.performance.v1', workout='lr.import.workout.v1', food='lr.import.food.v1';
 const paths={
+ 'orbit':'M6 7.5C3.5 8.5 2 10 2 12c0 3 4.5 5 10 5s10-2 10-5-4.5-5-10-5H9m3-3L9 7l3 3M12 14v6',
+ 'alert':'M12 7v6m0 3v.4M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20',
+ 'search':'M10 3a7 7 0 1 1 0 14 7 7 0 1 1 0-14m5 12 6 6','down':'M5 9l7 7 7-7',
  'check':'M5 12l4 4L19 6','chevron-left':'M15 6l-6 6 6 6','chevron-right':'M9 6l6 6-6 6',
  'pause':'M8 5v14m8-14v14','play':'M6 4l13 8-13 8Z','timer':'M10 2h4M12 8v5l3 1m2-8 2-2M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
  'list':'M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2','arrow-right':'M4 12h16m-6-6 6 6-6 6','x':'M6 6l12 12M6 18 18 6',
@@ -170,6 +173,7 @@ function home(){
  </section>${week()}
  <section class="panel shortcuts">
  <button class="action-row" id="plan"><span class="badge">${icon('list',22)}</span><span><strong>${a?'Treino em andamento':'Minha ficha'}</strong><small>${a?'Ver exercícios e séries':state.sessions.length?plan().length+' dias · Ver exercícios':'Ver exemplo ou montar minha ficha'}</small></span>${icon('chevron-right',17)}</button>
+ <button class="action-row" data-page="movimentos"><span class="badge">${icon('orbit',23)}</span><span><strong>Guia de movimentos</strong><small>87 exercícios com demonstração em 3D</small></span>${icon('chevron-right',17)}</button>
  <button class="action-row" data-page="food"><span class="badge">${icon('food',21)}</span><span><strong>Plano alimentar</strong><small>${state.meals.length?state.meals.length+' refeições no plano':'Organizar minhas refeições'}</small></span>${icon('chevron-right',17)}</button>
  </section></div>
  <section class="read-more"><h2>Leitura para hoje</h2><a class="action-row" href="/conteudos/${next}/"><span class="badge">${icon('book')}</span><span><strong>${state.history.length===0?'Como registrar o treino':state.history.length<3?'Descanso entre séries':'Como medir seu progresso'}</strong><small>Performance Culture</small></span>${icon('chevron-right',17)}</a></section>
@@ -192,7 +196,7 @@ function choose(){
 }
 function details(){
  const s=state.active||plan()[state.selected]||plan()[0];
- overlay(s.name,`<ol class="exercises">${s.exercises.map(e=>`<li>${esc(e.name)}<small>${e.sets} × ${esc(e.reps)} · Descanso de ${esc(e.rest)}</small></li>`).join('')}</ol>
+ overlay(s.name,`<ol class="exercises">${s.exercises.map(e=>`<li>${esc(e.name)}<small>${e.sets} × ${esc(e.reps)} · Descanso de ${esc(e.rest)}</small>${LR.motionLink?.(e.name)||''}</li>`).join('')}</ol>
  ${state.active?'':`<a href="/treino/" class="btn primary">${state.sessions.length?'Gerar nova ficha':'Montar minha ficha'}</a><p class="muted">${state.sessions.length?'Você está usando uma cópia local da sua ficha.':'A ficha de exemplo mostra como usar o diário. Avalie o treino com seu treinador antes de praticá-lo.'}</p>`}
  ${state.active?'<button class="btn ghost" id="discard">Descartar treino em andamento</button>':''}`);
  if($('#discard'))$('#discard').onclick=()=>ask('Descartar este treino?','Você perderá apenas os registros da sessão em andamento.','Descartar sessão',()=>{state.active=null;save();go('home')});
@@ -249,8 +253,9 @@ function exportData(){
  a.href=URL.createObjectURL(new Blob([damaged??JSON.stringify(state)],{type:'application/json'}));
  a.download='Minha-Performance-'+dayKey()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
-const pages=['home','session','stats','history','food','settings','summary'];
+const pages=['home','movimentos','session','stats','history','food','settings','summary'];
 const go=LR.go=function(next,replace=false){
+ LR.closeMotion?.();
  if(modal.open)modal.close();
  if(next==='main'){ $('#main').focus();return }
  if(!pages.includes(next)||(next==='session'&&!state.active))next='home';
@@ -291,6 +296,7 @@ const render=LR.render=function(){
 };
 function loadPage(){
  const [key,id]=location.hash.slice(1).split('/');
+ if(key==='movimentos'&&id){go('movimentos',true);LR.openMotion?.(Number(id));return}
  if(key==='summary')selectedId=id;
  if(key==='importar'||key==='alimentacao'){
   const isPlan=key==='importar',k=isPlan?workout:food;

@@ -6,7 +6,19 @@ const pages=['index.html','atacado/index.html','varejo/index.html','contato/inde
 test('approved Landerlan Rio identity on conversion and trust routes',()=>{
  for(const p of pages){const html=read('site/'+p);
   assert.match(html,/LANDERLAN RIO/i,p);assert.doesNotMatch(html,/LANDER RIO/,p);
-  assert.match(html,/\/assets\/landerlan-cro\.css\?v=20261205/,p);
+  if (p === 'index.html') {
+   assert.match(html, /href="\/assets\/home\/flagship-2026\.css\?v=[\da-f]+"/);
+   assert.doesNotMatch(html, /href="\/assets\/landerlan-cro\.css/);
+   const homepageStyles = read('site/assets/home/flagship-2026.css');
+   assert.ok(homepageStyles.trimEnd().endsWith(read('site/assets/landerlan-cro.css').trimEnd()));
+  } else if (p === 'contato/index.html') {
+   assert.match(html, /href="\/assets\/contact-page\.css\?v=[a-f0-9]{12}"/);
+   assert.equal((html.match(/rel="stylesheet"/g)||[]).length,1);
+   assert.ok(read('site/assets/contact-page.css').trimEnd().endsWith(read('site/assets/landerlan-cro.css').trimEnd()));
+   require('node:child_process').execFileSync('python3', [path.join(__dirname, 'build_contact_css.py'), '--check']);
+  } else {
+   assert.match(html, /\/assets\/landerlan-cro\.css\?v=20261205/, p);
+  }
   assert.match(html,/href="https:\/\/landerrio\.com\.br\//,p);
  }
 });

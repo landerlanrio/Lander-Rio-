@@ -1,5 +1,5 @@
 import { FOODS, FOOD_MAP, nutrients, excludedFoodIds } from './foods.js';
-import { validateMealSemantics, planTotals } from './mealGenerator.js';
+import { validateMealSemantics, planTotals } from './mealgenerator.js';
 
 const totals = items => items.reduce((a,it)=>{const n=nutrients(it.id,it.grams); a.kcal+=n.kcal;a.p+=n.p;a.c+=n.c;a.f+=n.f;a.fiber+=n.fiber;return a;},{kcal:0,p:0,c:0,f:0,fiber:0});
 const budgetMap={economy:1,normal:2,flexible:3};

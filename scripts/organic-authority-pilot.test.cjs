@@ -1,0 +1,15 @@
+'use strict';
+const t=require('node:test'), a=require('node:assert/strict'), fs=require('node:fs'), path=require('node:path');
+const site=path.join(__dirname,'..','site');
+const pep='conteudos/peptideos-o-que-sao/index.html', endo='enciclopedia/guias/endocrino/index.html', cad='enciclopedia/cadernos/index.html';
+const get=p=>fs.readFileSync(path.join(site,p),'utf8');
+const links=s=>[...s.matchAll(/href="([^"]+)"/g)].map(x=>x[1]);
+const ids=s=>[...s.matchAll(/\sid="([^"]+)"/g)].map(x=>x[1]);
+t('preserves canonical and existing indexing gates',()=>{for (const [p,robots] of [[pep,'index,follow'],[endo,'noindex,follow']]){a.ok(get(p).includes('href="https://landerrio.com.br/'+p.replace('index.html','')+'"'));a.ok(get(p).includes('name="robots" content="'+robots+'"'));}});
+t('does not add medical article to sitemap or duplicate peptide URL',()=>{const s=get('sitemap.xml');a.ok(!s.includes('/guias/endocrino/'));a.equal((s.match(/\/conteudos\/peptideos-o-que-sao\//g)||[]).length,1);});
+t('keeps education separate from commercial links and dose dossiers',()=>{for(const p of [pep,endo])a.ok(!links(get(p)).some(l=>/^\/(?:atacado|varejo|marcas)\/|^\/#marcas|^\/enciclopedia\/substancias\//.test(l)));});
+t('links to the revised peptide guide from the health section',()=>{a.ok(get(cad).includes('href="/conteudos/peptideos-o-que-sao/"'));a.ok(links(get(pep)).includes('/enciclopedia/cadernos/'));});
+t('retains all four guide anchors and a unique exam anchor',()=>{const s=get(endo);const keys=ids(s);for(const id of ['gh-massa-magra-e-forca','testosterona-pos-treino','tirzepatida-peso-e-composicao','anabolizantes-e-risco-cardiovascular','exames-de-testosterona']){a.equal(keys.filter(x=>x===id).length,1);a.ok(links(s).includes('#'+id));}});
+t('matches exact source URLs and keeps FAQ cross-references valid',()=>{const p=get(pep);a.ok(ids(p).includes('duvidas-sobre-evidencia'));a.ok(ids(p).includes('fonte-S5'));const l=links(get(endo));for (const url of ['10.1152/japplphysiol.01147.2009','10.1210/jc.2018-00229','10.1111/cen.14929'])a.ok(l.includes('https://doi.org/'+url));});
+t('uses the verified 2026-12-08 publication date for the editorial revision, without altering publication or source dates',()=>{const p=get(pep);a.ok(p.includes('<time datetime="2026-12-08">Atualizado em 8 dez 2026</time>'));a.equal((p.match(/"dateModified": "2026-12-08"/g)||[]).length,2);a.ok(p.includes('"datePublished": "2026-11-13"'));a.ok(p.includes('Consulta em 13 de novembro de 2026'));});
+t('preserves unique H1s and IDs in all three touched pages',()=>{for (const k of [pep,endo,cad]){const s=get(k);a.equal((s.match(/<h1(?: |>)/g)||[]).length,1);const all=ids(s);a.equal(new Set(all).size,all.length);}});

@@ -2,7 +2,7 @@
   --atlas-paper: #f2f0e8;
   --atlas-ink: #10130f;
   --atlas-muted: #b6bbaf;
-  --atlas-accent: #dbff5a;
+  --atlas-accent: #d6a84a;
   background: var(--atlas-ink);
   color: var(--atlas-paper);
   font-family: 'DM Sans', Arial, sans-serif;
@@ -35,7 +35,7 @@
 .lr-atlas-figure {
   position: relative; margin: 0; width: 100%; aspect-ratio: 1.06; overflow: hidden; border: 1px solid #49523b;
   background-color: #151b15;
-  background-image: radial-gradient(ellipse at 71% 26%, #9ab65b18 0%, transparent 50%), radial-gradient(ellipse at 35% 64%, #81973118 0%, transparent 49%), linear-gradient(#a6bf6d0b 1px, transparent 1px), linear-gradient(90deg, #a6bf6d0b 1px, transparent 1px);
+  background-image: radial-gradient(ellipse at 71% 26%, #9ab65b18 0%, transparent 50%), radial-gradient(ellipse at 35% 64%, #92703118 0%, transparent 49%), linear-gradient(#a6bf6d0b 1px, transparent 1px), linear-gradient(90deg, #a6bf6d0b 1px, transparent 1px);
   background-size: auto, auto, 9.1% 9.1%, 9.1% 9.1%;
 }
 .lr-atlas-figure figcaption { position: absolute; z-index: 2; left: 16px; top: 14px; color: #c6cdbd; background: #151b15e8; padding: 2px 4px; pointer-events: none; }
@@ -84,7 +84,7 @@
   letter-spacing: .12em;
 }
 #manifesto { scroll-margin-top: 1rem; }
-#manifesto:focus-visible { outline: 2px solid #d0fa38; outline-offset: 4px; }
+#manifesto:focus-visible { outline: 2px solid #d6a84a; outline-offset: 4px; }
 
 .lr-atlas-reading-links {
   display: flex;
@@ -151,7 +151,7 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.flagship-2026 .lr-profile-link:hover { color: #b7e32b; }
+.flagship-2026 .lr-profile-link:hover { color: #d6a84a; }
 .flagship-2026 .lfx-hero-actions a:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 3px;

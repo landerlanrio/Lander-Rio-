@@ -89,3 +89,29 @@ test('capture JSON limit counts UTF-8 bytes and accepts media type parameters', 
  await assert.rejects(readJsonBody(request(atLimit + 'a', 'application/json')), {status: 413});
  await assert.rejects(readJsonBody(request('{}', 'application/json-seq')), {status: 415});
 });
+
+test('capture rejects non-string identity fields before calling storage', async () => {
+ let writes = 0;
+ const handler = createCaptureHandler({store: {save() { writes++; }}});
+ for (const [fields, error] of [
+  [{request_id: [randomUUID()]}, 'invalid_request_id'],
+  [{email: ['qa@example.test']}, 'invalid_email'],
+  [{name: {}}, 'invalid_name'],
+  [{origin: []}, 'invalid_request']
+ ]) {
+  const result = await handler(request(data(fields)));
+  assert.equal(result.status, 400);
+  assert.deepEqual(await result.json(), {ok: false, error});
+ }
+ assert.equal(writes, 0);
+ assert.deepEqual(normalize(data({origin: {utm_medium: ['bio']}})).origin,
+  {entry_path: '/', page_path: '/'});
+});
+
+test('storage receipt must be a string before acknowledging a capture', async () => {
+ const receipt = ['LR-' + '0'.repeat(32)];
+ const handler = createCaptureHandler({store: {save: async () => ({saved: true, receipt})}});
+ const result = await handler(request(data()));
+ assert.equal(result.status, 503);
+ assert.deepEqual(await result.json(), {ok: false, error: 'temporarily_unavailable'});
+});

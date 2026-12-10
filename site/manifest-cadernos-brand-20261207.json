@@ -1,0 +1,12 @@
+{
+  "version": "cadernos-brand-20261207",
+  "base_manifest": "manifest-v23-10.json",
+  "previous_manifest": "manifest-landerlan-tools-20261206.json",
+  "source_base_commit": "15602bbd19bb0fbd1d73d8ef348c2d778b9ee465",
+  "files": {
+    "enciclopedia/cadernos/cadernos.css": "7a52a84574d4ca4c6792b11bbad0bdab88375d1703e496461787bebea95aea5f"
+  },
+  "replaces_sha256": {
+    "enciclopedia/cadernos/cadernos.css": "9ce26f7ab86b94b1e4832fd7e1db41d6763bd6c0d46bd3fc92b7af62702f3189"
+  }
+}

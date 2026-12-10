@@ -1,1 +1,12 @@
-{"name":"lander-verified-netlify-cli","private":true,"dependencies":{"netlify-cli":"27.22.0"},"overrides":{"tar":"8.1.5"}}
+{
+  "name": "lander-verified-netlify-cli",
+  "private": true,
+  "dependencies": {
+    "netlify-cli": "27.22.0"
+  },
+  "overrides": {
+    "tar": "8.1.5",
+    "glob@^13": "14.0.9",
+    "minimatch@>=7 <11.0.1": "11.0.12"
+  }
+}

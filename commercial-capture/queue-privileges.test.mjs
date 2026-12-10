@@ -23,7 +23,9 @@ test('queue privileges override Supabase default ALL and repair existing grants 
   await sql(readFileSync(new URL('./schema-proposal.sql',import.meta.url),'utf8'));
   await sql(readFileSync(new URL('./production-rate-proposal.sql',import.meta.url),'utf8'));
   assert.deepEqual(await privileges('commercial_requests'),least);
-  assert.equal((await privileges('commercial_capture_rate_limits')).DELETE,true);
+  assert.deepEqual(await privileges('commercial_capture_rate_limits'),{...least,DELETE:true});
+  await sql(readFileSync(new URL('./staging-rate-proposal.sql',import.meta.url),'utf8'));
+  assert.deepEqual(await privileges('commercial_staging_rate_limits'),{...least,DELETE:true});
   const a=record();assert.equal((await capture(a)).saved,true);const a1=await claim();await release(a1);const a2=await claim();assert.equal(await finish(a2),'t');
   const b=record();await capture(b);
   // Reproduce the pre-repair deployed ACL, without attempting DELETE/TRUNCATE of data.

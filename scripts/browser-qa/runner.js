@@ -29,7 +29,12 @@ async function registrationRetry(label, submit, back, email, message){
 }
 async function training(){
  await load('/treino/');for(let i=0;i<3;i++)click('#next-btn');click('#submit-btn');await pause(80);
- check('Treino: prévia antes de qualquer envio',!$('#lead-gate').hidden&&$('#training-preview-exercises').children.length===3&&win.__qa.requests.length===0);
+ const input = new win.FormData($('#training-form'));
+ const session = win.LanderTrainingEngine.plan({...Object.fromEntries(input), enfase:input.getAll('enfase')}).sessions[0];
+ const preview = [...$('#training-preview-exercises').children];
+ check('Treino: primeira sessão completa antes de qualquer envio', !$('#lead-gate').hidden && preview.length === session.exercises.length &&
+   preview.every((item, i) => item.textContent.includes(session.exercises[i].name) && item.textContent.includes('descanso '+session.exercises[i].rest)) &&
+   win.__qa.requests.length === 0);
  click('#gate-unlock');check('Treino: campos inválidos não enviam',win.__qa.requests.length===0&&!$('#lead-feedback').hidden);
  fill('#training-lead-name','Teste de qualidade');fill('#training-lead-whatsapp','21999999999');fill('#training-lead-email','qa@example.invalid');$('[name=consent_access]').checked=true;
  await registrationRetry('Treino','#gate-unlock','#gate-back','#training-lead-email','#lead-feedback');

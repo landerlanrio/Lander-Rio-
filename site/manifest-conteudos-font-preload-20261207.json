@@ -1,0 +1,11 @@
+{
+  "version": "conteudos-font-preload-20261207",
+  "base_manifest": "manifest-v23-10.json",
+  "previous_manifest": "manifest-wordmark-accessible-20261207.json",
+  "files": {
+    "conteudos/index.html": "1ea223282a3dd97a6c9fe1753896cf487666219f85e60c04bb6dd1845b283486"
+  },
+  "replaces_sha256": {
+    "conteudos/index.html": "52cb26f88abbe114372ba607d6f5125f6ae44e43aa8fd25fdeaf61d4cb7e251f"
+  }
+}

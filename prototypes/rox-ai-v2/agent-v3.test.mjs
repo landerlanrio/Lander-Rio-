@@ -83,7 +83,7 @@ test('draft is allowlisted and excludes raw transcript, customer details and fal
  assert.equal(r.integrations.hubspot.synced,false);
  assert.equal(r.integrations.supabase.row_written,false);
  assert.doesNotMatch(r.integrations.whatsapp.message,/desconto especial|amanhã|orçamento dos produtos/i);
- assert.match(r.integrations.whatsapp.message,/LANDER RIO/);
+ assert.match(r.integrations.whatsapp.message,/LANDERLAN RIO/);
 });
 test('draft builder only accepts whitelisted segment and topic',()=>{
  const s=buildHumanHandoff({segment:'<script>',topicId:'\nCPF 123.456.789-09'});

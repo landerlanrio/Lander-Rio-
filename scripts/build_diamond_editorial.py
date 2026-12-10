@@ -37,7 +37,7 @@ def main():
         if p['group'] == 'Diamond':
             p['source'] = details[p['name']]['source']
             p['detail'] = details[p['name']]['active']
-    brand['seo'].update(title='Landerlan: Diamond, Gold e composição | LANDER RIO', description='Landerlan Diamond e Gold: seis referências do catálogo, apresentações e o que as fichas declaram sobre Miglyol 840. Comparação editorial com fontes.')
+    brand['seo'].update(title='Landerlan: Diamond, Gold e composição | LANDERLAN RIO', description='Landerlan Diamond e Gold: seis referências do catálogo, apresentações e o que as fichas declaram sobre Miglyol 840. Comparação editorial com fontes.')
     brand['verified_on'] = DATA['checked_on']
     brand['editorial_module'] = 'diamond-gold-evidence.json'
     brand['knowledge'] = [dict(title='Diamond e Gold: o que muda na composição?', text='As páginas de Durateston Plus Diamond e Gold declaram Miglyol 840 e álcool benzílico. Isso não confirma proporções idênticas nem permite generalizar para todos os produtos. Nas outras cinco fichas Diamond consultadas, o veículo não é nomeado.')]
@@ -63,7 +63,7 @@ def main():
     feature = START + '''
 <section id="diamond-gold" class="dg-feature" aria-labelledby="diamond-gold-title">
   <div class="dg-hero-copy">
-    <div class="dg-title-block"><p class="dg-kicker">LANDER RIO / DOSSIÊ DE COMPOSIÇÃO</p>
+    <div class="dg-title-block"><p class="dg-kicker">LANDERLAN RIO / DOSSIÊ DE COMPOSIÇÃO</p>
       <h2 id="diamond-gold-title">Landerlan<br>Diamond.<span>Além do nome.</span></h2>
     </div>
     <div class="dg-intro-block"><p class="dg-index">06 REFERÊNCIAS / FONTES DO FABRICANTE</p>

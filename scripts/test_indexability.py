@@ -39,6 +39,23 @@ class Indexability(unittest.TestCase):
                 stamps.append(stamp)
         self.assertEqual(len(set(stamps)), 1)
 
+    def test_educational_tools_hub_uses_current_brand(self):
+        html = (ROOT / 'site/ferramentas/index.html').read_text(encoding='utf-8')
+        self.assertNotIn('LANDER RIO', html)
+        self.assertNotIn('LANDER. RIO', html)
+        self.assertIn('Ferramentas de treino e alimentação grátis | LANDERLAN RIO</title>', html)
+        self.assertEqual(html.count('<strong>LANDERLAN<span> RIO</span></strong>'), 2)
+        self.assertIn('class="landerlan-tools-hub"', html)
+        self.assertIn('/assets/landerlan-tools.css?v=20261206-hub', html)
+        self.assertIn('href="https://landerrio.com.br/ferramentas/" rel="canonical"', html)
+        self.assertIn('content="index,follow" name="robots"', html)
+        for route in ('/treino/', '/dieta/'):
+            with self.subTest(route=route):
+                self.assertIn(f'href="{route}"', html)
+        self.assertIn('Não substituem avaliação e acompanhamento profissional.', html)
+        css = (ROOT / 'site/assets/landerlan-tools.css').read_text(encoding='utf-8')
+        self.assertIn('.landerlan-tools-hub .lr-wordmark strong span{color:#D6A84A!important}', css)
+
     def test_baseline_is_allowed(self):
         self.assertEqual(self.check_page(), [])
 

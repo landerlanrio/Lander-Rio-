@@ -9,6 +9,7 @@ create table if not exists public.commercial_capture_rate_limits (
 );
 alter table public.commercial_capture_rate_limits enable row level security;
 revoke all on public.commercial_capture_rate_limits from public,anon,authenticated;
+revoke all on public.commercial_capture_rate_limits from service_role;
 grant select,insert,update,delete on public.commercial_capture_rate_limits to service_role;
 create index if not exists commercial_capture_rate_window on public.commercial_capture_rate_limits(window_started);
 create or replace function public.allow_commercial_capture_request(p_key text) returns jsonb

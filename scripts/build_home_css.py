@@ -14,6 +14,7 @@ STYLESHEETS = (
     ASSETS / 'experience-rc9.css',
     ASSETS / 'enciclopedia-home.css',
     ROOT / 'content/home-performance.css',
+    ASSETS / 'landerlan-cro.css',
 )
 
 

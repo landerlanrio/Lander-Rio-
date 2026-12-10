@@ -39,7 +39,7 @@ Antes de abrir uma prévia, conferir o destino de bancos, proxies, webhooks e se
 
 ## Publicação manual e controles
 
-Os workflows de CI têm permissão somente de leitura e **nenhum job de deploy**. A importação inicial está arquivada como registro manual, sem restaurar arquivos ou publicar. A configuração Git da produção Netlify permanece desconectada; não a ativar como consequência da consolidação deste repositório.
+Os workflows de validação e empacotamento têm permissão de leitura. A promoção usa o workflow manual `controlled-netlify-release.yml`, com artefato e três execuções aprovadas da mesma revisão, conferência do deploy vigente e aprovação do ambiente de destino. A importação inicial está arquivada como registro manual. A configuração Git da produção Netlify permanece desconectada; não a ativar como consequência da consolidação deste repositório.
 
 Publicar somente o artefato revisado e aprovado para o ambiente correto, incluindo os handlers necessários; não enviar o repositório inteiro à pasta pública nem usar um ZIP apenas estático que omita as funções. Registrar commit, hashes, deploy, destinos de serviços, teste hospedado e procedimento de reversão antes da promoção. Toda alteração exige os testes correspondentes; dados pessoais reais, mensagens externas, gastos e mudanças críticas ou irreversíveis dependem de autorização específica.
 

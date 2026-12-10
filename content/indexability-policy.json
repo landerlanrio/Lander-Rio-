@@ -399,6 +399,12 @@
       "reason": "published_public_content"
     },
     {
+      "path": "ferramentas/custo-da-proteina/index.html",
+      "canonical": "https://landerrio.com.br/ferramentas/custo-da-proteina/",
+      "indexable": true,
+      "reason": "published_public_editorial_tool"
+    },
+    {
       "path": "ferramentas/index.html",
       "canonical": "https://landerrio.com.br/ferramentas/",
       "indexable": true,

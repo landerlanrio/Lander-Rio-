@@ -68,7 +68,7 @@ CONTENT={
     sources=[source('Oxygen KW Pharma · apresentação e portfólio','https://www.oxygenkwpharma.com/'),source('Oxygen KW Pharma · lista de formulações','https://oxygenkwpharma.com/certifications')]),
 'alpha-x-prime':dict(
     focus='Identidade da marca',
-    about='Alpha X Prime é a identidade identificada por esta logomarca na seleção da LANDER RIO. O nome e o símbolo são preservados exatamente como fornecidos, sem associar a marca a empresas com nomes semelhantes.',
+    about='Alpha X Prime é a identidade identificada por esta logomarca na seleção da LANDERLAN RIO. O nome e o símbolo são preservados exatamente como fornecidos, sem associar a marca a empresas com nomes semelhantes.',
     lines=['Alpha X Prime'],products=[],
     pending='A apresentação institucional e os nomes dos produtos aguardam o catálogo original do fabricante. Alpha X Prime não foi confundida com Alpha Laboratory ou Alpha Pharma.',
     sources=[]),
@@ -139,21 +139,21 @@ def head(title,description,path):
     return f'''<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101211">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><link rel="canonical" href="{url}"><meta name="robots" content="index,follow">
-<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="LANDER RIO"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://landerrio.com.br/assets/og-lander-v21.jpg"><meta property="og:image:alt" content="LANDER RIO — Performance Culture"><meta name="twitter:card" content="summary_large_image"><meta name="lander-release" content="{VERSION}">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="LANDERLAN RIO"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://landerrio.com.br/assets/og-lander-v21.jpg"><meta property="og:image:alt" content="LANDERLAN RIO — Performance Culture"><meta name="twitter:card" content="summary_large_image"><meta name="lander-release" content="{VERSION}">
 <link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/assets/reference-fonts-rc6.css"><link rel="stylesheet" href="/assets/brand-profiles-rc6.3.css"><script defer src="/assets/measurement-v23-2.js"></script>
 </head><body class="brand-archive" data-informational="true"><a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="ba-header"><a class="ba-wordmark" href="/" aria-label="LANDER RIO — início">LANDER RIO<span>PERFORMANCE CULTURE</span></a><a class="ba-back" href="/marcas/">Todas as marcas <span aria-hidden="true">↗</span></a></header>'''
+<header class="ba-header"><a class="ba-wordmark" href="/" aria-label="LANDERLAN RIO — início">LANDERLAN RIO<span>PERFORMANCE CULTURE</span></a><a class="ba-back" href="/marcas/">Todas as marcas <span aria-hidden="true">↗</span></a></header>'''
 
 def footer():
-    return '''<footer class="ba-footer"><a class="ba-wordmark" href="/">LANDER RIO<span>PERFORMANCE CULTURE</span></a><nav aria-label="Rodapé"><a href="/#marcas">Voltar ao site</a><a href="/enciclopedia/">Enciclopédia</a><a href="/privacidade">Privacidade</a></nav><p>© 2026 LANDER RIO. Marcas e logotipos pertencem aos seus titulares. A presença neste arquivo não indica parceria oficial.</p></footer></body></html>'''
+    return '''<footer class="ba-footer"><a class="ba-wordmark" href="/">LANDERLAN RIO<span>PERFORMANCE CULTURE</span></a><nav aria-label="Rodapé"><a href="/#marcas">Voltar ao site</a><a href="/enciclopedia/">Enciclopédia</a><a href="/privacidade">Privacidade</a></nav><p>© 2026 LANDERLAN RIO. Marcas e logotipos pertencem aos seus titulares. A presença neste arquivo não indica parceria oficial.</p></footer></body></html>'''
 
 def vectors(html):
     return html.replace('↗', '<svg class="ba-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>')
 
 def make_profile(b,index,items):
     slug,name=b['slug'],b['name']
-    description=f'Conheça {name}: apresentação da marca, linhas e referências de produtos documentados no arquivo editorial da LANDER RIO.'
-    title=f'{name}: marca e produtos | LANDER RIO'
+    description=f'Conheça {name}: apresentação da marca, linhas e referências de produtos documentados no arquivo editorial da LANDERLAN RIO.'
+    title=f'{name}: marca e produtos | LANDERLAN RIO'
     h=head(title,description,f'/marcas/{slug}/')
     tags=''.join(f'<li>{e(x)}</li>' for x in b['lines'])
     action='Explorar produtos' if b['products'] else 'Ver situação do catálogo'
@@ -179,14 +179,14 @@ def make_profile(b,index,items):
         h+='<ol>'
         for i,s in enumerate(b['sources']):h+=f'<li id="fonte-{i+1}"><a href="{e(s["url"])}" target="_blank" rel="noopener noreferrer">{e(s["label"])} <span class="ba-sr">(abre em nova aba)</span><span aria-hidden="true">↗</span></a></li>'
         h+='</ol>'
-    else:h+='<p>Logo fornecida pela LANDER RIO. Documentação do fabricante ainda não confirmada.</p>'
+    else:h+='<p>Logo fornecida pela LANDERLAN RIO. Documentação do fabricante ainda não confirmada.</p>'
     next_b=items[(index+1)%len(items)]
     h+=f'''</section><nav class="ba-next" aria-label="Continuar explorando"><a href="/marcas/">← Todas as marcas</a><a href="/marcas/{next_b['slug']}/"><small>PRÓXIMA MARCA</small><strong>{e(next_b['name'])} <span aria-hidden="true">↗</span></strong></a></nav></main>'''+footer()
     return h
 
 def make_directory(items):
-    h=head('Marcas e produtos | LANDER RIO','Explore as 14 marcas da LANDER RIO: identidade, apresentação, linhas e seleção de produtos com referências de catálogo.','/marcas/')
-    h+='''<main id="conteudo"><section class="ba-directory-head"><p class="ba-eyebrow">LANDER RIO / ARQUIVO DE MARCAS</p><h1>Identidades.<br><span>Universos.</span></h1><p>Conheça a apresentação, as linhas e os produtos documentados de cada marca. Escolha uma identidade para explorar.</p><a class="ba-action" href="#catalogo">Explorar 14 marcas <span aria-hidden="true">↓</span></a></section><section id="catalogo" class="ba-directory" aria-label="Escolha uma marca">'''
+    h=head('Marcas e produtos | LANDERLAN RIO','Explore as 14 marcas da LANDERLAN RIO: identidade, apresentação, linhas e seleção de produtos com referências de catálogo.','/marcas/')
+    h+='''<main id="conteudo"><section class="ba-directory-head"><p class="ba-eyebrow">LANDERLAN RIO / ARQUIVO DE MARCAS</p><h1>Identidades.<br><span>Universos.</span></h1><p>Conheça a apresentação, as linhas e os produtos documentados de cada marca. Escolha uma identidade para explorar.</p><a class="ba-action" href="#catalogo">Explorar 14 marcas <span aria-hidden="true">↓</span></a></section><section id="catalogo" class="ba-directory" aria-label="Escolha uma marca">'''
     for i,b in enumerate(items):
         h+=f'<a id="{b["slug"]}" class="ba-directory-card" data-brand="{b["slug"]}" href="/marcas/{b["slug"]}/"><div class="ba-logo-canvas"><span>{i+1:02d} / 14</span>{picture(b,"lazy")}</div><div class="ba-directory-label"><h2>{e(b["name"])}</h2><p>{e(b["focus"])}</p><span aria-hidden="true">↗</span></div></a>'
     return h+'</section><p class="ba-directory-note">A presença das marcas não indica parceria oficial. Produtos são referências editoriais, sem oferta comercial. Catálogos sem documentação suficiente são identificados nas respectivas páginas.</p></main>'+footer()
@@ -204,14 +204,14 @@ def main():
         tag=re.sub(r'href="[^"]+"',f'href="/marcas/{slug}/"',tag)
         tag=re.sub(r'data-canvas="[^"]+"','data-canvas="white"',tag)
         if 'data-canvas=' not in tag:tag=tag[:-1]+' data-canvas="white">'
-        tag=tag.replace('no diretório LANDER RIO','— marca e produtos')
+        tag=tag.replace('no diretório LANDERLAN RIO','— marca e produtos')
         return tag
     home=re.sub(r'<a\b[^>]*\bdata-brand="[^"]+"[^>]*>',link,home)
     css='<link rel="stylesheet" href="/assets/brand-profiles-rc6.3.css">'
     if css not in home:home=home.replace('</head>',css+'</head>')
     home=re.sub(r'content="digital-flagship-2026-rc[^"]+" name="lander-release"',f'content="{VERSION}" name="lander-release"',home)
     home=home.replace('IDENTIDADES / CURADORIA VISUAL','MARCAS / CONHEÇA OS PORTFÓLIOS')
-    home=home.replace('Identidades do diretório LANDER RIO, com suas logomarcas originais e acesso às páginas institucionais.','Conheça cada marca, suas linhas e os produtos documentados. Toque em uma identidade para explorar.')
+    home=home.replace('Identidades do diretório LANDERLAN RIO, com suas logomarcas originais e acesso às páginas institucionais.','Conheça cada marca, suas linhas e os produtos documentados. Toque em uma identidade para explorar.')
     home=home.replace('As marcas não indicam parceria, oferta ou disponibilidade. Referência informativa. A presença de uma marca não indica vínculo oficial, disponibilidade ou oferta.','As marcas não indicam parceria oficial, oferta ou disponibilidade. Conteúdo informativo com referências de catálogo.')
     (SITE/'index.html').write_text(home)
     data={'version':VERSION,'reviewed_on':DATE,'scope':'Editorial excerpts; no inventory or offer','brands':items}

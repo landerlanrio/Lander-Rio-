@@ -18,10 +18,10 @@
 .dg-package figcaption{display:flex;justify-content:space-between;gap:6px;align-items:flex-start;padding-top:8px}
 .dg-package figcaption a{font:500 14px/1.5 'DM Sans',Arial,sans-serif;color:#e2ead8;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
 .dg-package figcaption a:last-child{font:11px/1.5 'DM Mono',monospace;min-width:44px;justify-content:center}
-.dg-feature a:focus-visible{outline:3px solid #d3ed8c;outline-offset:4px}
+.dg-feature a:focus-visible{outline:3px solid #d6a84a;outline-offset:4px}
 .dg-art-note{color:#c8d0c1;font:12px/1.7 'DM Sans',Arial,sans-serif;margin:0;padding:22px 42px;max-width:980px}
 .dg-takeaway{display:grid;grid-template-columns:180px 1fr;gap:28px;padding:32px 36px;background:#192016;border:1px solid #424d38;border-top:0;margin:0 0 40px;color:#e4eadc}
-.dg-takeaway strong{font:12px/1.8 'DM Mono',monospace;letter-spacing:1px;text-transform:uppercase;color:#d3ed8c}
+.dg-takeaway strong{font:12px/1.8 'DM Mono',monospace;letter-spacing:1px;text-transform:uppercase;color:#d6a84a}
 .dg-takeaway p{margin:0;font-size:17px;line-height:1.7}
 .dg-takeaway a,.dg-oil a{min-height:32px;display:inline-flex;align-items:center}
 .dg-reference-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}
@@ -43,7 +43,7 @@
 .dg-chemistry p{margin:8px 0;color:#d4dbcd;font-size:15px}
 .brand-archive .dg-chemistry h3{font-size:28px;font-weight:500;letter-spacing:-.7px;color:#eff4e7;margin:0 0 10px}
 .dg-table-wrap{overflow:auto;border:1px solid #424a3c;scroll-margin-top:100px}
-.dg-table-wrap:focus-visible{outline:3px solid #d3ed8c;outline-offset:4px}
+.dg-table-wrap:focus-visible{outline:3px solid #d6a84a;outline-offset:4px}
 .dg-table{width:100%;border-collapse:collapse;min-width:620px;text-align:left;font-size:14px;line-height:1.65}
 .dg-table caption{text-align:left;padding:20px 22px;font-size:16px;font-weight:600;color:#e4ebd9;background:#1c211a}
 .dg-table th,.dg-table td{padding:18px 22px;border-top:1px solid #343d2e;vertical-align:top;color:#d6decd}

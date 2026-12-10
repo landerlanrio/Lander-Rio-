@@ -11,6 +11,11 @@ test('approved Landerlan Rio identity on conversion and trust routes',()=>{
    assert.doesNotMatch(html, /href="\/assets\/landerlan-cro\.css/);
    const homepageStyles = read('site/assets/home/flagship-2026.css');
    assert.ok(homepageStyles.trimEnd().endsWith(read('site/assets/landerlan-cro.css').trimEnd()));
+  } else if (p === 'contato/index.html') {
+   assert.match(html, /href="\/assets\/contact-page\.css\?v=[a-f0-9]{12}"/);
+   assert.equal((html.match(/rel="stylesheet"/g)||[]).length,1);
+   assert.ok(read('site/assets/contact-page.css').trimEnd().endsWith(read('site/assets/landerlan-cro.css').trimEnd()));
+   require('node:child_process').execFileSync('python3', [path.join(__dirname, 'build_contact_css.py'), '--check']);
   } else {
    assert.match(html, /\/assets\/landerlan-cro\.css\?v=20261205/, p);
   }

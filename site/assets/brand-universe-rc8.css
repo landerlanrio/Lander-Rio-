@@ -7,7 +7,7 @@
 .reference-rc6 .lfx-brand-tile .lfx-brand-count{color:#504b44;text-shadow:none}
 
 /* Scoped editorial archive: static HTML, no new runtime dependency. */
-.brand-archive{--ba-bg:#101211;--ba-text:#f1f0eb;--ba-soft:#b7bbb5;--ba-line:#343834;--ba-lime:#d3ed8c;margin:0;background:var(--ba-bg);color:var(--ba-text);font-family:'DM Sans',Arial,sans-serif;font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.brand-archive{--ba-bg:#101211;--ba-text:#f1f0eb;--ba-soft:#b7bbb5;--ba-line:#343834;--ba-lime:#d6a84a;margin:0;background:var(--ba-bg);color:var(--ba-text);font-family:'DM Sans',Arial,sans-serif;font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .brand-archive *{box-sizing:border-box}
 .brand-archive a{color:inherit;text-underline-offset:5px}
 .brand-archive a:focus-visible{outline:3px solid var(--ba-lime);outline-offset:5px;border-radius:2px}
@@ -99,7 +99,7 @@
 /* RC8 editorial extensions; bundled after the preserved RC6.3 foundation. */
 .brand-archive [hidden]{display:none!important}
 .brand-archive button,.brand-archive input{font:inherit}
-.brand-archive button:focus-visible,.brand-archive input:focus-visible,.brand-archive summary:focus-visible{outline:3px solid #d3ed8c;outline-offset:4px}
+.brand-archive button:focus-visible,.brand-archive input:focus-visible,.brand-archive summary:focus-visible{outline:3px solid #d6a84a;outline-offset:4px}
 .brand-archive section[id]{scroll-margin-top:28px}
 .ba-universe-hero{padding:80px 0 70px;display:grid;grid-template-columns:1fr 300px;align-items:end;gap:40px;border-bottom:1px solid var(--ba-line)}
 .ba-universe-hero h1{font:800 clamp(74px,9vw,144px)/.92 'Barlow Condensed',sans-serif;letter-spacing:-2px;margin:0 0 35px}

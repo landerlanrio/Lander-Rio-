@@ -12,10 +12,22 @@ const recorded=new Set();
 let consent=null,session=null,events=[],preferenceTrigger=null;
 const get=(store,k)=>{try{return window[store].getItem(k)}catch{return null}};const set=(store,k,v)=>{try{window[store].setItem(k,v)}catch{}};const remove=(store,k)=>{try{window[store].removeItem(k)}catch{}};
 const validConsent=value=>['granted','denied'].includes(value)?value:null;
+function clearContactReferences(){
+ // A previously clicked link can be copied or opened without another click.
+ for(const link of document.querySelectorAll?.('a[data-wa],a[data-wa-web]')||[]){
+  let url;
+  try{url=new URL(link.href);}catch{continue;}
+  if(url.origin!=='https://wa.me'&&url.origin!=='https://web.whatsapp.com')continue;
+  const text=url.searchParams.get('text')||'';
+  const clean=text.replace(/\nRef\. LR-[A-Z0-9]{1,12}$/,'');
+  if(clean!==text){url.searchParams.set('text',clean);link.href=url.href;}
+ }
+}
 function clearMeasurementSession(){
  session=null;
  remove('sessionStorage',SID);
  remove('sessionStorage',ATTR);
+ clearContactReferences();
 }
 consent=validConsent(get('localStorage',KEY));
 // Another tab may have revoked consent while this document was closed.
@@ -42,7 +54,7 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
  if(event==='utility_registration_confirmed'&&p.backend_confirmed!==true)return false;
  if(recorded.has(event))return false;
  if(event==='web_vital'&&(!['LCP','CLS','INP'].includes(p.metric)||!Number.isFinite(p.value)||p.value<0||p.value>600000||!['good','needs-improvement','poor'].includes(p.rating)))return false;
- const data={page,release:'website-remediacao-20261209',...attribution()};if(['geral','atacado','varejo','suporte'].includes(p.profile))data.profile=p.profile;
+ const data={page,release:'website-identidade-20261210',...attribution()};if(['geral','atacado','varejo','suporte'].includes(p.profile))data.profile=p.profile;
  if(['hero','header','profile-card','optional-context','closing','mobile-sticky','fallback','content','rox','brand-directory'].includes(p.placement))data.placement=p.placement;
  if(['whatsapp','choose-profile','subject_changed','tool-training','tool-nutrition','tools-nav','tools-hero','download-diario-de-treino-csv','download-lista-de-compras-semanal-csv'].includes(p.action))data.action=p.action;
  if(['offline','unknown','handoff','privacy','clinical'].includes(p.mode))data.rox_mode=p.mode;
@@ -60,7 +72,14 @@ function getContactReference(){if(!hasConsent()||sensitive||toolPage)return null
 function visit(){push('site_visit');}
 function applyConsent(value){consent=validConsent(value);document.querySelector('#lr-privacy')?.remove();if(consent!=='granted'){clearMeasurementSession();events=[];}else visit();window.dispatchEvent(new CustomEvent('lander:consent',{detail:{consent}}));}
 function choose(value){const focusedInBanner=document.querySelector('#lr-privacy')?.contains(document.activeElement);set('localStorage',KEY,value);applyConsent(value);if(focusedInBanner){const target=preferenceTrigger?.isConnected?preferenceTrigger:document.querySelector('[data-privacy-open]');target?.focus({preventScroll:true});}preferenceTrigger=null;}
-window.addEventListener('storage',event=>{if(event.key===KEY||event.key===null){applyConsent(get('localStorage',KEY));if(!consent&&!sensitive)show();}});
+function syncConsent(){applyConsent(get('localStorage',KEY));if(!consent&&!sensitive)show();}
+window.addEventListener('storage',event=>{if(event.key===KEY||event.key===null)syncConsent();});
+// A restored page can miss a revocation while frozen in the back/forward cache.
+window.addEventListener('pageshow',event=>{
+ if(!event.persisted)return;
+ if(!hasConsent()){syncConsent();return;}
+ if(session&&session!==get('sessionStorage',SID)){session=null;events=[];clearContactReferences();}
+});
 function show(){if(document.querySelector('#lr-privacy'))return;const box=document.createElement('aside');box.id='lr-privacy';box.className='privacy-bar';box.setAttribute('aria-label','Preferências de privacidade');box.innerHTML='<div class="wrap privacy-inner"><p><strong>Você escolhe a medição.</strong> Podemos medir visitas, cliques e desempenho para melhorar o site? Não enviamos os dados dos formulários ao analytics. <a href="/privacidade">Saiba mais</a>.</p><div class="privacy-actions"><button type="button" data-choice="denied">Somente necessário</button><button type="button" data-choice="granted">Permitir medição</button></div></div>';
  const footer=document.querySelector('footer');(footer||document.body).insertAdjacentElement(footer?'beforebegin':'beforeend',box);box.addEventListener('click',e=>{const b=e.target.closest('[data-choice]');if(b)choose(b.dataset.choice)});}
 window.LanderMeasurement={push,getContactReference,getAttribution:()=>({...attribution()}),getSnapshot:()=>events.map(e=>({...e})),getConsent:()=>consent,isEnabled:()=>hasConsent()&&!sensitive,showPreferences:show};

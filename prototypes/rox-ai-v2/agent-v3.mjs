@@ -1,4 +1,4 @@
-/* LANDER RIO — ROX Agent v3 | isolated deterministic core
+/* LANDERLAN RIO — ROX Agent v3 | isolated deterministic core
  * No network, database, persistent memory, credentials, or automated messages.
  * No claim that a WhatsApp click represents a received conversation or sale.
  * This engine augments the established ROX 2.0 stack; it does not deploy eve.
@@ -13,7 +13,7 @@ const b2b = /\b(atacado|revenda|revender|revendedor(?:es)?|lojista(?:s)?|distrib
 const b2c = /\b(varejo|consumidor final|comprar para mim|b2c)\b/i;
 const business = /\b(pedido(?:s)?|minha compra|comprar|compra|produto(?:s)?|catalogo|cotacao|orcamento|preco(?:s)?|valor(?:es)?|estoque|frete|envio|entrega|rastreio|reclamacao|troca|devolucao|pagamento|parcelamento|desconto|parceria|parceiro(?:s)?|representante|atendente|atendimento humano|falar com a equipe|whatsapp)\b/i;
 const external = /\b(iphone|ipad|cinema|netflix|passagem|restaurante|hotel|viagem|uber|carro|dolar|bitcoin|playstation|notebook)\b/i;
-const brand = /\b(lander|lander rio|de voces|da empresa|da marca|meu pedido|minha compra)\b/i;
+const brand = /\b(landerlan rio|lander|lander rio|de voces|da empresa|da marca|meu pedido|minha compra)\b/i;
 const topics = Object.freeze([
  {id:'pedido',label:'Suporte de pedido',re:/\b(meu pedido|minha compra|pedido|rastreio|entrega|envio|frete|devolucao|troca|reclamacao)\b/i},
  {id:'parceria',label:'Parcerias',re:/\b(parceria|parceiro|representante|influenciador|colaboracao)\b/i},
@@ -49,7 +49,7 @@ export function buildHumanHandoff({segment='geral', topicId='novo',quantity=null
  const topic=topics.find(t=>t.id===topicId);
  const name=topic?.label ?? 'Nova solicitação';
  const amount=Number.isInteger(quantity)&&quantity>0&&quantity<=999?' Quantidade de interesse: '+quantity+' unidades.':'';
- return 'Olá! Vim pelo ROX da LANDER RIO e gostaria de falar com a equipe sobre ' + SEGMENT_LABEL[safeSegment] + ' — ' + name.toLowerCase() + '.'+amount+' Podem me orientar?';
+ return 'Olá! Vim pelo ROX da LANDERLAN RIO e gostaria de falar com a equipe sobre ' + SEGMENT_LABEL[safeSegment] + ' — ' + name.toLowerCase() + '.'+amount+' Podem me orientar?';
 }
 function dryRunIntegrations(segment, topicId, quantity) {
  return Object.freeze({
@@ -60,7 +60,7 @@ function dryRunIntegrations(segment, topicId, quantity) {
 }
 function knownGeneral(q) {
  if(/^(oi|ola|opa|bom dia|boa tarde|boa noite|e ai)[!?. ]*$/.test(q))
-  return result('offline','Boas-vindas','Olá! Sou o ROX, assistente virtual da LANDER RIO. Você quer organizar treino e alimentação, conhecer o site ou falar sobre atacado, varejo e parcerias?');
+  return result('offline','Boas-vindas','Olá! Sou o ROX, assistente virtual da LANDERLAN RIO. Você quer organizar treino e alimentação, conhecer o site ou falar sobre atacado, varejo e parcerias?');
  if(/^(obrigad[oa]|valeu|show|perfeito)[!?. ]*$/.test(q))
   return result('offline','Conversa','Por nada! Pode continuar a conversa ou escolher uma das ferramentas do site.');
  if(/\b(capital do brasil)\b/.test(q))return result('offline','Informação geral','A capital do Brasil é Brasília.');
@@ -68,19 +68,19 @@ function knownGeneral(q) {
  if(math){const a=Number(math[1].replace(',','.')),b=Number(math[3].replace(',','.')),op=math[2];const n=op==='+'?a+b:op==='-'||op==='−'?a-b:op==='/'?a/b:a*b;return result('offline','Cálculo',Number.isFinite(n)?'O resultado é '+Number(n.toFixed(8)).toLocaleString('pt-BR',{maximumFractionDigits:8})+'.':'Não é possível dividir por zero.');}
  if(/\b(ferramenta(?:s)?|site|menu|navegar)\b/.test(q))return result('offline','Ferramentas e navegação','Em Ferramentas você encontra os planejadores gratuitos de treino e alimentação. Em Conteúdos ficam os guias. Para atendimento, escolha Atacado ou Varejo.',{link:'/ferramentas/'});
  if(/\b(quem e voce|seu nome|voce e humano|voce e um robo|como voce funciona)\b/.test(q))
-  return result('offline','Sobre ROX','Sou o ROX, assistente virtual da LANDER RIO. Nesta versão de testes, uso respostas verificadas e regras de triagem, sem acessar dados de clientes ou fazer promessas comerciais.');
+  return result('offline','Sobre ROX','Sou o ROX, assistente virtual da LANDERLAN RIO. Nesta versão de testes, uso respostas verificadas e regras de triagem, sem acessar dados de clientes ou fazer promessas comerciais.');
  if(/\b(como comeco|sou iniciante|primeiro treino)\b/.test(q))
   return result('offline','Iniciantes','Uma boa forma de começar é manter frequência realista, aprender a execução e ajustar a progressão com calma. A ferramenta gratuita de treino pode ajudar a organizar a rotina.',{link:'/treino/'});
  if(/\b(treinos?|exercicio|exercicios|hipertrofia|musculacao|ganhar massa|progressao de carga|forca)\b/.test(q))
   return result('offline','Treino e performance','O progresso depende de consistência, técnica, recuperação e ajustes graduais. O planejador gratuito organiza a estrutura do treino; não substitui avaliação individual.',{link:'/treino/'});
  if(/\b(dieta|alimentacao|nutricao|refeicao|proteina|calorias|macros)\b/.test(q))
-  return result('offline','Alimentação','Para organizar a alimentação, considere objetivo, rotina e consistência. A LANDER RIO disponibiliza um planejador gratuito; situações clínicas exigem profissional habilitado.',{link:'/dieta/'});
+  return result('offline','Alimentação','Para organizar a alimentação, considere objetivo, rotina e consistência. A LANDERLAN RIO disponibiliza um planejador gratuito; situações clínicas exigem profissional habilitado.',{link:'/dieta/'});
  if(/\b(sono|descanso|recuperacao|dormir)\b/.test(q))
   return result('offline','Recuperação','Dormir bem, recuperar-se e distribuir a carga de treino são parte da performance. Tente manter uma rotina sustentável em vez de apenas aumentar o volume de exercícios.');
  if(/\b(quem e a lander|o que e a lander|sobre a lander|o que voces fazem)\b/.test(q))
-  return result('offline','Sobre a marca','A LANDER RIO — PERFORMANCE CULTURE é uma marca do Rio de Janeiro voltada à cultura de musculação, performance e conteúdo especializado. O site também disponibiliza ferramentas gratuitas de treino e alimentação.');
+  return result('offline','Sobre a marca','A LANDERLAN RIO — PERFORMANCE CULTURE é uma marca do Rio de Janeiro voltada à cultura de musculação, performance e conteúdo especializado. O site também disponibiliza ferramentas gratuitas de treino e alimentação.');
  if(/\b(onde ficam|endereco|localizacao|onde voces estao)\b/.test(q))
-  return result('offline','Localização','A LANDER RIO atua a partir do Rio de Janeiro. Não tenho um endereço de atendimento presencial confirmado; consulte a página de contato.');
+  return result('offline','Localização','A LANDERLAN RIO atua a partir do Rio de Janeiro. Não tenho um endereço de atendimento presencial confirmado; consulte a página de contato.');
  return null;
 }
 /**
@@ -114,5 +114,5 @@ export function agentTurnV3({message='',history=[],segment='general',intent='gen
   });
  }
  const answer=knownGeneral(q);
- return answer||result('unknown','Conversa geral','Não tenho uma resposta verificada para esse assunto no modo offline. Posso ajudar com treino, alimentação e conteúdo da LANDER RIO, ou indicar o contato da equipe sem inventar informações.');
+ return answer||result('unknown','Conversa geral','Não tenho uma resposta verificada para esse assunto no modo offline. Posso ajudar com treino, alimentação e conteúdo da LANDERLAN RIO, ou indicar o contato da equipe sem inventar informações.');
 }

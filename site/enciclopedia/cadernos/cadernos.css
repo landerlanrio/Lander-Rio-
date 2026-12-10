@@ -50,3 +50,5 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 .foot strong{color:#f5f1e8}
 @media(max-width:600px){.cards{grid-template-columns:1fr}.mast{font-size:.62rem}.reading{font-size:1.05rem}.intro h1{font-size:clamp(2.6rem,13vw,5rem)}.limit{padding:.95rem 1rem}.entrytitle h1{max-width:none}.crumbs{padding-block:.85rem}}
 @media print{html,body{color:#111;background:white}.top,.crumbs,footer,.jump,.related,.skip,.arrow{display:none}.wrap,.reading{max-width:100%;padding:0}.entrytitle,.intro{padding:0}.entrytitle h1,.intro h1{font-size:27pt}.deck,.category,.summary,.sources li span{color:#333}.limit,.card{background:white;border-color:#777}.reading section,.limit{margin-top:1rem;break-inside:avoid}.sources a{color:#111}.sources a::after{content:" (" attr(href) ")";font-size:8pt}}
+
+@media(max-width:600px){.wordmark{font-size:min(6vw,1.6rem);white-space:nowrap}.mast{text-align:right}}

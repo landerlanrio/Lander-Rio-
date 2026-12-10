@@ -1,4 +1,4 @@
-/* LANDER RIO — TRAINING BLUEPRINT V18 / volume-first, duration-last. */
+/* LANDERLAN RIO — TRAINING BLUEPRINT V18 / volume-first, duration-last. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.LanderTrainingEngine=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
 'use strict';
 const LABEL={peito:'Peito',costas:'Costas',ombros:'Ombros',quadriceps:'Quadríceps',posteriores:'Posteriores',gluteos:'Glúteos',biceps:'Bíceps',triceps:'Tríceps',panturrilhas:'Panturrilhas',abdomen:'Core'};
@@ -202,7 +202,7 @@ function plan(input){
  if(cardio.target)tips.push('O cardio é uma sugestão independente. Execute após a musculação ou em outro horário, sem cortar exercícios de força para encaixá-lo.');
  return {profile:p,sessions,cardio,weeklySets:totals,tips,splitName:p.dias<=2?'Corpo inteiro':p.divisao==='automatico'?'Divisão recomendada':({fullbody:'Corpo inteiro',upperlower:'Superior / inferior',ppl:'Push / Pull / Legs',abcde:'ABCDE · por grupo'}[p.divisao]),planVersion:'18.0'};
 }
-function toText(r){const p=r.profile;let lines=['LANDER RIO | TRAINING BLUEPRINT V18','Ficha educativa · landerrio.com.br/treino/','',`Objetivo: ${p.objetivo} | ${p.dias} dia(s)/semana | Nível: ${p.nivel} | Equipamentos: ${p.equipamentos}`,'Tempo: estimado a partir dos exercícios e intervalos, nunca utilizado como limite.',''];
+function toText(r){const p=r.profile;let lines=['LANDERLAN RIO | TRAINING BLUEPRINT V18','Ficha educativa · landerrio.com.br/treino/','',`Objetivo: ${p.objetivo} | ${p.dias} dia(s)/semana | Nível: ${p.nivel} | Equipamentos: ${p.equipamentos}`,'Tempo: estimado a partir dos exercícios e intervalos, nunca utilizado como limite.',''];
  for(const s of r.sessions){lines.push(`DIA ${s.day} · ${s.name}`);for(const [i,e] of s.exercises.entries())lines.push(`${i+1}. ${e.name} · ${e.sets}×${e.reps} · descanso ${e.rest} · RIR ${e.rir}`);lines.push(`Aquecimento: ${s.warmup} min + séries leves de aproximação | Cardio: ${s.cardioMinutes} min (opcional, após musculação ou separado) | Estimativa musculação: ${s.durationEstimate} min`,'');}
  lines.push(`CARDIO NA SEMANA: ${r.cardio.target} min; ${r.cardio.remaining} min complementares em outros momentos da semana.`, '', 'SÉRIES DIRETAS POR SEMANA', ...Object.entries(r.weeklySets).filter(([g,v])=>v).map(([g,v])=>`${LABEL[g]}: ${v} séries`),'','ORIENTAÇÕES',...r.tips.map(t=>'• '+t),'','Ferramenta educativa para adultos saudáveis, não substitui prescrição individual.');return lines.join('\n');}
 return {plan,toText,validated,selectPattern,LABEL,TEMPLATES};

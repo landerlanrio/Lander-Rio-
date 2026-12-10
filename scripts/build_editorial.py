@@ -27,9 +27,9 @@ def make_article(a):
     if a['sources']:
         source_note = a.get('source_note', 'Consulta em 13 de novembro de 2026. Síntese editorial das fontes; não representa endosso das instituições. A lista de leitura é uma adaptação para o público, não um instrumento validado de avaliação.')
         h+='<ol>'+''.join(f'<li id="fonte-{s["id"]}"><a href="{e(s["url"])}" rel="noopener noreferrer" target="_blank">{e(s["label"])} <span class="ba-sr">(abre em nova aba)</span>↗</a></li>' for s in a['sources'])+f'</ol><p>{e(source_note)}</p>'
-    else:h+='<p>Roteiro editorial de organização da LANDER RIO. Não é auditoria de fabricante, parecer jurídico, certificação de procedência ou confirmação de autorização comercial.</p>'
+    else:h+='<p>Roteiro editorial de organização da LANDERLAN RIO. Não é auditoria de fabricante, parecer jurídico, certificação de procedência ou confirmação de autorização comercial.</p>'
     h+='</section></article></div>'+related(a['related'])+'</main>'+base.footer()
-    article_schema={'@type':'Article','headline':a['title'],'description':a['description'],'mainEntityOfPage':ORIGIN+path,'datePublished':'2026-11-13','dateModified':modified,'inLanguage':'pt-BR','author':{'@type':'Organization','name':'Redação LANDER RIO'},'publisher':{'@type':'Organization','name':'LANDER RIO'},'image':ORIGIN+'/assets/og-lander-v21.jpg','citation':[s['url'] for s in a['sources']]}
+    article_schema={'@type':'Article','headline':a['title'],'description':a['description'],'mainEntityOfPage':ORIGIN+path,'datePublished':'2026-11-13','dateModified':modified,'inLanguage':'pt-BR','author':{'@type':'Organization','name':'Redação LANDERLAN RIO'},'publisher':{'@type':'Organization','name':'LANDERLAN RIO'},'image':ORIGIN+'/assets/og-lander-v21.jpg','citation':[s['url'] for s in a['sources']]}
     return base.vectors(h.replace('</head>',schema(path,a['title'],'WebPage',article_schema,modified)+'</head>'))
 CLUSTERS=[
 ('treinamento','Treino que cabe na vida.','Organização, técnica de leitura da ficha e registro de progresso.', ['como-organizar-semana-treino','como-ler-ficha-treino','diario-de-treino-como-registrar','rir-o-que-significa','academia-lotada-organizar-treino','acompanhar-progresso-treino']),
@@ -40,7 +40,7 @@ def title_for(sl):
     html=(S/'conteudos'/sl/'index.html').read_text()
     return unescape(re.sub('<[^>]+>','',re.search(r'<h1[^>]*>(.*?)</h1>',html,re.S)[1]))
 def hub():
-    h=head('Conhecimento: treino, marcas e ciência | LANDER RIO','Guias de treino e alimentação, leitura de evidências e informações sobre marcas. Explore o conhecimento editorial da LANDER RIO por assunto.','/conteudos/')
+    h=head('Conhecimento: treino, marcas e ciência | LANDERLAN RIO','Guias de treino e alimentação, leitura de evidências e informações sobre marcas. Explore o conhecimento editorial da LANDERLAN RIO por assunto.','/conteudos/')
     # Stabilize desktop typography before the stylesheet discovers these fonts.
     font_files = ('0ec6b3cca2df54f1', 'b0ae3e89a7d3ef2b', '376427b5322148d8')
     preloads = ''.join(f'<link rel="preload" href="/assets/fonts-rc6/{name}.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 901px)">' for name in font_files)

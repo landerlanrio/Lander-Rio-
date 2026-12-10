@@ -238,7 +238,7 @@ function setup(){
   $('#eraseBtn').onclick=()=>{if(confirm('Apagar os dados deste app salvos neste aparelho?')){clearAll();location.href='/dieta/'}};
   $('#closeSwap').onclick=()=>$('#swapDialog').close();
   $('#backHome').onclick=()=>setView('landing'); $('#referralHome').onclick=()=>setView('landing');
-  $('#whatsappBtn').onclick=e=>{track('diet_whatsapp_clicked',{objective:state.profile.goal});if(CONFIG.WHATSAPP_NUMBER){e.currentTarget.href=`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent('Olá! Preciso de ajuda com o acesso a uma ferramenta gratuita da LANDER RIO.')}`}else{e.preventDefault();alert('Defina WHATSAPP_NUMBER em config.js antes do deploy.')}};
+  $('#whatsappBtn').onclick=e=>{track('diet_whatsapp_clicked',{objective:state.profile.goal});if(CONFIG.WHATSAPP_NUMBER){e.currentTarget.href=`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent('Olá! Preciso de ajuda com o acesso a uma ferramenta gratuita da LANDERLAN RIO.')}`}else{e.preventDefault();alert('Defina WHATSAPP_NUMBER em config.js antes do deploy.')}};
   hydrate();
   try{if(restorePlan()){renderResults();}else setView('landing',false)}catch{state.plan=null;state.targets=null;setView('landing',false)}
 }

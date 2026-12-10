@@ -16,7 +16,7 @@ t('canonical and documented revision date match the sitemap and visible article'
  a.equal(article.dateModified, date);
  a.equal(article.datePublished, undefined);
 });
-t('aligns single H1, title, metadata and Article graph',()=>{const h=s.match(/<h1>([^<]+)<\/h1>/g);a.equal(h.length,1);a.equal(graph.find(x=>x['@type']==='Article').headline,h[0].replace(/<[^>]+>/g,''));a.ok(s.includes('<title>'+graph[0].name+' | LANDER RIO</title>'));a.ok(s.includes('name="description" content="'+graph[0].description+'"'));});
+t('aligns single H1, title, metadata and Article graph',()=>{const h=s.match(/<h1>([^<]+)<\/h1>/g);a.equal(h.length,1);a.equal(graph.find(x=>x['@type']==='Article').headline,h[0].replace(/<[^>]+>/g,''));a.ok(s.includes('<title>'+graph[0].name+' | LANDERLAN RIO</title>'));a.ok(s.includes('name="description" content="'+graph[0].description+'"'));});
 t('holds example math and distinctions for all four measurement methods',()=>{a.equal((80/(1.8**2)).toFixed(1),'24.7');a.ok(s.includes('24,7 kg/m²'));for(const x of ['IMC','Circunferência da cintura','Bioimpedância','DXA']) a.ok(s.includes('<dt><strong>'+x+'</strong></dt>'));});
 t('links each cited source and matches the two JSON-LD citation lists',()=>{const urls=graph[0].citation;a.deepEqual(urls,graph[2].citation);a.equal(urls.length,4);for(const url of urls)a.ok(s.includes('href="'+url+'"'));for(const id of ['stojkovic','ode','rubino','nana']){a.equal(s.split('id="fonte-'+id+'"').length,2);a.ok(s.includes('href="#fonte-'+id+'"'));}});
 t('keeps educational scope without new links to products or dose',()=>{a.ok(!/href="\/(?:atacado|varejo|marcas|enciclopedia\/substancias)\//.test(s));a.ok(!/\b(?:dosagem|ciclo hormonal)\b/i.test(s));});

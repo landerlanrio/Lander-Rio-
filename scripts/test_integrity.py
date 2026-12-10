@@ -42,9 +42,9 @@ class Integrity(unittest.TestCase):
                 (v.SITE/'a.js').write_bytes(b'tampered');v.ISSUES.clear();v.verify_manifest();self.assertIn(('hash-mismatch','a.js'),v.ISSUES)
                 (v.SITE/'new.webp').write_bytes(b'RIFF');v.ISSUES.clear();v.verify_manifest();self.assertIn(('untracked','new.webp'),v.ISSUES)
             finally:v.SITE=original;v.ISSUES.clear()
-    def test_all_88_pages_have_unique_metadata_and_ordered_headings(self):
+    def test_all_pages_have_unique_metadata_and_ordered_headings(self):
         titles=[];canonicals=[]
-        pages=sorted(v.SITE.rglob('*.html'));self.assertEqual(len(pages),106)
+        pages=sorted(v.SITE.rglob('*.html'));self.assertEqual(len(pages),107)
         for f in pages:
             with self.subTest(page=f.relative_to(v.SITE).as_posix()):
                 p=Meta();p.feed(f.read_text());self.assertTrue(0<len(p.title)<=60,p.title)
@@ -54,4 +54,18 @@ class Integrity(unittest.TestCase):
                 self.assertFalse(any(b>a+1 for a,b in zip(p.headings,p.headings[1:])))
                 titles.append(p.title);canonicals.extend(p.canonical)
         self.assertEqual(len(titles),len(set(titles)));self.assertEqual(len(canonicals),len(set(canonicals)))
+    def test_personal_training_area_is_excluded_from_search(self):
+        from audit_indexability import Page
+        route = 'meu-treino/index.html'
+        canonical = 'https://landerrio.com.br/meu-treino/'
+        app = Page((v.SITE / route).read_text())
+        self.assertEqual(app.canonicals, [canonical])
+        self.assertIn('noindex', app.directives)
+        for sitemap in v.SITE.rglob('*sitemap*.xml'):
+            self.assertNotIn(canonical, sitemap.read_text())
+        policy = json.loads((v.ROOT / 'content/indexability-policy.json').read_text())
+        entries = [r for r in policy['pages'] if r['path'] == route]
+        self.assertEqual(len(entries), 1)
+        self.assertIs(entries[0]['indexable'], False)
+        self.assertEqual(entries[0]['canonical'], canonical)
 if __name__=='__main__':unittest.main(verbosity=2)

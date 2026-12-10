@@ -122,5 +122,13 @@
   "source_archive_sha256": "1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574",
   "source_archive_file_count": 339,
   "publication_evidence": "Homologação e produção usam pacotes separados, gerados do mesmo commit. A publicação é comprovada pelo deploy ativo do provedor e pela versão entregue no domínio.",
-  "validation_scope": "Consulte as evidências da revisão e o identificador do deploy ativo para confirmar o ambiente servido."
+  "validation_scope": "Consulte as evidências da revisão e o identificador do deploy ativo para confirmar o ambiente servido.",
+  "performance_app": {
+    "version": "performance-app-20261210",
+    "manifest": "manifest-performance-app-20261210.json",
+    "source_base_commit": "9aeb53cb361a41ad7161e2c36a4ebd68a78a639a",
+    "status": "release-candidate",
+    "route": "/meu-treino/",
+    "storage": "browser-local"
+  }
 }

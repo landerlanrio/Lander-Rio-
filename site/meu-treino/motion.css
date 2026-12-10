@@ -1,0 +1,52 @@
+.mg-link,#ts-session button.mg-link,.mg-back{display:inline-flex;align-items:center;gap:7px;font-size:.9rem;color:var(--gold);font-weight:650;min-height:44px}
+#ts-session button.mg-link{margin:12px 0 0;border-radius:12px;padding:0 14px;background:#29261f;border:1px solid #524834;width:100%}
+#ts-session .mg-link+.ts-labels{margin-top:13px}
+.mg-link svg,.mg-list .badge svg{fill:currentColor}
+.mg-back{margin:-12px 0 10px}
+.mg-list p{color:var(--muted);margin:.6rem 0 1rem}
+.mg-find{display:flex;align-items:center;gap:10px;background:#191a1c;border-radius:14px;border:1px solid #45474a;color:var(--gold);padding:0 14px}
+.mg-find:focus-within{border-color:var(--gold)}
+.mg-find input{border:none;color:var(--ink);padding:0;background:none;min-width:0;width:100%;min-height:54px;outline:none}
+.mg-find input::placeholder{color:#b7b8b9;font-size:.94rem}
+#mg-count{font-size:.91rem;margin:18px 0 0}
+#mg-results .action-row{padding:14px 0}
+#mg-results .badge{flex:0 0 40px;height:40px}
+html:has(#motion-guide[open]){overflow:hidden}
+#motion-guide{padding:0;max-height:calc(100dvh - 26px - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:min(94vw,490px);max-width:94vw;overscroll-behavior:contain;background:#16181a;color:var(--ink);border-radius:22px;border:1px solid #454749;box-shadow:0 25px 90px #0009;overflow:auto}
+#motion-guide::backdrop{background:#020304cb;backdrop-filter:blur(6px)}
+.mg-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:16px 16px 14px 18px;gap:12px;background:#16181afc}
+.mg-top h2{font-size:clamp(1.12rem,5vw,1.42rem);text-wrap:balance;letter-spacing:-.035em}
+.mg-kicker{color:var(--gold);text-transform:uppercase;font-size:.75rem;letter-spacing:.12em;font-weight:650;margin-bottom:4px}
+#motion-guide button,.mg-rate{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #404449;background:#222528;min-height:44px;min-width:44px;border-radius:12px;font-weight:620;font-size:.91rem}
+#motion-guide [data-motion-close]{border-radius:50%}
+.mg-figure{border-block:1px solid #333639;background:#121416}
+.mg-figure canvas{display:block;width:100%;height:clamp(196px,min(34dvh,74vw),346px);touch-action:pan-y;cursor:grab}
+.mg-figure canvas:active{cursor:grabbing}
+.mg-info{display:flex;align-items:center;justify-content:space-between;gap:.2rem;flex-wrap:wrap;padding:10px 16px 0;font-size:.82rem;color:#bcbdbe}
+.mg-info [data-phase],.mg-info [data-motion-rest]{color:var(--gold);font-weight:620;font-variant-numeric:tabular-nums}
+.mg-controls{padding:0 15px 14px}
+.mg-controls input{margin:0;width:100%;height:30px;display:block;accent-color:var(--gold);cursor:pointer}
+.mg-buttons{display:grid;grid-template-columns:46px 1fr minmax(80px,auto);gap:10px;align-items:center;margin-top:2px}
+#motion-guide [data-motion-play]{background:var(--gold);width:46px;height:46px;border:none;border-radius:50%;color:#121416}
+#motion-guide [data-motion-play][aria-pressed=false] svg{fill:currentColor}
+#motion-guide [data-motion-play][aria-pressed=true] svg{stroke-width:3.4}
+.mg-rate{position:relative}
+.mg-rate select{cursor:pointer;position:relative;z-index:1;border:none;border-radius:inherit;font-size:1rem;padding:0 28px 0 13px;width:100%;height:44px;color:var(--ink);background:transparent;appearance:none}
+.mg-rate option{background:#17191b}
+.mg-rate svg{position:absolute;right:9px;pointer-events:none}
+#mg-steps{display:grid;gap:14px;list-style:none;padding:18px;margin:0}
+#mg-steps li{display:flex;gap:10px;align-items:flex-start}
+#mg-steps li>span{color:var(--gold);font-size:.84rem;min-width:19px;line-height:1.65;font-weight:600}
+#mg-steps strong{font-weight:650;display:block;font-size:.94rem}
+#mg-steps p{color:#d2d2d0;font-size:1rem;line-height:1.35;margin-top:2px}
+.mg-foot{margin:0 18px;padding:12px 0 13px;font-size:.8125rem;color:#b1b3b6;border-top:1px solid #ffffff19}
+@media (max-width:355px){.mg-controls{padding-inline:10px}.mg-buttons{gap:6px}.mg-top{padding-inline:12px}.mg-find{padding:0 8px;gap:5px}.mg-find input::placeholder{font-size:.83rem}}
+@media (max-height:580px) and (min-width:620px){
+ #motion-guide[open]{width:min(95vw,900px);display:grid;grid-template-columns:54% 46%;grid-template-rows:auto 1fr auto}
+ .mg-top{grid-column:1/-1;padding-block:8px}
+ .mg-figure{position:sticky;top:80px;align-self:start;grid-column:1;grid-row:2/4}
+ .mg-figure canvas{height:clamp(140px,100dvh - 236px,302px)}
+ #mg-steps{gap:10px;padding:12px}
+ #mg-steps p{font-size:.92rem}
+ .mg-foot{grid-column:2}
+}

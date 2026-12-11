@@ -20,3 +20,16 @@ for (const path of paths) {
   console.log('PASS', path, 'title=', title.length, 'description=', description.length);
 }
 console.log('SEO metadata QA: 4/4 pages validated.');
+
+for (const path of [
+  'site/conteudos/diario-de-treino-como-registrar/index.html',
+  'site/conteudos/planejar-compras-refeicoes-semana/index.html'
+]) {
+  const html = fs.readFileSync(path, 'utf8');
+  assert.match(html, /<time datetime="2026-11-14">14\/11\/2026<\/time>/, path + ': verified editorial update is not machine-readable');
+  const nodes = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+  const article = nodes.find(node => node['@type'] === 'Article');
+  assert.ok(article, path + ': article JSON-LD missing');
+  assert.equal(article.dateModified, '2026-11-14', path + ': visible and structured update dates disagree');
+  console.log('PASS', path, 'verified dateModified and semantic time');
+}

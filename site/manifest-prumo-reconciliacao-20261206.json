@@ -1,0 +1,18 @@
+{
+  "version": "prumo-reconciliacao-20261206",
+  "base_manifest": "manifest-v23-10.json",
+  "previous_manifest": "manifest-landerlan-hub-20261206.json",
+  "source_base_commit": "031b22f97834ac978ccc297157d0ac0ab1f94425",
+  "replaces_sha256": {
+    "treino/index.html": "2e37c83ebc75881b7ed8ea2c49487be740613d43b3d889ba52d08745df8a6bf7",
+    "dieta/index.html": "bab8fd44ab6bc8aafd72ad88da63ba593ace29eaffec77b6e51084b580776e09",
+    "ferramentas/index.html": "ab997ddc9a4cfb3f05b3a6857fb02b01906a84766bfe3ba07e93d7f3b994e6f6",
+    "sitemap.xml": "7eb7615c4ae516c2455258d1d956eff570c95c0f631949ef6cca3e135d0de931"
+  },
+  "files": {
+    "treino/index.html": "83b5612b4e83307e2782c6d1ce87c096856aa2ad9868f59797512acbcc4a87b8",
+    "dieta/index.html": "7ad2bcab4c8f07f9b22b835c3d1decb3a179bca5c0f3d2d8adaf63041b09c0bb",
+    "ferramentas/index.html": "ef409c2b1b70db5ed3693f8b4f30c14cbd17600e4b6e874cd65e35355439dcc0",
+    "sitemap.xml": "c826c60683315e204a275081fbd5f4e74dda3040dffdeddc41acea9ccba2bfb8"
+  }
+}

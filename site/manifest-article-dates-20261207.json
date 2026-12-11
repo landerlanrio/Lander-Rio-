@@ -1,0 +1,14 @@
+{
+  "version": "article-dates-20261207",
+  "base_manifest": "manifest-v23-10.json",
+  "previous_manifest": "manifest-prumo-reconciliacao-20261206.json",
+  "source_base_commit": "e7e93cba75997792d8bd24cd9f2cebde32eb0a11",
+  "replaces_sha256": {
+    "conteudos/diario-de-treino-como-registrar/index.html": "c624073409740af283e29d74f781927a5a77cc809bb3667426ab7ac77908ddc0",
+    "conteudos/planejar-compras-refeicoes-semana/index.html": "56afd4aa66b0749d8480ca43586322a464d9a220133d4776a4238c5b207c0bd4"
+  },
+  "files": {
+    "conteudos/diario-de-treino-como-registrar/index.html": "6e4b07cb677fa10e66bafdc1c2438888f5e96477f8f9773cf84cd9b0f7c91978",
+    "conteudos/planejar-compras-refeicoes-semana/index.html": "3bc5c16919ba1b1b7bb7af3c1424cc5eca706fcf71b97655236c591774041505"
+  }
+}

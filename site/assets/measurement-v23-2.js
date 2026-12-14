@@ -7,7 +7,7 @@ const productionHost='landerrio.com.br';
 const KEY='lr_measurement_consent_v20',SID='lr_measurement_session_v20',ATTR='lr_attribution_v20';
 const allowed=new Set(['site_visit','cta_interaction','profile_selected','whatsapp_open_click','utility_started','utility_result_displayed','utility_registration_confirmed','commercial_request_saved','guide_share','rox_opened','rox_response','web_vital','hero_view','wholesale_selected','retail_selected','brand_interaction']);
 const pages={'/':'home','/atacado/':'wholesale','/varejo/':'retail','/contato/':'contact','/business-desk/':'business','/entregas/':'delivery','/perguntas-frequentes/':'faq','/sobre/':'about'};
-Object.assign(pages,{'/ferramentas/':'tools','/treino/':'training','/dieta/':'nutrition','/conteudos/':'content'});
+Object.assign(pages,{'/ferramentas/':'tools','/ferramentas/ficha-de-treino-pdf/':'training_sheet','/treino/':'training','/dieta/':'nutrition','/conteudos/':'content'});
 // Only reviewed public paths can appear on a native pageview. Never use location.href.
 const guideSlugs={
  'seo-01':'como-organizar-semana-treino','seo-02':'diario-de-treino-como-registrar',
@@ -19,6 +19,7 @@ const guideSlugs={
 const path=location.pathname,guideId=document.body.dataset.guide;
 const guidePath=Object.prototype.hasOwnProperty.call(guideSlugs,guideId)?'/conteudos/'+guideSlugs[guideId]+'/':null;
 const page=Object.prototype.hasOwnProperty.call(pages,path)?pages[path]:(guidePath&&path===guidePath?'guide':null),sensitive=!page,toolPage=['training','nutrition'].includes(page);
+const educational=toolPage||page==='training_sheet';
 const toolMilestones=new Set(['utility_started','utility_result_displayed','utility_registration_confirmed']);
 const recorded=new Set();
 let consent=null,session=null,events=[],preferenceTrigger=null;
@@ -38,12 +39,27 @@ function clearContactReferences(){
   if(clean!==text){url.searchParams.set('text',clean);link.href=url.href;}
  }
 }
+// The privacy page and most guides do not load commercial-request.js.
+// Preserve only the operational paths used by the form, even if consent is
+// revoked here and later restored before the next commercial page.
+function clearCampaign(){
+ const key='lr_commercial_origin_v1',raw=get('sessionStorage',key);
+ if(!raw)return;
+ remove('sessionStorage',key);
+ try{
+  const {entry_path,page_path}=JSON.parse(raw);
+  const paths=['/','/atacado/','/varejo/','/contato/','/marcas/'];
+  if(paths.includes(entry_path)&&paths.includes(page_path))
+   set('sessionStorage',key,JSON.stringify({entry_path,page_path}));
+ }catch{}
+}
 function clearMeasurementSession(){
  webSession=null;
  remove('sessionStorage',WEB_SESSION);
  session=null;
  remove('sessionStorage',SID);
  remove('sessionStorage',ATTR);
+ clearCampaign();
  clearContactReferences();
 }
 const DENIED='lr_measurement_denied_v1';
@@ -141,22 +157,22 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
  if(event==='commercial_request_saved'&&p.backend_confirmed!==true)return false;
  if(toolMilestones.has(event)&&!toolPage)return false;
  // Support links on training and diet pages are outside commercial measurement.
- if(toolPage&&(event==='whatsapp_open_click'||(event==='cta_interaction'&&p.action==='whatsapp')))return false;
+ if(educational&&(event==='whatsapp_open_click'||(event==='cta_interaction'&&p.action==='whatsapp')))return false;
  if(event==='utility_registration_confirmed'&&p.backend_confirmed!==true)return false;
  if(recorded.has(event))return false;
  if(event==='web_vital'&&(!['LCP','CLS','INP'].includes(p.metric)||!Number.isFinite(p.value)||p.value<0||p.value>600000||!['good','needs-improvement','poor'].includes(p.rating)))return false;
- const data={page,release:'lander-rio-20261214-master-rc2',...attribution()};if(['geral','atacado','varejo','suporte'].includes(p.profile))data.profile=p.profile;
+ const data={page,release:'lander-rio-20261214-organic-360',...attribution()};if(['geral','atacado','varejo','suporte'].includes(p.profile))data.profile=p.profile;
  if(['hero','header','profile-card','optional-context','closing','mobile-sticky','fallback','whatsapp-web','content','rox','brand-directory'].includes(p.placement))data.placement=p.placement;
- if(['whatsapp','choose-profile','subject_changed','tool-training','tool-nutrition','tools-nav','tools-hero','open-diary','official-channel','review-faq','download-diario-de-treino-csv','download-lista-de-compras-semanal-csv'].includes(p.action))data.action=p.action;
+ if(['whatsapp','choose-profile','subject_changed','tool-training','tool-nutrition','tools-nav','tools-hero','open-diary','official-channel','review-faq','download-diario-de-treino-csv','download-lista-de-compras-semanal-csv','download-lista-de-compras-semanal-pdf','open-training-sheet','download-training-sheet','print-training-sheet'].includes(p.action))data.action=p.action;
  if(['offline','unknown','handoff','privacy','clinical'].includes(p.mode))data.rox_mode=p.mode;
  if(event==='web_vital'){data.metric=p.metric;data.value=Math.round(p.value*1000)/1000;data.rating=p.rating;data.device=window.innerWidth<=600?'mobile':window.innerWidth<=1024?'tablet':'desktop';}
- if(!toolPage&&event!=='web_vital')data.contact_reference=getContactReference();if(page==='guide')data.guide=guideId;const payload={api_key:window.LR_PUBLIC_ANALYTICS_TOKEN,event,properties:{distinct_id:identity(),...data,$process_person_profile:false,$geoip_disable:true,$ip:null}};
+ if(!educational&&event!=='web_vital')data.contact_reference=getContactReference();if(page==='guide')data.guide=guideId;const payload={api_key:window.LR_PUBLIC_ANALYTICS_TOKEN,event,properties:{distinct_id:identity(),...data,$process_person_profile:false,$geoip_disable:true,$ip:null}};
  // Retain only event names in memory so a renewed opt-in cannot recount this document.
  if(event==='site_visit'||toolMilestones.has(event))recorded.add(event);
  events.push({event,...data});if(events.length>100)events.shift();window.dispatchEvent(new CustomEvent('lander:measurement',{detail:{event,...data}}));
  transport(payload);
  return true;}
-function getContactReference(){if(!hasConsent()||sensitive||toolPage)return null;return 'LR-'+identity().replace(/[^a-z0-9]/gi,'').slice(0,12).toUpperCase();}
+function getContactReference(){if(!hasConsent()||sensitive||educational)return null;return 'LR-'+identity().replace(/[^a-z0-9]/gi,'').slice(0,12).toUpperCase();}
 function visit(){push('site_visit');}
 function applyConsent(value){consent=validConsent(value);document.querySelector('#lr-privacy')?.remove();if(consent!=='granted'){clearMeasurementSession();events=[];}else visit();window.dispatchEvent(new CustomEvent('lander:consent',{detail:{consent}}));}
 function choose(value){const focusedInBanner=document.querySelector('#lr-privacy')?.contains(document.activeElement);set('localStorage',KEY,value);
@@ -178,6 +194,13 @@ function show(){if(document.querySelector('#lr-privacy'))return;const box=docume
  const footer=document.querySelector('footer');(footer||document.body).insertAdjacentElement(footer?'beforebegin':'beforeend',box);box.addEventListener('click',e=>{const b=e.target.closest('[data-choice]');if(b)choose(b.dataset.choice)});}
 window.LanderMeasurement={push,getContactReference,getAttribution:()=>({...attribution()}),getSnapshot:()=>events.map(e=>({...e})),getConsent:()=>consent,isEnabled:()=>hasConsent()&&!sensitive,showPreferences:show};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-privacy-open]');if(a){e.preventDefault();preferenceTrigger=a;show();document.querySelector('#lr-privacy button').focus({preventScroll:true});}});
+// Commerce owns anchor tracking on pages where it is present. Public
+// editorial downloads and print buttons also work without the commerce UI.
+document.addEventListener('click',event=>{
+ const control=event.target.closest('a[data-cta],button[data-cta]');
+ if(!control||(control.tagName==='A'&&window.LanderCommerceBound))return;
+ push('cta_interaction',{action:control.dataset.cta,placement:'content'});
+});
 window.addEventListener('lander:utility-started',()=>push('utility_started'));
 window.addEventListener('lander:utility-result',()=>push('utility_result_displayed'));
 window.addEventListener('lander:registration-confirmed',event=>{if(event.detail?.backend_confirmed===true)push('utility_registration_confirmed',{backend_confirmed:true})});

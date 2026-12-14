@@ -1,16 +1,16 @@
 {
-  "release": "lander-rio-20261214-master-rc2",
-  "version": "lander-rio-20261214-master-rc2",
+  "release": "lander-rio-20261214-organic-360",
+  "version": "lander-rio-20261214-organic-360",
   "prepared_on": "2026-12-14",
   "site_id": "1632727b-a57d-4edb-85f7-9fc99bc98842",
   "required_workout_endpoint_version": "1.1.0-contact-only-20261106",
-  "release_note": "Privacidade, atendimento, integridade do diário, sitemap e desempenho da página inicial.",
+  "release_note": "Guia de fontes, ficha para imprimir, navegação, privacidade e desempenho.",
   "integrated_module": "enciclopedia-bodybuilding-v1-2026-11-09",
-  "status": "local-candidate",
+  "status": "release-candidate",
   "manifest": "manifest-local.json",
   "enciclopedia_release": "v23.9",
   "enciclopedia_status": "35 fichas com fontes. Revisão clínica independente pendente.",
-  "production_deploy_at_audit": "6b2010fb2525174d1f6cfb35",
+  "production_deploy_at_audit": "6b203c60fb6729e998157bf5",
   "integration_status": {
     "rox_local": "local-intent-classifier",
     "external_ai": "no-new-activation",
@@ -72,7 +72,7 @@
     "catalog_size": 87,
     "indexed": false,
     "data": "browser-local",
-    "cache": "e126716e244e52e5"
+    "cache": "c6b8a9c86216c30f"
   },
   "home_motion": {
     "amount": 43,
@@ -96,12 +96,12 @@
     "route": "/meu-treino/",
     "storage": "browser-local"
   },
-  "source_base_commit": "35d9b60eee5def1c7408da7fa266f5df97d3e146",
+  "source_base_commit": "7b056662d378b07208212cbfc70717a2a91e43c7",
   "source_reconciled": true,
   "historical_source_archive": {
     "file_count": 339,
     "sha256": "1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574"
   },
   "measurement_version": "web-20261214",
-  "previous_version": "lander-rio-20261214-web2"
+  "previous_version": "lander-rio-20261214-master-rc2"
 }

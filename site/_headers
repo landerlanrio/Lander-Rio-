@@ -266,3 +266,10 @@
 
 /api/instagram/latest
   Cache-Control: no-store
+
+/ferramentas/ficha-de-treino-pdf/ficha-de-treino.pdf
+  X-Robots-Tag: noindex
+  Link: <https://landerrio.com.br/ferramentas/ficha-de-treino-pdf/>; rel="canonical"
+
+/recursos/lista-de-compras-semanal-landerlan-rio.pdf
+  X-Robots-Tag: noindex

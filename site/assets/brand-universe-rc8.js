@@ -19,9 +19,11 @@
   clear?.addEventListener('click',reset);
   function apply() {
     const term = normalize(query.value);
+    const words = term.split(/[^a-z0-9]+/).filter(Boolean);
     let shown = 0;
     cards.forEach(card => {
-      const match = (selected === 'all' || card.dataset.category === selected) && normalize(card.dataset.search).includes(term);
+      const search = normalize(card.dataset.search);
+      const match = (selected === 'all' || card.dataset.category === selected) && words.every(word => search.includes(word));
       card.hidden = !match;
       if (match) shown++;
     });

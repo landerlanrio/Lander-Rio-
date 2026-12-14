@@ -35,3 +35,12 @@ body.flagship-2026 #conteudo section#ciencia.lr-leituras h2 em,#conteudo #cienci
 #conteudo .lr-confira,#conteudo #rox.lr-duvida{font-size:13px}
 #conteudo .lr-confira svg{width:16px}
 }
+
+/* Keep the discovery links outside the desktop consent panel's footprint. */
+@media (min-width: 900px) {
+  #conteudo #inicio .origem-rodape,
+  #conteudo #como-funciona.lr-confira {
+    justify-content: flex-start;
+    column-gap: clamp(32px, 6vw, 108px);
+  }
+}

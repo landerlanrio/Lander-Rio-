@@ -55,6 +55,20 @@ function sanitizeMeals(meals){
 }
 // Read only this version's fields. A damaged record is never silently overwritten.
 let damaged=null;
+// undefined indica falha de leitura. null só é seguro após verificar que não há diário.
+let persisted;
+function unchanged(){
+ if(persisted!==undefined&&localStorage.getItem(storage)===persisted)return true;
+ storageError=true;
+ $('#unsaved').textContent='Não foi possível confirmar a versão do diário. A gravação foi bloqueada para proteger seus registros. Exporte as alterações em Ajustes antes de recarregar.';
+ $('#unsaved').hidden=false;
+ return false;
+}
+function write(value){
+ const serialized=JSON.stringify(value);
+ localStorage.setItem(storage,serialized);
+ persisted=serialized;
+}
 function reconstruct(s){
  const fail=()=>{throw Error('Formato de diário incompatível')};
  if(!s||s.v!==1||!Array.isArray(s.sessions)||!Array.isArray(s.history)||!Array.isArray(s.checked)||
@@ -99,7 +113,8 @@ function reconstruct(s){
 }
 function read(){
  let raw;
- try{raw=localStorage.getItem(storage)}catch{unavailable();return initial()}
+ try{raw=localStorage.getItem(storage)}catch{persisted=undefined;unavailable();return initial()}
+ persisted=raw;
  damaged=null;
  if(raw===null)return initial();
  try{return reconstruct(JSON.parse(raw))}
@@ -109,14 +124,15 @@ async function restoreData(file){
  if(!file)return;
  let restored, previous;
  try{
-  previous=localStorage.getItem(storage);
+  if(!unchanged())return;
+  previous=persisted;
   if(file.size>6*1024*1024)throw Error('Arquivo grande');
   restored=reconstruct(JSON.parse(await file.text()));
  }catch{return toast('Arquivo incompatível. Escolha o JSON exportado pelo diário. Seus dados continuam intactos.')}
  ask('Restaurar diário?', 'A cópia contém '+restored.history.length+(restored.history.length===1?' treino e ':' treinos e ')+restored.meals.length+(restored.meals.length===1?' refeição.':' refeições.')+' A restauração substitui todo o diário, inclusive a sessão em andamento.', 'Restaurar cópia',()=>{
   try{
    if(localStorage.getItem(storage)!==previous)return toast('Diário alterado em outra aba. Revise antes de restaurar.');
-   localStorage.setItem(storage,JSON.stringify(restored))
+   write(restored);
   }
   catch{return toast('Não foi possível restaurar neste aparelho. Nenhum registro foi substituído.')}
   damaged=null;storageError=false;$('#unsaved').hidden=true;
@@ -127,7 +143,7 @@ async function restoreData(file){
 const state=LR.state=read();
 const save=LR.save=()=>{
  if(damaged!==null){unavailable();return false}
- try{localStorage.setItem(storage,JSON.stringify(state));storageError=false;$('#unsaved').hidden=true;return true}
+ try{if(!unchanged())return false;write(state);storageError=false;$('#unsaved').hidden=true;return true}
  catch{unavailable();return false}
 };
 const sample=sanitizePlan(window.LanderTrainingEngine.plan({idade:30,altura:180,peso:80,dias:4,nivel:'iniciante',equipamentos:'academia',objetivo:'hipertrofia'}).sessions);
@@ -375,7 +391,7 @@ function settings(){
 }
 function reset(){
  ask('Apagar dados do diário?','Esta ação é permanente. Exporte seus dados antes se quiser guardar uma cópia.','Apagar permanentemente',()=>{
-  try{[routineKey,storage,workout,food].forEach(k=>localStorage.removeItem(k))}catch{return toast('Não foi possível apagar os dados neste navegador.')}
+  try{if(!unchanged())return;[routineKey,workout,food,storage].forEach(k=>localStorage.removeItem(k));persisted=null}catch{return toast('Não foi possível apagar os dados neste navegador.')}
   damaged=null;storageError=false;$('#unsaved').hidden=true;Object.assign(state,initial());go('home');toast('Dados do diário apagados neste navegador.');
  });
 }

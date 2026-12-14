@@ -12,7 +12,9 @@ class Flagship(unittest.TestCase):
     @classmethod
     def setUpClass(c):
         c.html=(SITE/'index.html').read_text(); c.p=Parser(); c.p.feed(c.html)
-        c.css=(SITE/'assets/flagship-2026.css').read_text()+(SITE/'assets/flagship-reference-rc6.css').read_text();c.js=(SITE/'assets/flagship-reference-rc6.js').read_text()
+        c.css = ''.join((SITE/urlsplit(a['href']).path.lstrip('/')).read_text()
+                        for tag, a in c.p.tags if tag == 'link' and a.get('rel') == 'stylesheet')
+        c.js=(SITE/'assets/flagship-reference-rc6.js').read_text()
     def test_document_semantics(self):
         self.assertEqual(sum(t=='h1' for t,a in self.p.tags),1)
         ids=[a['id'] for t,a in self.p.tags if 'id' in a];self.assertEqual(len(ids),len(set(ids)))
@@ -21,14 +23,17 @@ class Flagship(unittest.TestCase):
             for key in ['aria-controls','aria-labelledby']:
                 for id in a.get(key,'').split():self.assertIn(id,ids)
     def test_commercial_precedes_tools(self):
-        order=['inicio','marcas','perfis','universo','ciencia','ferramentas','rox','atendimento']
+        # The commercial profiles moved to hero links. #perfis is the editorial methodology.
+        order=['inicio','marcas','movimento','ferramentas','universo','ciencia','perfis','rox','atendimento']
+        for route in ('atacado', 'varejo'):
+            self.assertLess(self.html.index(f'href="/{route}/"'), self.html.index('id="ferramentas"'))
         positions=[self.html.index('id="'+x+'"') for x in order];self.assertEqual(positions,sorted(positions))
     def test_whatsapp_profiles_and_safe_targets(self):
         links=[a for t,a in self.p.tags if t=='a' and 'data-wa' in a]
         self.assertGreaterEqual(len(links),3)
         hero=[a for t,a in self.p.tags if t=='a' and a.get('data-placement')=='hero']
         self.assertEqual(len(hero), 3)
-        primary, *routes = hero
+        *routes, primary = hero
         self.assertIn('data-wa', primary)
         self.assertEqual(primary.get('data-profile'), 'geral')
         self.assertEqual(primary.get('target'), '_blank')
@@ -38,7 +43,7 @@ class Flagship(unittest.TestCase):
         for a in links:
             u=urlsplit(a['href']);self.assertEqual(u.scheme,'https');self.assertEqual(u.netloc,'wa.me');self.assertEqual(u.path,'/5521920043538');self.assertIn('text',parse_qs(u.query));self.assertIn('noopener',a.get('rel',''))
     def test_original_routes_preserved(self):
-        self.assertEqual(len(list(SITE.rglob('*.html'))),106)
+        self.assertEqual(len(list(SITE.rglob('*.html'))),109)
         for x in ('treino','dieta','atacado','varejo','conteudos','enciclopedia','marcas','ferramentas','sobre','contato'):
             self.assertIn('href="/'+x+'/"',self.html);self.assertTrue((SITE/x/'index.html').is_file())
     def test_images_have_dimensions_and_local_sources(self):
@@ -49,6 +54,8 @@ class Flagship(unittest.TestCase):
         self.assertLess((SITE/'assets/flagship-hero-mobile-rc2.webp').stat().st_size,120_000)
         self.assertLess((SITE/'assets/flagship-hero-mobile-rc2.avif').stat().st_size,120_000)
         self.assertIn('fetchpriority="high"',self.html)
+        for suffix in ('origem-768.webp', 'origem.webp'):
+            self.assertLess((SITE/'assets/maison'/suffix).stat().st_size,120_000)
     def test_hero_brand_logos_removed(self):
         logos=[a for t,a in self.p.tags if t=='img' and '-hero-rc5.webp' in a.get('src','')]
         self.assertEqual(len(logos),0)
@@ -57,7 +64,15 @@ class Flagship(unittest.TestCase):
         expected={a['slug'] for a in evidence['assets']}
         self.assertEqual(len(expected),14)
         logos=[a for t,a in self.p.tags if t=='img' and '/logos/' in a.get('src','')]
-        self.assertEqual(len(logos),14)
+        # Deferred cards have a second copy in noscript. Validate the live set
+        # and also confirm that every fallback uses the identical source and dimensions.
+        active = Parser()
+        import re
+        active.feed(re.sub(r'<noscript>.*?</noscript>', '', self.html, flags=re.S))
+        live = [a for t,a in active.tags if t=='img' and '/logos/' in a.get('src','')]
+        self.assertEqual(len(live),14)
+        self.assertTrue(all(a in live for a in logos))
+        logos = live
         for asset in evidence['assets']:
             for output in asset['outputs']:
                 content=(SITE/output['path']).read_bytes()
@@ -71,7 +86,7 @@ class Flagship(unittest.TestCase):
     def test_brands_are_informational_and_not_checkout_links(self):
         brands=[a for t,a in self.p.tags if t=='a' and 'data-brand' in a];self.assertEqual(len(brands),14)
         self.assertTrue(all(urlsplit(a['href']).netloc=='' for a in brands))
-        self.assertIn('não indicam parceria',self.html.lower())
+        self.assertIn('não indica parceria oficial',self.html.lower())
     def test_supplied_hero_has_portrait_and_landscape_fallbacks(self):
         sources=[a for t,a in self.p.tags if t=='source']
         mobile=[a for a in sources if a.get('media')=='(max-width:600px)']
@@ -81,7 +96,7 @@ class Flagship(unittest.TestCase):
         hero=[a for t,a in self.p.tags if t=='img' and 'hero-desktop-rc2' in a.get('src','')]
         self.assertGreaterEqual(len(hero),1);self.assertEqual((hero[0]['width'],hero[0]['height']),('1536','864'))
     def test_progressive_enhancement_and_motion_fallback(self):
-        self.assertGreater(self.html.index('<noscript>'),self.html.index('flagship-2026.css'))
+        self.assertGreater(self.html.index('<noscript>'),self.html.index('/assets/otimiza/rio-'))
         self.assertIn('@media(max-width:800px)',self.html)
         self.assertIn('prefers-reduced-motion:reduce',self.css);self.assertIn('saveData',self.js);self.assertIn(':focus-visible',self.css)
     def test_search_is_local_and_does_not_persist_input(self):

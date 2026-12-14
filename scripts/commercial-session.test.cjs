@@ -12,12 +12,13 @@ const originKey = 'lr_commercial_origin_v1';
 const requestKey = 'lr_commercial_request_id_varejo';
 const freshId = 'd9428888-122b-4dac-b544-4735d12fd496';
 
-function visit(url, entries = new Map(), fallback = {}) {
+function visit(url, entries = new Map(), fallback = {}, consent = "granted") {
   const { pathname, search } = new URL(url, 'https://landerrio.com.br');
   const html = readFileSync(path.join(site, pathname, 'index.html'), 'utf8');
   const form = {
     dataset: { profile: 'varejo' },
     querySelector: () => ({}),
+    querySelectorAll: () => [],
     addEventListener() {},
     closest: () => ({ querySelector: () => fallback }),
     hidden: true
@@ -26,11 +27,12 @@ function visit(url, entries = new Map(), fallback = {}) {
     vm.runInNewContext(script, {
       location: { pathname, search }, URLSearchParams,
       crypto: { randomUUID: () => freshId },
+      localStorage: {getItem: key => key === "lr_measurement_consent_v20" ? consent : null},
       sessionStorage: {
         getItem: key => entries.get(key) ?? null,
         setItem: (key, value) => entries.set(key, value)
       },
-      document: { querySelectorAll: () => html.includes('data-commercial-request data-profile=') ? [form] : [] }
+      document: { querySelectorAll: () => /<form\b[^>]*\bdata-commercial-request\b[^>]*\bdata-profile="varejo"/.test(html) ? [form] : [] }
     });
   }
   return { form, entries };
@@ -45,6 +47,14 @@ for (const entry of ['/contato/', '/marcas/']) {
     });
   });
 }
+
+test('no campaign survives when permission is absent or denied', () => {
+  for (const consent of ['denied', null]) {
+    const {entries} = visit('/contato/?utm_source=ig&utm_medium=social');
+    visit('/varejo/?utm_source=google&utm_medium=cpc', entries, {}, consent);
+    assert.deepEqual(JSON.parse(entries.get(originKey)), {entry_path:'/contato/',page_path:'/varejo/'});
+  }
+});
 
 test('a JSON null in saved attribution allows the form to open', () => {
   const entries = new Map([[originKey, 'null']]);
@@ -77,7 +87,14 @@ test('commercial entry pages reference the deployed bytes with a cache version',
     const pages = extension === 'css' ? ['atacado', 'varejo'] : ['', 'atacado', 'varejo', 'contato', 'marcas'];
     for (const page of pages) {
       const html = readFileSync(path.join(site, page, 'index.html'), 'utf8');
-      assert.ok(html.includes('/' + asset + '?v=' + hash + '"'), page || '/');
+      // RC2 bundles the commercial styles in a content-addressed stylesheet.
+      if (extension === 'css') {
+        const filename = html.match(/href="\/(assets\/otimiza\/refinement-v21-([a-f0-9]{12})\.css)"/);
+        assert.ok(filename, page);
+        const css = readFileSync(path.join(site,filename[1]));
+        assert.equal(createHash('sha256').update(css).digest('hex').slice(0,12),filename[2]);
+        assert.match(css.toString(), /\.commercial-request fieldset\{/);
+      } else assert.ok(html.includes('/' + asset + '?v=' + hash + '"'), page || '/');
     }
   }
 });

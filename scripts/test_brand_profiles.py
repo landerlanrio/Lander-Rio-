@@ -31,10 +31,13 @@ class Brands(unittest.TestCase):
             for url in urls:
                 # Each source is linked directly in the guidance and listed in the bibliography.
                 self.assertEqual(sum(tag == 'a' and attrs.get('href') == url
-                                     for tag, attrs in Document(page).tags), 2)
+                                     for tag, attrs in Document(page).tags),
+                                 (4 if url.endswith('contacto') else 3) if page == rendered else 2)
             graph = json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>',
                                          page, re.S).group(1))['@graph']
-            self.assertEqual(graph[0]['dateModified'], brand['verified_on'])
+            modified = '2026-12-14' if page == rendered else brand['verified_on']
+            self.assertEqual(graph[0]['dateModified'], modified)
+            self.assertIn(f'<time datetime="{modified}">', page)
             self.assertIn(f'<time datetime="{brand["verified_on"]}">', page)
             self.assertNotIn('wa.me', page)
 
@@ -45,7 +48,8 @@ class Brands(unittest.TestCase):
     def test_profiles_match_their_brand_and_own_logo(self):
         for b in DATA:
             s=(SITE/'marcas'/b['slug']/'index.html').read_text();d=Document(s)
-            self.assertIn('<h1 id="brand-title">'+b['name']+'</h1>',s)
+            title = 'Indufar CISA' if b['slug'] == 'indufar' else b['name']
+            self.assertIn('<h1 id="brand-title">'+title+'</h1>',s)
             self.assertIn(b['image']['src'],s)
             self.assertEqual(sum(t=='h1' for t,a in d.tags),1)
             self.assertNotIn('Esta página mantém uma referência de navegação',s)

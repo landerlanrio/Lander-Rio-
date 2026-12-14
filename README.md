@@ -44,3 +44,13 @@ Os workflows de CI têm permissão somente de leitura e **nenhum job de deploy**
 Publicar somente o artefato revisado e aprovado para o ambiente correto, incluindo os handlers necessários; não enviar o repositório inteiro à pasta pública nem usar um ZIP apenas estático que omita as funções. Registrar commit, hashes, deploy, destinos de serviços, teste hospedado e procedimento de reversão antes da promoção. Toda alteração exige os testes correspondentes; dados pessoais reais, mensagens externas, gastos e mudanças críticas ou irreversíveis dependem de autorização específica.
 
 O atendimento e a operação existentes devem ser preservados. Não ativar demos de IA, automações de saída ou campanhas por inferência a partir de uma aprovação de código.
+
+## Candidata Organic 360 · 14/12/2026
+
+Base remota `release/experiencia-20261214-web2` em `35d9b60`. O commit `7b05666` recupera os 585 arquivos do manifesto público de `master-rc2` e o próprio manifesto. Não é uma cópia do ambiente privado. Os 69 manifestos históricos são verificados por `scripts/test_diamond_editorial.py`. O diário permanece no navegador, sem indexação nem medição.
+
+- `npm run dev` serve apenas o conteúdo estático em 127.0.0.1 na porta 3000. Não envie dados de visitantes. Execute `node scripts/organic-browser.cjs` com o Playwright 1.58.2 disponível em NODE_PATH e, se preciso, CHROMIUM apontando para o executável do sistema. O teste bloqueia tráfego externo.
+- `python3 scripts/audit_organic.py --out ../auditoria --port 3000` produz inventário e matriz com Beautiful Soup 4 e lxml. Os arquivos de análise comerciais são opcionais e ficam fora do Git. Rode também os controles em `.github/workflows/ci.yml`.
+- A home usa `capa-organic.css`. Gere o subconjunto da folha histórica e o WebP menor com `node scripts/build-organic-home.cjs` na raiz, PostCSS 8, postcss-selector-parser 7 e Sharp 0.35.6 disponíveis fora do runtime. Confira menu, busca, galeria, aviso e assistente após alterações de classes dinâmicas. Atualize as versões de cache e o manifesto só depois de conferir as diferenças.
+- A cada trimestre, confira as fontes dos perfis, a navegação entre artigos, os arquivos impressos em A4 e a consistência do exemplo da ficha. Reavalie também quando uma fonte mudar. Datas editoriais indicam revisão de conteúdo.
+- `python3 scripts/package_organic.py ../pacote-revisao` gera e retesta o projeto manual localmente. Os testes de publicação usam dublês. Consulte [PUBLICACAO.md](PUBLICACAO.md) para a operação autorizada e a reversão.

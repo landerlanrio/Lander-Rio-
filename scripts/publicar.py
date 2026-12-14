@@ -17,10 +17,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
 STATE = ROOT / '.lr-operacao'
 ID = '1632727b-a57d-4edb-85f7-9fc99bc98842'
-BASE = '6b1f4a4fead8a9113b82b60a'
+BASE = '6b203c60fb6729e998157bf5'
 NAME = 'lander-rio-oficial'
 HOST = 'https://landerrio.com.br'
-VERSION = 'lander-rio-20261214-web2'
+VERSION = 'lander-rio-20261214-organic-360'
 DASH = 'https://app.netlify.com/projects/' + NAME + '/deploys/'
 GAME = '466dbd38cde6c2dad5d0eafaffe110f0cf9a362c00e118cb83336fff1e98fea5'
 OFF = '<!-- LANDER RIO / Snake Rush desativado web2 -->'
@@ -103,7 +103,7 @@ def health():
 def pages(host):
     for page in ('/release.json','/manifest-local.json','/sitemap.xml','/assets/measurement-v23-2.js',
                  '/meu-treino/sw.js','/','/atacado/','/varejo/','/contato/','/conteudos/',
-                 '/meu-treino/','/ferramentas/','/treino/','/dieta/'):
+                 '/meu-treino/','/ferramentas/','/treino/','/dieta/','/ferramentas/ficha-de-treino-pdf/','/marcas/indufar/'):
         data = get(host+page)
         path = SITE / page.lstrip('/')
         if page.endswith('/'):
@@ -136,7 +136,7 @@ def deploy(prod=False):
 
 def publish(prod):
     digest = local()
-    lock = STATE / 'publicacao-web2.json'
+    lock = STATE / 'publicacao-organic-360.json'
     check(not lock.exists(), 'Tentativa anterior registrada. Confira o painel antes de nova ação.')
     current(BASE)
     health()
@@ -161,7 +161,7 @@ def gamehash(code):
     return sha(code.replace('\r\n','\n').strip().encode())
 
 def snippet(restore):
-    receipt = STATE/'publicacao-web2.json'
+    receipt = STATE/'publicacao-organic-360.json'
     expected = read(receipt)['production'] if receipt.exists() else BASE
     current(expected)
     backup = STATE/'snake-rush-original.json'

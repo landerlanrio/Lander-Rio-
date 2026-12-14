@@ -7,34 +7,35 @@ const root = path.resolve(__dirname, '..');
 const site = path.join(root, 'site');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 
-test('the homepage leads with a direct WhatsApp link and keeps both service paths', () => {
+test('the homepage has a direct WhatsApp link and keeps both service paths', () => {
   const home = read('site/index.html');
-  const start = home.indexOf('<div class="lfx-hero-actions">');
+  const start = home.indexOf('<nav class="lfx-hero-actions ');
   assert.ok(start >= 0);
   const hero = home.slice(start, home.indexOf('</div>', start));
-  const links = [...hero.matchAll(/<a ([^>]+)>([^<]*)/g)];
+  const links = [...hero.matchAll(/<a ([^>]+)>(.*?)<\/a>/gs)];
   assert.equal(links.length, 3);
-  const [, first, label] = links[0];
+  const [, first, label] = links[2];
   const target = new URL(first.match(/href="([^"]+)"/)[1]);
   assert.equal(target.origin, 'https://wa.me');
   assert.equal(target.pathname, '/5521920043538');
   assert.match(target.searchParams.get('text'), /Vim pelo site da LANDERLAN RIO/);
-  assert.match(label, /Falar no WhatsApp/i);
+  assert.match(label, /Falar pelo WhatsApp/i);
   for (const attr of ['data-wa=""', 'data-placement="hero"', 'data-profile="geral"']) {
     assert.ok(first.includes(attr));
   }
-  assert.match(links[1][1], /href="\/atacado\/"/);
-  assert.match(links[2][1], /href="\/varejo\/"/);
-  assert.match(home, /Você pode editar a mensagem antes de enviar/);
+  assert.match(links[0][1], /href="\/atacado\/"/);
+  assert.match(links[1][1], /href="\/varejo\/"/);
+  assert.match(first, /rel="noopener noreferrer"/);
+  assert.match(first, /target="_blank"/);
 });
 
 test('each service page leads with its WhatsApp draft and keeps the email form', () => {
   for (const profile of ['atacado', 'varejo']) {
     const page = read('site/' + profile + '/index.html');
-    const start = page.indexOf('<div class="actions">', page.indexOf('<section class="document-head">'));
+    const start = page.indexOf('<div class="r2-actions">');
     assert.ok(start >= 0);
     const actions = page.slice(start, page.indexOf('</div>', start));
-    const links = [...actions.matchAll(/<a ([^>]+)>([^<]*)/g)];
+    const links = [...actions.matchAll(/<a ([^>]+)>(.*?)<\/a>/gs)];
     assert.equal(links.length, 3);
     const attrs = links[0][1];
     assert.ok(attrs.includes('data-profile="' + profile + '"'));
@@ -52,13 +53,13 @@ test('each service page leads with its WhatsApp draft and keeps the email form',
 
 test('14 curated brands navigate to real educational pages, not a checkout', () => {
   const home = read('site/index.html');
-  const brands = [...home.matchAll(/<a href="(\/marcas\/[^"]+)" class="lfx-brand-tile"/g)].map(m => m[1]);
+  const brands = [...home.matchAll(/<a class="marca-item"[^>]+href="(\/marcas\/[^"]+)"/g)].map(m => m[1]);
   assert.equal(brands.length, 14);
   assert.equal(new Set(brands).size, 14);
   for (const url of brands) {
     assert.ok(fs.existsSync(path.join(site, url, 'index.html')), url);
   }
-  assert.match(home, /As marcas não indicam parceria oficial, oferta ou disponibilidade/);
+  assert.match(home, /A presença de uma marca aqui não indica parceria oficial ou disponibilidade/);
 });
 
 test('the editorial addition retains its 12 cadernos and navigable indexes', () => {

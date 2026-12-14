@@ -81,7 +81,7 @@ test('web: exactly one native view, custom visit and GA page view across duplica
 });
 test('web: all public views use clean paths and omit commercial identifiers and URL parameters',()=>{
   for(const pathname of ['/','/atacado/','/varejo/','/contato/','/business-desk/','/entregas/',
-    '/perguntas-frequentes/','/sobre/','/ferramentas/','/treino/','/dieta/','/conteudos/']){
+    '/perguntas-frequentes/','/sobre/','/ferramentas/','/ferramentas/ficha-de-treino-pdf/','/treino/','/dieta/','/conteudos/']){
     const x=load({pathname});
     assert.deepEqual(names(x),visit);
     assert.deepEqual(x.ga(),['page_view']);
@@ -194,7 +194,7 @@ test('web: rejected requests do not replay either view',async()=>{
 test('web: all instrumented HTML routes match the approved eligibility set',()=>{
   const site=path.join(__dirname,'../site');
   const reviewed=new Set(['/','/atacado/','/varejo/','/contato/','/business-desk/','/entregas/',
-    '/perguntas-frequentes/','/sobre/','/ferramentas/','/treino/','/dieta/','/conteudos/']);
+    '/perguntas-frequentes/','/sobre/','/ferramentas/','/ferramentas/ficha-de-treino-pdf/','/treino/','/dieta/','/conteudos/']);
   let total=0, eligible=0;
   for(const file of fs.readdirSync(site,{recursive:true}).filter(f=>f.endsWith('.html'))){
     const html=fs.readFileSync(path.join(site,file),'utf8');
@@ -216,7 +216,7 @@ test('web: all instrumented HTML routes match the approved eligibility set',()=>
       assert.deepEqual(names(other),[],pathname);assert.deepEqual(other.ga(),[],pathname);
     }
   }
-  assert.deepEqual({total,eligible},{total:51,eligible:21});
+  assert.deepEqual({total,eligible},{total:52,eligible:22});
 });
 
 test('web: an older engine without Object.hasOwn can use reviewed routes',()=>{

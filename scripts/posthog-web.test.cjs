@@ -17,7 +17,7 @@ function storage(){
   return {getItem:k=>m.get(k)??null, setItem:(k,v)=>m.set(k,String(v)), removeItem:k=>m.delete(k)};
 }
 function load({state='granted', hostname=host, pathname='/', guide, tab=storage(),
-               now=initial, crypto=webcrypto, fail=false, beforeSend}={}){
+               now=initial, crypto=webcrypto, fail=false, beforeSend,legacy=false}={}){
   const clock = {now}, local = storage(), handlers = {}, posts = [], scripts = [];
   if(state!==null)local.setItem(key,state);
   const sandbox = {
@@ -45,6 +45,7 @@ function load({state='granted', hostname=host, pathname='/', guide, tab=storage(
   sandbox.window=sandbox;
   if(beforeSend)sandbox.addEventListener('lander:measurement',()=>beforeSend(local));
   const ctx=vm.createContext(sandbox);
+  if(legacy)vm.runInContext('Object.hasOwn=undefined',ctx);
   const run=()=>source.forEach(script=>script.runInContext(ctx));
   run();
   function consent(value){
@@ -216,4 +217,10 @@ test('web: all instrumented HTML routes match the approved eligibility set',()=>
     }
   }
   assert.deepEqual({total,eligible},{total:51,eligible:21});
+});
+
+test('web: an older engine without Object.hasOwn can use reviewed routes',()=>{
+  assert.deepEqual(names(load({legacy:true})),visit);
+  assert.deepEqual(names(load({legacy:true,pathname:'/conteudos/rir-o-que-significa/',guide:'seo-03'})),visit);
+  assert.deepEqual(names(load({legacy:true,pathname:'/marcas/'})),[]);
 });

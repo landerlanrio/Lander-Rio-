@@ -1,7 +1,7 @@
 {
   "base_manifest": "manifest-v23-10.json",
   "files": {
-    "assets/measurement-v23-2.js": "7da22783c88de52146cb33033e818dcb07417d303922116e782efda64dda43bf"
+    "assets/measurement-v23-2.js": "040ea0933b74bf142026471920052d79a3d6f676fc4636a0998e5b9c83bd7ab8"
   },
   "replaces_sha256": {
     "assets/measurement-v23-2.js": "f8d3ea515281d10f674eacc8f9cec80fd63e53ff9f96a093045308a2d0b873dd"

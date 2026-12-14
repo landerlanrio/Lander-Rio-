@@ -17,8 +17,8 @@ const guideSlugs={
  'seo-15':'descanso-entre-series-hipertrofia'
 };
 const path=location.pathname,guideId=document.body.dataset.guide;
-const guidePath=Object.hasOwn(guideSlugs,guideId)?'/conteudos/'+guideSlugs[guideId]+'/':null;
-const page=Object.hasOwn(pages,path)?pages[path]:(guidePath&&path===guidePath?'guide':null),sensitive=!page,toolPage=['training','nutrition'].includes(page);let milestones=new Set(),utilityRegistrationRecorded=false;let consent=null,session=null,visited=false,events=[],preferenceTrigger=null;
+const guidePath=Object.prototype.hasOwnProperty.call(guideSlugs,guideId)?'/conteudos/'+guideSlugs[guideId]+'/':null;
+const page=Object.prototype.hasOwnProperty.call(pages,path)?pages[path]:(guidePath&&path===guidePath?'guide':null),sensitive=!page,toolPage=['training','nutrition'].includes(page);let milestones=new Set(),utilityRegistrationRecorded=false;let consent=null,session=null,visited=false,events=[],preferenceTrigger=null;
 const get=(store,k)=>{try{return window[store].getItem(k)}catch{return null}};const set=(store,k,v)=>{try{window[store].setItem(k,v)}catch{}};const remove=(store,k)=>{try{window[store].removeItem(k)}catch{}};
 const validConsent=value=>['granted','denied'].includes(value)?value:null;
 const WEB_SESSION='lr_ph_session_v1', VERSION='web-20261213';

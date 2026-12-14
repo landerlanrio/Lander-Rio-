@@ -1,0 +1,18 @@
+{
+  "version": "prumo-reconcile-20261207",
+  "base_manifest": "manifest-v23-10.json",
+  "previous_manifest": "manifest-cadernos-brand-20261207.json",
+  "verified_live_deploy": "6b161c1eb685b5a7e2ac1da1",
+  "feature_source_commit": "8bcdfd17d1ee9e2dc24812fe68971fa150598be5",
+  "files": {
+    "ferramentas/custo-da-proteina/index.html": "f00a1c4b05dd59fe4e684800c21ac865a6b3b5d680198311aa6265e3816be7aa",
+    "assets/prumo-v1.css": "42516a782da22c2548a01e88d59615b25de7f1651f2730081aaef6c2cf23b0df",
+    "assets/prumo-v1.js": "05e249e2137bcbff9734ad0e29007904a86b475ec327d783adf8e0a419d08989",
+    "ferramentas/index.html": "df8c9af26bbae9d112ce3a9a37ec8fda771163679a7d8ba35cece6861c607bf0",
+    "sitemap.xml": "de7440cb0ac2885a3adeeb128d7a31ad006ea086a1671f0d559094d045ab7ac0"
+  },
+  "replaces_sha256": {
+    "ferramentas/index.html": "85b07966aa947517fc4b40582f8e408035e534c9cf72fbc45235c767a638d4b3",
+    "sitemap.xml": "7eb7615c4ae516c2455258d1d956eff570c95c0f631949ef6cca3e135d0de931"
+  }
+}

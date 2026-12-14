@@ -24,7 +24,7 @@ def verify_manifest():
     records = dict(manifest.get('files', {}))
     manifest_files = {'manifest-v23-10.json'}
     for overlay_name in ('manifest-flagship-v25.json', 'manifest-openseo-20261112.json', 'manifest-titan-v1.json', 'manifest-digital-flagship-2026.json', 'manifest-digital-flagship-2026-rc2.json', 'manifest-digital-flagship-2026-rc3.json', 'manifest-digital-flagship-2026-rc4.json', 'manifest-digital-flagship-2026-rc5.json','manifest-digital-flagship-2026-rc6.json','manifest-digital-flagship-2026-rc6.1.json','manifest-digital-flagship-2026-rc6.2.json','manifest-digital-flagship-2026-rc6.3.json','manifest-digital-flagship-2026-rc8.json','manifest-digital-flagship-2026-rc9.json','manifest-digital-flagship-2026-rc10.json','manifest-digital-flagship-2026-rc11.json','manifest-digital-flagship-2026-rc12.json','manifest-digital-flagship-2026-rc13.json','manifest-digital-flagship-2026-rc14.json','manifest-digital-flagship-2026-rc14.1.json','manifest-digital-flagship-2026-rc14.3.json','manifest-commercial-capture-20261122.json', 'manifest-website-audit-20261203.json', 'manifest-website-release-20261203.json', 'manifest-editorial-instagram-20261204.json', 'manifest-whatsapp-cta-20261205.json',
-                         'manifest-email-20261205.json', 'manifest-redirects-20261204.json', 'manifest-landerlan-cro-20261205.json', 'manifest-indexacao-reconciliacao-20261206.json', 'manifest-home-resize-local-20261206.json', 'manifest-landerlan-tools-20261206.json'):
+                         'manifest-email-20261205.json', 'manifest-redirects-20261204.json', 'manifest-landerlan-cro-20261205.json', 'manifest-indexacao-reconciliacao-20261206.json', 'manifest-home-resize-local-20261206.json', 'manifest-landerlan-tools-20261206.json', 'manifest-cadernos-brand-20261207.json', 'manifest-prumo-reconcile-20261207.json', 'manifest-wordmark-accessible-20261207.json', 'manifest-conteudos-font-preload-20261207.json', 'manifest-reconciliacao-deploy-20261207.json', 'manifest-home-mobile-spacing-20261207.json', 'manifest-organic-authority-pilot-20261208.json', 'manifest-imc-editorial-20261208.json', 'manifest-marcas-criterios-editoriais-20261208.json', 'manifest-contato-editorial-20261208.json', 'manifest-indexacao-20261208.json', 'manifest-guardas-editoriais-20261208.json', 'manifest-home-nome-acessivel-20261208.json', 'manifest-navigation-recovery-20261208.json', 'manifest-website-remediacao-20261209.json', 'manifest-website-identidade-20261210.json'):
         overlay_path = SITE/overlay_name
         if not overlay_path.is_file():
             continue
@@ -33,6 +33,13 @@ def verify_manifest():
             fail('bad-overlay-base', overlay_name)
         records.update(overlay.get('files', {}))
         manifest_files.add(overlay_name)
+    local = SITE/'manifest-local.json'
+    if local.exists():
+        snapshot = json.loads(local.read_text())
+        if snapshot['version'] != 'lander-rio-20261214-web2':
+            fail('bad-local-version', local.name)
+        records = snapshot['files']
+        manifest_files = {local.name}
     actual = {p.relative_to(SITE).as_posix() for p in SITE.rglob('*') if p.is_file()}
     expected = set(records) | manifest_files
     for extra in sorted(actual - expected): fail('untracked', extra)
@@ -208,8 +215,28 @@ def main():
         expected_version = 'website-audit-20261203'
     if (SITE/'manifest-website-release-20261203.json').is_file():
         expected_version = 'website-release-20261203'
+    if (SITE/'manifest-website-remediacao-20261209.json').is_file():
+        expected_version = 'website-remediacao-20261209'
+    if (SITE/'manifest-website-identidade-20261210.json').is_file():
+        expected_version = 'website-identidade-20261210'
+    if (SITE/'manifest-local.json').exists():
+        expected_version = 'lander-rio-20261214-web2'
+        if release.get('manifest') != 'manifest-local.json':
+            fail('manifest-reference', 'release.json')
     if release.get('version') != expected_version:fail('unexpected-version',str(release.get('version')))
-    if html_count != (106 if (SITE/'manifest-digital-flagship-2026-rc14.3.json').is_file() else 88 if expected_version in ('digital-flagship-2026-rc10','digital-flagship-2026-rc11','digital-flagship-2026-rc12','digital-flagship-2026-rc13','digital-flagship-2026-rc14','digital-flagship-2026-rc14.1') else 87 if expected_version == 'digital-flagship-2026-rc9' else 85 if expected_version == 'digital-flagship-2026-rc8' else 84 if expected_version == 'digital-flagship-2026-rc6.3' else 81):fail('unexpected-pages',str(html_count))
+    performance_manifest = SITE/'manifest-performance-app-20261210.json'
+    if performance_manifest.is_file():
+        overlay = json.loads(performance_manifest.read_text())
+        meta = release.get('performance_app', {})
+        if (meta.get('manifest') != performance_manifest.name
+                or meta.get('version') != 'performance-app-20261210'
+                or overlay.get('version') != meta.get('version')
+                or overlay.get('source_base_commit') != meta.get('source_base_commit')
+                or 'meu-treino/index.html' not in overlay.get('files', {})):
+            fail('unexpected-performance-app', performance_manifest.name)
+    elif 'performance_app' in release:
+        fail('missing-performance-manifest', performance_manifest.name)
+    if html_count != (108 if performance_manifest.is_file() and (SITE/'manifest-prumo-reconcile-20261207.json').exists() else 107 if performance_manifest.is_file() else 106 if (SITE/'manifest-digital-flagship-2026-rc14.3.json').is_file() else 88 if expected_version in ('digital-flagship-2026-rc10','digital-flagship-2026-rc11','digital-flagship-2026-rc12','digital-flagship-2026-rc13','digital-flagship-2026-rc14','digital-flagship-2026-rc14.1') else 87 if expected_version == 'digital-flagship-2026-rc9' else 85 if expected_version == 'digital-flagship-2026-rc8' else 84 if expected_version == 'digital-flagship-2026-rc6.3' else 81):fail('unexpected-pages',str(html_count))
     print(json.dumps({'status':'PASS' if not ISSUES else 'FAIL',
          'version':release.get('version'),'manifest_verified_sha256':manifest_count,
          'html_pages':html_count,'html_local_references_checked':references,

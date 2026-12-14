@@ -1,0 +1,120 @@
+/* The app and both source planners keep independent, browser-local data. */
+.tool-switch .lr-perf-tab {
+  color: #e4c282;
+  font-weight: 650;
+}
+.lr-perf-link {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 20px 0;
+  padding: clamp(18px,3vw,26px);
+  border: 1px solid #484036;
+  border-radius: 16px;
+  color: #f6f4ee;
+  background: linear-gradient(115deg,#151517 40%,#23201a);
+  text-decoration: none;
+}
+.lr-perf-link > div:first-child {flex: 1 1 295px}
+.lr-perf-link > div > strong {
+  display: block;
+  color: #f6f4ee;
+  font-size: clamp(20px,2.3vw,26px);
+  font-weight: 620;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+}
+.lr-perf-link > div > span {
+  display: block;
+  margin-top: 7px;
+  font-weight: 400;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ccc8c0;
+}
+.lr-perf-link > :is(button,b) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 18px;
+  min-height: 50px;
+  border: 0;
+  border-radius: 10px;
+  background: #e4c282;
+  color: #101112;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+  cursor: pointer;
+}
+.lr-perf-link [role=status] {flex:1 0 100%;font-size:14px;color:#ffcfb6}
+.lr-perf-link [role=status]:empty {display:none}
+.lr-perf-link button:hover, a.lr-perf-link:hover b {background:#f2d8a5}
+.lr-perf-link:focus-visible, .lr-perf-link button:focus-visible, .tool-switch .lr-perf-tab:focus-visible {
+  outline: 3px solid #e4c282;
+  outline-offset: 3px;
+}
+.training-page .tb-day-tab[aria-pressed=true] {background:#e4c282;border-color:#e4c282;color:#101112}
+.training-page .tb-day-tab {min-height:44px;border-radius:8px}
+.training-page .tb-volume-title {color:#e4c282}
+.training-page .tb-volume-item {background:#1d1c1a;border-color:#474238;color:#f6f4ee}
+@media (max-width:720px) {
+  .tool-page .tool-switch {gap:8px;justify-content:space-between;flex-wrap:wrap;font-size:12px}
+  .tool-page .tool-switch a {min-height:48px}
+  .lr-perf-link > :is(button,b) {width:100%}
+  .lr-perf-link > div:first-child {flex-basis:100%}
+}
+@media print { .lr-perf-link {display:none!important} }
+/* Keep the source screens visually continuous with the tracker. */
+@media screen {
+  body[data-informational=true] {--lime:#e4c282}
+  body[data-informational=true] .lr-wordmark strong {font-size:clamp(21px,2.45vw,31px);letter-spacing:-.045em}
+  body[data-informational=true] .lr-wordmark strong span {color:#e4c282}
+  body[data-informational=true] .lr-wordmark small {color:#f6f4ee}
+  .lr-resource a, .training-page .tb-result__diet,
+  .training-page .tb-day-card__head span {color:#e4c282}
+  .lr-resource a:focus-visible {outline-color:#e4c282}
+  .training-page .lr-access-note {margin-top:12px}
+  .training-page .tb-day-tab:not([aria-pressed=true]),
+  .training-page .tb-session-foot span, .training-page .tb-stat,
+  .training-page .tb-saved-resume, .training-page .tb-table tbody tr:nth-child(even),
+  .nutrition-page [data-view="results"] :is(.panel,.meal-card,.metric,.shop-group),
+  .training-page .tb-result .tb-btn--secondary {
+    background:#19191a;
+    border-color:#393734;
+    color:#f6f4ee;
+    border-radius:12px;
+  }
+  .training-page .tb-day-tab:not([aria-pressed=true]) {border-radius:8px}
+  .training-page .tb-table {background:#111112}
+  .training-page .tb-table td {color:#f6f4ee}
+  .training-page .tb-table td:first-child {color:#e4c282}
+  .training-page .tb-no-time-note {background:#25211a;color:#f6f4ee;border-left-color:#e4c282}
+  .training-page .tb-table th, .training-page .tb-table td,
+  .training-page .tb-table-scroll, .training-page .tb-day-tabs {border-color:#393734}
+  .training-page .tb-table small, .training-page .tb-help {color:#ccc8c0}
+  .training-page .tb-day-card {padding-top:8px}
+  .nutrition-page .dash-hero .mini {border-color:#393734;background:#111112}
+  .nutrition-page .dash-hero .mini strong span {font-size:inherit;color:inherit;display:inline}
+}
+@media screen and (max-width:900px) {
+  .nutrition-page .dash-hero .mini-grid {grid-column:1/-1}
+}
+@media screen and (max-width:720px) {
+  .training-page .tb-day-tabs {grid-template-columns:repeat(auto-fit,minmax(56px,1fr))}
+  .training-page .tb-day-tabs:has(:nth-child(5)) {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .training-page .tb-table tbody tr {
+    border-radius:12px;
+    border-color:#393734;
+    background:#19191a;
+  }
+  .training-page .tb-table tbody td:nth-child(2),
+  .training-page .tb-table tbody td:nth-child(n+3) {color:#f6f4ee;border-color:#393734}
+  .training-page .tb-table tbody td:nth-child(2) small,
+  .training-page .tb-table td[data-label]::before {color:#ccc8c0}
+}

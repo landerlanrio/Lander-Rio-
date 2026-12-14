@@ -1,0 +1,20 @@
+{
+  "version": "reconciliacao-deploy-20261207",
+  "base_manifest": "manifest-v23-10.json",
+  "previous_manifest": "manifest-conteudos-font-preload-20261207.json",
+  "verified_live_deploy": "6b161c1eb685b5a7e2ac1da1",
+  "files": {
+    "assets/landerlan-tools.css": "8ae4d4592b4a4f3c54de88c0b94a1b6b9c6a1e95eb2efe7935bfa3e0b6dec8f8",
+    "assets/training-v21.js": "04cda7b6b708c08e03ceece57513c7e0e548aef5f7a9c76ed5da45575ed2fa6a",
+    "conteudos/alimento-cru-cozido-registro/index.html": "402e518f2e5ba2aadd5563b0781afb5fb8cea807f611b1cd2427ba0fb55e3181",
+    "conteudos/planejar-compras-refeicoes-semana/index.html": "56afd4aa66b0749d8480ca43586322a464d9a220133d4776a4238c5b207c0bd4",
+    "dieta/app-v21.js": "93bbb044f91590064046206c5bf6a1212e2a2bf7fea1ea0f0b3d563e312b280d",
+    "dieta/index.html": "8ad9edb4ac44c29365f579137ce309e8472da5891da8b86a0cce9a635b8e7fce",
+    "ferramentas/index.html": "6fcf616c89cf810e6047107a8e898bc5f117b79194b9b42d1ca6fed77877949d",
+    "manifest-landerlan-hub-20261206.json": "d341b6bc30bc91c1e70d9fd5ef4deef7fe5adf1a8c1a77709f65fce873b03bff",
+    "manifest-prumo-educacional-20261205.json": "2d8f7ce39796c37ceb3eda25b398693296455b419958330c184b5b1c56bcbb6c",
+    "manifest-prumo-reconciliacao-20261206.json": "9020812cf73e35ef07ea13f063a46f3208931b4496991eee03c60f1c7144a080",
+    "sitemap.xml": "c826c60683315e204a275081fbd5f4e74dda3040dffdeddc41acea9ccba2bfb8",
+    "treino/index.html": "8d3b28ed339587deaacfc597ed1c8cc8c01f074a2f923149edfbb9da0c2c4e4d"
+  }
+}

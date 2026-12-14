@@ -1,0 +1,9 @@
+{
+  "base_manifest": "manifest-v23-10.json",
+  "files": {
+    "marcas/index.html": "4f2791a614a6029949f5ff73ffa64e303b9b9fb0c58b4160ba91d120133a836f",
+    "marcas/cooper-pharma/index.html": "a2aa6ff14e9ea2c31c56af00c7faa20c0594ff9b04990c54acde6ac6fb466532",
+    "marcas/synedica/index.html": "ee3950ef45d7cbdde3abd221fbb130142238a2f421d04a31260f7b5ee99ec1d5",
+    "conteudos/como-verificar-procedencia-canais-oficiais/index.html": "72bb10c21a954b4a3b772b8eb0b95d2eefece3446a5d88ebd4a40ca7c9c3dbfc"
+  }
+}

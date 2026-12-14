@@ -2,7 +2,7 @@
 
 /api/nutrition/lead https://artcokrtuqppgtawuczq.supabase.co/functions/v1/nutrition-entry 200!
 /api/workout/lead https://artcokrtuqppgtawuczq.supabase.co/functions/v1/workout-entry 200!
-/api/instagram/latest https://artcokrtuqppgtawuczq.supabase.co/functions/v1/instagram-latest 200!
+/api/instagram/latest /404.html 404!
 
 /performance-lab/  /treino/  301!
 /performance-club/  /treino/  301!

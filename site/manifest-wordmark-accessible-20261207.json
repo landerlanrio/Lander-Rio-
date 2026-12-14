@@ -1,0 +1,17 @@
+{
+  "version": "wordmark-accessible-20261207",
+  "base_manifest": "manifest-v23-10.json",
+  "previous_manifest": "manifest-prumo-reconcile-20261207.json",
+  "files": {
+    "sobre/index.html": "21df3d5697ed8a52d85bba9c1dd743819deb77a679eb1664922a7f7826294f5c",
+    "treino/index.html": "222a100b9bba67b20631d69c406d99bf325d28e8a95b1c281a5716cc94c437f1",
+    "dieta/index.html": "86ae27b68bf0537a702a2fdf7046e171f01a889b0f9a35ffc95d1da169c9375e",
+    "ferramentas/index.html": "05219eac8c8a6285e6b03efbfa49c618de968537f506a6762b681cb47cb984f7"
+  },
+  "replaces_sha256": {
+    "sobre/index.html": "869eb0514203145d670bc5f5d2768a749fd4639094b62a1e53d8dbbe473487b2",
+    "treino/index.html": "2e37c83ebc75881b7ed8ea2c49487be740613d43b3d889ba52d08745df8a6bf7",
+    "dieta/index.html": "bab8fd44ab6bc8aafd72ad88da63ba593ace29eaffec77b6e51084b580776e09",
+    "ferramentas/index.html": "df8c9af26bbae9d112ce3a9a37ec8fda771163679a7d8ba35cece6861c607bf0"
+  }
+}

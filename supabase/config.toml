@@ -1,0 +1,5 @@
+project_id = "artcokrtuqppgtawuczq"
+
+[functions.commercial-capture-entry]
+verify_jwt = true
+entrypoint = "./functions/commercial-capture-entry/index.ts"

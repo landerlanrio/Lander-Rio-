@@ -1,0 +1,11 @@
+{
+  "version": "home-nome-acessivel-20261208",
+  "base_manifest": "manifest-v23-10.json",
+  "previous_manifest": "manifest-guardas-editoriais-20261208.json",
+  "replaces_sha256": {
+    "index.html": "706a87c5a7ca7db28904f3a078d7ab1f8c2af6f4955ea0b9be91a274f4e6fed7"
+  },
+  "files": {
+    "index.html": "6c34378931bf40ea265bcd7ce0b4128661d714cbd6f79229245d724d338a3dc3"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "version": "home-mobile-spacing-20261207",
+  "base_manifest": "manifest-v23-10.json",
+  "previous_manifest": "manifest-reconciliacao-deploy-20261207.json",
+  "replaces_sha256": {
+    "index.html": "b9419fe5817783d5b6577d34e67fb92c7ec68d6ea3a05296b14e65af9e3911be",
+    "assets/home/flagship-2026.css": "1b211813ced712f15f8ceab112d1251c69705c8c3e593d89b27799734a84e9ec"
+  },
+  "files": {
+    "index.html": "706a87c5a7ca7db28904f3a078d7ab1f8c2af6f4955ea0b9be91a274f4e6fed7",
+    "assets/home/flagship-2026.css": "517be465a6d551241facbffefc12789b6ab5b2be7eae99775928624b7e05ff46"
+  }
+}

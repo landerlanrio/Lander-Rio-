@@ -1,4 +1,4 @@
-import {CaptureError,readJsonBody} from './core.mjs';
+import {CaptureError,isCaptureReceipt,normalize,readJsonBody} from './core.mjs';
 import {STAGING_PROJECT_URL,STAGING_ALLOWED_ORIGIN,STAGING_CAPTURE_VERSION} from './staging-edge.mjs';
 import {PRODUCTION_PROJECT_URL,PRODUCTION_ALLOWED_ORIGINS,PRODUCTION_CAPTURE_VERSION} from './production-edge.mjs';
 const targets={
@@ -15,11 +15,19 @@ export function createEdgeBridge(config){
   if(request.method!=='POST')return response({ok:false,error:'method_not_allowed'},405);
   if(!target.origins.includes(request.headers.get('origin')))return response({ok:false,error:'origin_not_allowed'},403);
   try{
-   const body = await readJsonBody(request);
+   let body = await readJsonBody(request);
+   if(config.environment==='production'){
+    // The hosted Edge can predate strict type checks. Apply the current contract
+    // here too and forward only admitted fields. Edge computes its own digest.
+    let input;
+    try{input=JSON.parse(body);}catch{throw new CaptureError('invalid_json');}
+    const {fingerprint,...accepted}=normalize(input);
+    body=JSON.stringify(accepted);
+   }
    const result=await(config.fetchImpl||fetch)(config.endpoint,{method:'POST',headers:{origin:request.headers.get('origin'),'content-type':'application/json',apikey:config.key,Authorization:'Bearer '+config.key},body,redirect:'error',signal:AbortSignal.timeout(8000)});
    const value=await result.json();
    if(result.ok){
-    if(![200,201].includes(result.status)||value?.ok!==true||value.saved!==true||!/^LR-[A-F0-9]{32}$/.test(value.receipt||''))throw Error('invalid_ack');
+    if(![200,201].includes(result.status)||value?.ok!==true||value.saved!==true||!isCaptureReceipt(value.receipt))throw Error('invalid_ack');
     return response({ok:true,saved:true,receipt:value.receipt,duplicate:value.duplicate===true,crm_status:value.crm_status==='synced'?'synced':'pending'},result.status,{'x-lander-capture-version':target.version});
    }
    if(![400,403,409,413,415,429,503].includes(result.status)||!errors.has(value?.error))throw Error('invalid_remote_error');

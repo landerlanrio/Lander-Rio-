@@ -4,9 +4,9 @@
 const root=document.querySelector('[data-rox-root]');if(!root)return;
 const launcher=root.querySelector('[data-rox-launcher]'),panel=root.querySelector('[data-rox-dialog]'),closer=root.querySelector('[data-rox-close]'),log=root.querySelector('[data-rox-log]'),form=root.querySelector('[data-rox-form]'),input=root.querySelector('[data-rox-input]'),quick=root.querySelector('[data-rox-quick]'),handoff=root.querySelector('[data-rox-handoff]');
 const openers=[launcher,...document.querySelectorAll('[data-rox-open]')];
-const WA='5521920043538',MAX=24;let turns=0,returnTo=launcher,history=[];
+const WA='5521920043538',MAX=24;let turns=0,returnTo=launcher,history=[],context=null;
 const agent=window.LanderRoxAgentV3&&typeof window.LanderRoxAgentV3.agentTurnV3==='function'?window.LanderRoxAgentV3.agentTurnV3:null;
-const clean=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const clean=x=>String(x||'').normalize('NFKD').replace(/[\u200b-\u200f\ufeff]/g,'').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 function classify(value){const x=clean(value);
 if(/\b(ozempic|mounjaro|wegovy|semaglutid[ae]|tirzena|tirzec|lipoless|retagen|hcg|ghk.?cu|nandrolona|oxandrolona|peptideos?)\b/.test(x))return 'medical';
 if(/(\b\d+\s*(mg|ml|ui)\b|dose|dosagem|posologia|anabol|esteroid|hormon|insulin|tirzepat|retatrut|testosterona|medicamento)/.test(x))return 'medical';
@@ -35,43 +35,52 @@ commerce:'Preço, estoque, condições, pagamento, prazo e envio exigem confirma
 training:'Você pode começar pela ferramenta gratuita de treino em /treino/. Ela organiza uma ficha educativa conforme dados informados, sem substituir orientação profissional.',
 diet:'A ferramenta de dieta está em /dieta/: estimativas de energia, refeições e organização alimentar. É educativa e não constitui prescrição individual.',
 recovery:'Explore nossos guias sobre treino, descanso e organização da rotina. São conteúdos educativos; dificuldades persistentes para dormir precisam de avaliação profissional.',
-science:'Nossos guias ficam em /conteudos/ e a enciclopédia informativa em /enciclopedia/. Eles não substituem avaliação profissional.',
+science:'Consulte os guias para tirar dúvidas sobre a rotina de treino. Na Enciclopédia, veja referências e limites das pesquisas. A leitura não substitui avaliação profissional.',
 privacy:'Este ROX de demonstração não transmite nem armazena o texto digitado. Confira os termos em /privacidade para conhecer as práticas gerais do site.',
-aboutrox:'Sou a demonstração offline do ROX, guia digital da LANDERLAN RIO. Respondo dúvidas básicas e indico caminhos. O agente de IA conectado ainda não está ativo nesta versão.',
+aboutrox:'Sou o ROX, guia da LANDERLAN RIO. Nesta versão, respondo com textos predefinidos e indico páginas do site.',
 brand:'LANDERLAN RIO — PERFORMANCE CULTURE reúne conteúdo sobre musculação e ciência da performance, ferramentas gratuitas e atendimento por caminhos separados.',
 hello:'Olá! Sou o ROX. Quer saber sobre treino, dieta, ciência, varejo, revenda ou atendimento?',
 thanks:'À disposição. Quer explorar alguma ferramenta ou falar com nossa equipe?',
-unknown:'Não tenho uma resposta verificada para isso nesta demonstração. Posso ajudar com treino, dieta, conteúdos, varejo, revenda e atendimento humano.'};
+unknown:'Posso indicar uma ferramenta, uma leitura ou o contato da equipe. Qual você prefere?'};
 function append(text,who){const el=document.createElement('div');el.className='v25-rox-msg';el.dataset.who=who;el.textContent=text;log.appendChild(el);log.scrollTop=log.scrollHeight;return el;}
 // Trusted internal destinations only; user input is always rendered as plain text.
-function appendActions(message,kind,mode){
+function appendActions(message,kind,mode,destination){
  if(mode==='clinical'||kind==='medical')return;
- const routes={training:[['Abrir ferramenta de treino','/treino/']],diet:[['Abrir ferramenta de dieta','/dieta/']],science:[['Explorar conteúdos','/conteudos/']],recovery:[['Explorar conteúdos de treino e recuperação','/conteudos/']],privacy:[['Ver política de privacidade','/privacidade']],brand:[['Conhecer a LANDERLAN RIO','/sobre/']]};
- const links=routes[mode==='privacy'?'privacy':kind];if(!links)return;
+ const routes={training:[['Abrir ferramenta de treino','/treino/']],diet:[['Abrir ferramenta de dieta','/dieta/']],science:[['Abrir a Enciclopédia','/enciclopedia/'],['Ler os guias','/conteudos/']],recovery:[['Explorar conteúdos de treino e recuperação','/conteudos/']],privacy:[['Ver política de privacidade','/privacidade']],brand:[['Conhecer a LANDERLAN RIO','/sobre/']]};
+ const allowed=new Map([
+  ['/meu-treino/#movimentos','Ver exercícios em 3D'],['/meu-treino/','Abrir Minha Performance'],
+  ['/ferramentas/custo-da-proteina/','Comparar o custo da proteína'],['/ferramentas/','Ver ferramentas'],
+  ['/treino/','Montar minha ficha'],['/dieta/','Planejar refeições'],
+  ['/conteudos/planejar-compras-refeicoes-semana/','Organizar compras'],
+  ['/conteudos/','Ler guias'],['/autenticidade/','Conferir procedência'],['/privacidade','Ler a política de privacidade']
+ ]);
+ const links=mode==='privacy'?routes.privacy:mode==='offline'&&allowed.has(destination)?[[allowed.get(destination),destination]]:routes[kind];
+ if(!links)return;
  const nav=document.createElement('nav');nav.className='lr-rox-actions';nav.setAttribute('aria-label','Caminhos sugeridos');
  links.forEach(([label,href])=>{const link=document.createElement('a');link.textContent=label;link.href=href;nav.appendChild(link)});message.appendChild(nav);log.scrollTop=log.scrollHeight;
 }
 function setHandoff(kind){const category={human:'atendimento humano',wholesale:'atacado e revenda',retail:'atendimento individual',partners:'parcerias',commerce:'informações comerciais'}[kind];if(!category)return;handoff.hidden=false;handoff.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá! Vim pelo ROX no site da LANDERLAN RIO e gostaria de orientação sobre '+category+'.');handoff.dataset.profile=kind==='wholesale'?'atacado':kind==='retail'?'varejo':'geral';}
-async function ask(raw){
+function ask(raw){
  if(turns>=MAX)return;
  const value=String(raw||'').trim().slice(0,240);
- if(!value)return;
- append(value,'user');
+ if(!value){input.setCustomValidity('Escreva sua pergunta ou escolha um assunto.');input.reportValidity();return}
  const kind=classify(value);
  let decision=null;
- if(agent){try{decision=agent({message:value,history:history.slice(-4)});}catch(_err){decision=null;}}
- const transport=window.LanderRoxTransport;
- if(decision?.mode==='unknown'&&transport?.enabled===true&&typeof transport.ask==='function'){
-   const submit=form.querySelector('button[type="submit"]');input.disabled=true;submit.disabled=true;
-   try{const remote=await transport.ask(value,history.slice(-4));if(remote&&typeof remote.reply==='string')decision=remote;}
-   catch(_err){}finally{input.disabled=false;submit.disabled=false;}
+ if(agent){try{decision=agent({message:value,history:history.slice(-4),context});}catch(_err){decision=null;}}
+ // Even if the engine failed to load, never put private values in a draft or the log.
+ if(!decision&&/(?:\d[.\s()+-]*){10,}|[\w.+-]+@[\w.-]+\.[a-z]{2,}|\b(?:cpf|cnpj|pix|senha|cvv)\b.{0,18}\d/i.test(clean(value))){
+   decision={mode:'privacy',reply:'Para sua segurança, não envie CPF, telefone, e-mail ou outros dados pessoais.'};
  }
+ if(kind==='medical'&&decision?.mode!=='privacy')decision={mode:'clinical'};
+ const sensitive=decision?.mode==='clinical'||decision?.mode==='privacy';
+ append(sensitive?'[Pergunta protegida]':value,'user');
+ context=decision?.mode==='offline'?(decision.intentId||null):null;
  const reply=decision?.mode==='clinical'?answers.medical:
    (decision?.mode==='unknown' && ['hello','thanks','science','recovery','privacy'].includes(kind))?answers[kind]:
    (typeof decision?.reply==='string'&&decision.reply?decision.reply:answers[kind]);
- const message=append(reply,'rox');appendActions(message,kind,decision?.mode);
+ const message=append(reply,'rox');appendActions(message,kind,decision?.mode,decision?.link);
  handoff.hidden=true;handoff.href='';handoff.dataset.profile='geral';
- if(decision?.mode==='handoff'){
+ if(kind!=='medical'&&decision?.mode==='handoff'){
    const wa=decision.integrations?.whatsapp;
    if(wa?.method==='manual_draft'&&wa.sent===false&&wa.conversation_confirmed===false&&typeof wa.message==='string'&&wa.message.length<400){
      handoff.href='https://wa.me/'+WA+'?text='+encodeURIComponent(wa.message);
@@ -81,24 +90,47 @@ async function ask(raw){
  }else if(!decision && kind!=='medical'&&kind!=='privacy')setHandoff(kind);
  else if(decision?.mode==='unknown'&&kind==='human')setHandoff('human');
  // Only allowlisted segment intent is kept in ephemeral memory, never raw transcript.
- if(decision?.mode==='handoff'){
+ if(kind!=='medical'&&decision?.mode==='handoff'){
    const q=decision.qualification;
    const topic=['pedido','parceria','catalogo','condicoes','estoque','humano'].includes(q?.topic_id)?q.topic_id:'';
    const segment=['atacado','varejo'].includes(q?.segment)?q.segment:'';
    const amount=Number.isInteger(q?.quantity)&&q.quantity>0&&q.quantity<=999?q.quantity+' unidades':'';
    history=[{role:'user',content:[segment,topic,amount].filter(Boolean).join(' ')}];
- }else if(decision?.mode==='privacy'||decision?.mode==='clinical')history=[];
+ }else if(sensitive||context)history=[];
  window.LanderMeasurement?.push('rox_response',{placement:'rox',mode:decision?.mode||'offline'});
  turns++;
  if(turns>=MAX){
    input.disabled=true;form.querySelector('button[type="submit"]').disabled=true;
    quick.querySelectorAll('button').forEach(b=>{b.disabled=true});
-   append('Limite de demonstração atingido. Recarregue a página ou fale com a equipe pelo canal oficial.','rox');
+   append('Você chegou ao limite desta conversa. Use a opção Limpar para recomeçar.','rox');
  }
+}
+// Keep the reset available even when the 24-turn cap disables quick replies.
+const heading=panel.querySelector('.v25-rox-head');
+if(heading){
+ const initial=Array.from(log.children);
+ const reset=document.createElement('button');
+ reset.type='button';reset.textContent='Limpar';reset.dataset.roxClear='';
+ reset.setAttribute('aria-label','Limpar conversa do ROX');
+ const actions=document.createElement('div');actions.className='v25-rox-quick';
+ actions.appendChild(reset);heading.insertBefore(actions,closer);
+ const team=quick.querySelector('button[data-question*="humano"]');
+ if(team)team.textContent='Falar com a equipe';
+ const note=panel.querySelector('.v25-rox-note');
+ if(note&&agent)note.textContent='Sou um assistente virtual. Uso regras e um classificador local. Não envie dados pessoais ou de saúde. Você decide se envia o rascunho no WhatsApp.';
+ reset.addEventListener('click',()=>{
+   turns=0;history=[];context=null;
+   input.value='';input.setCustomValidity('');input.disabled=false;
+   form.querySelector('button[type="submit"]').disabled=false;
+   quick.querySelectorAll('button').forEach(b=>{b.disabled=false});
+   handoff.hidden=true;handoff.removeAttribute('href');handoff.dataset.profile='geral';
+   log.replaceChildren(...initial);log.scrollTop=0;
+   input.focus({preventScroll:true});
+ });
 }
 function setOpen(open){if(open){returnTo=document.activeElement||launcher;}panel.hidden=!open;for(const opener of openers)opener.setAttribute('aria-expanded',String(open));root.dataset.open=String(open);if(open){input.focus({preventScroll:true});window.LanderMeasurement?.push('rox_opened',{placement:'rox'});}else if(returnTo&&typeof returnTo.focus==='function')returnTo.focus({preventScroll:true});}
 launcher.addEventListener('click',()=>setOpen(panel.hidden));closer.addEventListener('click',()=>setOpen(false));root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();setOpen(false)}});
-form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);input.value='';if(!input.disabled)input.focus()});quick.addEventListener('click',e=>{const b=e.target.closest('button[data-question]');if(!b||b.disabled)return;ask(b.dataset.question)});
+input.addEventListener('input',()=>input.setCustomValidity(''));form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);input.value='';if(!input.disabled)input.focus()});quick.addEventListener('click',e=>{const b=e.target.closest('button[data-question]');if(!b||b.disabled)return;ask(b.dataset.question)});
 const hero=document.querySelector('.v26-hero')||document.querySelector('.v25-hero');if(hero&&'IntersectionObserver'in window){new IntersectionObserver(([e])=>{root.dataset.pastHero=String(!e.isIntersecting&&e.boundingClientRect.bottom<0)}, {threshold:0}).observe(hero);}else root.dataset.pastHero='true';
 window.LanderRoxDemo={isDemo:true,classify,agentConnected:Boolean(agent)};
 })();

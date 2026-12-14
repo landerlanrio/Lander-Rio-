@@ -1,0 +1,6 @@
+#dosagens.lr-published{scroll-margin-top:90px}
+#dosagens .lr-context,#dosagens .lr-safety{padding:1.05em 1.15em;border-left:3px solid #c09c56;background:#191814;color:#f6f3e9;line-height:1.65;overflow-wrap:anywhere}
+#dosagens .lr-context strong,#dosagens .lr-safety strong{color:#eed097}
+#dosagens .lr-study,#dosagens .lr-risk{display:inline-flex;min-height:44px;align-items:center;color:inherit;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px;overflow-wrap:anywhere;line-height:1.55}
+#conteudo .ed-jump{display:flex;flex-wrap:wrap;gap:8px}
+#conteudo .ed-jump a{min-height:44px;display:inline-flex;align-items:center}

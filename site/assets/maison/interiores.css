@@ -1,0 +1,10 @@
+/* Edição Origem • leitura e ferramentas */
+html body:not(.flagship-2026) main :is(.document-head,.entrytitle,.ba-universe-hero,.ba-article-head,.ba-intro,.hub-intro,.tb-hero__copy,.diet-intro,.hero-copy-lr,.book-hero,.intro,.wrap) h1,html body main h1#main-title{font:400 clamp(48px,5.85vw,91px)/1.01 var(--rio-title)!important;text-transform:none!important;letter-spacing:-.043em!important;text-wrap:balance;overflow-wrap:anywhere}
+html body:not(.flagship-2026) main :is(.document-head,.entrytitle,.ba-universe-hero,.ba-article-head,.ba-intro,.hub-intro,.tb-hero__copy,.diet-intro,.hero-copy-lr,.book-hero,.intro,.wrap) h1 em,html body main h1#main-title em{font:inherit!important;font-style:italic!important;letter-spacing:inherit!important}
+html body main :is(.ba-universe-hero,.ba-article-head,.ba-intro) h1 em{color:var(--rio-gold)}
+html body main :is(.document-head,.ba-article-head,.entrytitle,.ba-intro,.hub-intro,.diet-intro,.hero-copy-lr) p{font-family:var(--rio-text);text-wrap:pretty}
+html body footer .lr-wordmark strong{font:760 clamp(24px,2.5vw,44px)/1.1 var(--rio-text);letter-spacing:-.035em}
+@media(max-width:760px){
+html body:not(.flagship-2026) main :is(.document-head,.entrytitle,.ba-universe-hero,.ba-article-head,.ba-intro,.hub-intro,.tb-hero__copy,.diet-intro,.hero-copy-lr,.book-hero,.intro,.wrap) h1,html body main h1#main-title{font-size:clamp(35px,11vw,60px)!important;line-height:1.04!important}
+html body.brand-archive main .ba-universe-hero h1{font-size:clamp(49px,15vw,78px)!important}
+}

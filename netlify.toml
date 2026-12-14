@@ -7,3 +7,7 @@
 # Production deploys must remain disabled until explicit approval.
 # This file does NOT connect the repository to Netlify.
 # The historic site/netlify.toml is preserved byte-for-byte from the archive.
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

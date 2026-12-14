@@ -1,0 +1,8 @@
+{
+  "base_manifest": "manifest-v23-10.json",
+  "files": {
+    "sitemap.xml": "75b5ab534e24b3156bb1fa7ecae5a899de5671a3bbc7ebc3c0dff87973b52838",
+    "conteudos/diario-de-treino-como-registrar/index.html": "2612a69375a08f38e8d60cdf292d08ef9c32badd520236e5eaa28a316de13de2",
+    "conteudos/peptideos-o-que-sao/index.html": "6f9e31b4d4476eee8999094b26fc76e0ddc696f326d7743076fa0c43e1ceaf53"
+  }
+}

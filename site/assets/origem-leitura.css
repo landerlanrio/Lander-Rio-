@@ -1,0 +1,16 @@
+main .r4-resposta{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr);gap:clamp(28px,5vw,85px);padding:clamp(32px,4vw,65px) 0;border-bottom:1px solid #ffffff35;scroll-margin:12px;color:#ece9e1}
+main .r4-resposta h2,main .r4-planilha h2{font:400 clamp(33px,3.6vw,54px)/1.08 var(--rio-title);letter-spacing:-.035em;text-transform:none;margin:0;color:#f3eee3;text-wrap:balance}
+main .r4-resposta p,main .r4-planilha p{font:430 17px/1.6 var(--rio-text);color:#dad7d0;margin:0;max-width:70ch;text-wrap:pretty}
+main .r4-resposta p+p{margin-top:14px}
+main .r4-resposta a,#ferramentas .lfx-tools-footnote a{color:#edca87;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a89264;overflow-wrap:anywhere}
+main .r4-planilha{padding:clamp(22px,3vw,36px);margin:16px 0 38px;border:1px solid #c9ae7d75;background:#151513;border-radius:5px;color:#f7f3ea}
+main .r4-planilha .r4-selo{color:#e2c289;letter-spacing:.15em;font:630 12px/1.4 var(--rio-text);text-transform:uppercase}
+main .r4-planilha h2{margin:14px 0 19px;max-width:24ch}
+main .r4-planilha>a,main .r4-planilha button{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;min-height:48px;padding:11px 18px;background:#e4c68e;color:#191710;border-radius:4px;margin:19px 0 12px;border:none;font:630 16px/1.32 var(--rio-text);text-decoration:none}
+main .r4-planilha .r4-recado,main .r4-planilha details p,main .r4-planilha details label{font:440 14px/1.5 var(--rio-text);color:#d4d0c5}
+main .r4-planilha details{margin-top:22px;padding-top:9px;border-top:1px solid #ffffff38}
+main .r4-planilha details summary{min-height:44px;cursor:pointer;color:#ead3a8;font:560 15px/1.4 var(--rio-text);padding:12px 0}
+main .r4-planilha details label{display:block;margin:12px 0 6px}
+main .r4-planilha input{padding:10px;width:100%;max-width:100%;min-width:0;background:#191918;border:1px solid #ffffff40;color:#fbf9f1;font:450 16px/1.4 var(--rio-text)}
+main .r4-planilha [hidden]{display:none!important}
+@media(max-width:740px){main .r4-resposta{display:block}main .r4-resposta h2{margin-bottom:18px}main .r4-resposta p,main .r4-planilha p{font-size:16px}main .r4-planilha>a{display:flex;gap:10px}}

@@ -49,6 +49,11 @@ async function run() {
       await page.locator('#site-query').fill(q);
       await page.locator('.search-links a[href="'+target+'"]:visible').first().waitFor();
     }
+    for (const name of ['treino','dieta','marcas','atacado','varejo','ferramentas','enciclopedia','contato']) {
+      await page.locator('#site-query').fill(name);
+      const top = page.locator('.search-links a:visible').first();
+      assert.equal(await top.getAttribute('href'), '/' + name + '/');
+    }
     await page.keyboard.press('Escape');
     await page.locator('[data-foto="1"]').click();
     assert.equal(await page.locator('.origem-cenas').getAttribute('data-view'),'1');

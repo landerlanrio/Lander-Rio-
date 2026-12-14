@@ -31,18 +31,23 @@
   ['/contato/','ajuda atendimento suporte telefone zap whats whatsapp equipe'],
   ['/ferramentas/custo-da-proteina/','prumo custo proteina precos comparar compras']
  ]);
+ // A single section name should lead to its hub before related readings.
+ const shortcuts=new Map([['treino','/treino/'],['dieta','/dieta/'],['marcas','/marcas/'],
+  ['atacado','/atacado/'],['varejo','/varejo/'],['ferramentas','/ferramentas/'],
+  ['enciclopedia','/enciclopedia/'],['contato','/contato/']]);
  const group=url=>/^\/(meu-treino|ferramentas|treino|dieta)\//.test(url)?'ferramentas':
     /^\/(enciclopedia|conteudos)\//.test(url)?'leituras':url.startsWith('/marcas/')?'marcas':'ajuda';
  const typos={terino:'treino',trieno:'treino',atacdo:'atacado',dietaa:'dieta',wpp:'whatsapp',whatsap:'whatsapp',prummo:'prumo'};
  function filterSearch(){
   const words=normalize(query.value).split(/[^a-z0-9]+/).filter(Boolean).map(w=>Object.hasOwn(typos,w)?typos[w]:w);
+  const destination=words.length===1?shortcuts.get(words[0]):null;
   const matches=[];
   for(const link of results.querySelectorAll('a')){
    const href=link.getAttribute('href'),title=normalize(link.textContent);
    const keys=normalize((aliases.get(href)||'')+' '+(link.dataset.search||''));
    const show=scope==='todos'?(words.length||!link.hasAttribute('data-deep')):group(href)===scope;
    link.hidden=!show||!words.every(w=>title.includes(w)||keys.includes(w));
-   if(!link.hidden)matches.push({link,rank:words.reduce((n,w)=>n+(title.startsWith(w)?8:title.includes(w)?4:0),link.hasAttribute('data-deep')?0:1)});
+   if(!link.hidden)matches.push({link,rank:(href===destination?10:0)+words.reduce((n,w)=>n+(title.startsWith(w)?8:title.includes(w)?4:0),link.hasAttribute('data-deep')?0:1)});
   }
   matches.sort((a,b)=>b.rank-a.rank||Number(a.link.dataset.lrOrder)-Number(b.link.dataset.lrOrder));
   for(const item of matches)results.append(item.link);

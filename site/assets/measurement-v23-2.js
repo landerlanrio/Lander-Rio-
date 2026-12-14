@@ -1,15 +1,32 @@
 window.LR_PUBLIC_ANALYTICS_TOKEN='phc_w67bCNxbz4BhPM23ZKmkHQbxzCYL5kiqTUTbhX2Eq3Du';
 /* Minimal, consent-based event transport. No autocapture, session replay or advertising. */
 (()=>{'use strict';
+// A second inclusion must not repeat the initial visit or install a second listener.
+if(window.LanderMeasurement)return;
 const productionHost='landerrio.com.br';
 const KEY='lr_measurement_consent_v20',SID='lr_measurement_session_v20',ATTR='lr_attribution_v20';
 const allowed=new Set(['site_visit','cta_interaction','profile_selected','whatsapp_open_click','utility_started','utility_result_displayed','utility_registration_confirmed','commercial_request_saved','guide_share','rox_opened','rox_response','web_vital','hero_view','wholesale_selected','retail_selected','brand_interaction']);
 const pages={'/':'home','/atacado/':'wholesale','/varejo/':'retail','/contato/':'contact','/business-desk/':'business','/entregas/':'delivery','/perguntas-frequentes/':'faq','/sobre/':'about'};
 Object.assign(pages,{'/ferramentas/':'tools','/treino/':'training','/dieta/':'nutrition','/conteudos/':'content'});
-const path=location.pathname,guideId=document.body.dataset.guide;const page=pages[path]||(/^seo-[0-9]{2}$/.test(guideId||'')?'guide':null),sensitive=!page,toolPage=['training','nutrition'].includes(page);let milestones=new Set(),utilityRegistrationRecorded=false;let consent=null,session=null,visited=false,events=[],preferenceTrigger=null;
+// Only reviewed public paths can appear on a native pageview. Never use location.href.
+const guideSlugs={
+ 'seo-01':'como-organizar-semana-treino','seo-02':'diario-de-treino-como-registrar',
+ 'seo-03':'rir-o-que-significa','seo-04':'academia-lotada-organizar-treino',
+ 'seo-05':'planejar-compras-refeicoes-semana','seo-06':'alimento-cru-cozido-registro',
+ 'seo-07':'como-ler-ficha-treino','seo-08':'acompanhar-progresso-treino',
+ 'seo-15':'descanso-entre-series-hipertrofia'
+};
+const path=location.pathname,guideId=document.body.dataset.guide;
+const guidePath=Object.prototype.hasOwnProperty.call(guideSlugs,guideId)?'/conteudos/'+guideSlugs[guideId]+'/':null;
+const page=Object.prototype.hasOwnProperty.call(pages,path)?pages[path]:(guidePath&&path===guidePath?'guide':null),sensitive=!page,toolPage=['training','nutrition'].includes(page);let milestones=new Set(),utilityRegistrationRecorded=false;let consent=null,session=null,visited=false,events=[],preferenceTrigger=null;
 const get=(store,k)=>{try{return window[store].getItem(k)}catch{return null}};const set=(store,k,v)=>{try{window[store].setItem(k,v)}catch{}};const remove=(store,k)=>{try{window[store].removeItem(k)}catch{}};
 const validConsent=value=>['granted','denied'].includes(value)?value:null;
+const WEB_SESSION='lr_ph_session_v1', VERSION='web-20261213';
+const IDLE=30*60*1000, MAX_AGE=24*60*60*1000;
+let webSession=null;
 function clearMeasurementSession(){
+ webSession=null;
+ remove('sessionStorage',WEB_SESSION);
  session=null;
  remove('sessionStorage',SID);
  remove('sessionStorage',ATTR);
@@ -19,6 +36,58 @@ consent=validConsent(get('localStorage',KEY));
 if(consent!=='granted')clearMeasurementSession();
 const hasConsent=()=>consent==='granted'&&get('localStorage',KEY)==='granted';
 function identity(){if(!session){session=get('sessionStorage',SID);if(!session){session=crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);set('sessionStorage',SID,session);}}return session;}
+// A tab ID is not a PostHog session. Encode the session start (Unix ms) in a UUIDv7.
+function newSessionId(now){
+ const bytes=crypto.getRandomValues(new Uint8Array(16));
+ for(let i=5;i>=0;i--){bytes[i]=now%256;now=Math.floor(now/256);}
+ bytes[6]=(bytes[6]&15)|0x70;
+ bytes[8]=(bytes[8]&63)|0x80;
+ const hex=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+ return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
+}
+function sessionId(now){
+ // Re-read on every event so a restored document follows the active tab session.
+ const stored=get('sessionStorage',WEB_SESSION);
+ let state=webSession;
+ if(stored!==null){
+  try{state=JSON.parse(stored);}catch{state=null;}
+ }
+ const valid=typeof state?.id==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-7[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(state.id);
+ const start=valid?parseInt(state.id.slice(0,13).replace('-',''),16):NaN;
+ const active=valid&&Number.isSafeInteger(state.last)&&start<=state.last&&state.last<=now&&
+  now-state.last<IDLE&&now-start<MAX_AGE;
+ const id=active?state.id:newSessionId(now);
+ webSession={id,last:now};
+ set('sessionStorage',WEB_SESSION,JSON.stringify(webSession));
+ return id;
+}
+function send(payload){
+ if(!hasConsent()||sensitive||location.hostname!==productionHost||!payload.api_key)return;
+ try{
+  fetch('https://us.i.posthog.com/i/v0/e/',{
+   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),
+   credentials:'omit',referrerPolicy:'no-referrer',keepalive:true
+  }).catch(()=>{});
+ }catch{}
+}
+function transport(payload){
+ if(location.hostname!==productionHost||!payload.api_key||!hasConsent()||sensitive)return;
+ const now=Date.now();
+ let sid;
+ try{sid=sessionId(now);}catch{} // Retain the legacy event if secure randomness is unavailable.
+ const context={$host:productionHost,measurement_version:VERSION};
+ if(sid)context.$session_id=sid;
+ payload.timestamp=new Date(now).toISOString();
+ Object.assign(payload.properties,context);
+ send(payload);
+ // Native views are transport-only: the GA4 bridge sees only the legacy site_visit.
+ if(payload.event!=='site_visit'||!sid)return;
+ send({api_key:payload.api_key,event:'$pageview',timestamp:payload.timestamp,properties:{
+  ...context,distinct_id:payload.properties.distinct_id,$process_person_profile:false,
+  $geoip_disable:true,$ip:null,$pathname:path,$current_url:'https://'+productionHost+path,
+  page,release:payload.properties.release
+ }});
+}
 function attribution(){
  if(get('localStorage',KEY)!=='granted'){remove('sessionStorage',ATTR);return {}}
  const q=new URLSearchParams(location.search),fields=['source','medium','campaign','content'];let raw={};
@@ -34,6 +103,10 @@ function attribution(){
  set('sessionStorage',ATTR,JSON.stringify(a));return a;
 }
 function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))return false;
+ if(event==='site_visit'){
+  if(visited)return false;
+  visited=true;
+ }
  if(event==='commercial_request_saved'&&p.backend_confirmed!==true)return false;
  if(event==='utility_registration_confirmed'&&(!toolPage||p.backend_confirmed!==true||utilityRegistrationRecorded))return false;
  if(event==='web_vital'&&(!['LCP','CLS','INP'].includes(p.metric)||!Number.isFinite(p.value)||p.value<0||p.value>600000||!['good','needs-improvement','poor'].includes(p.rating)))return false;
@@ -46,14 +119,11 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
  // Keep a document-local boolean only; revocation clears stored data but must not replay this receipt.
  if(event==='utility_registration_confirmed')utilityRegistrationRecorded=true;
  events.push({event,...data});if(events.length>100)events.shift();window.dispatchEvent(new CustomEvent('lander:measurement',{detail:{event,...data}}));
- if(location.hostname===productionHost&&payload.api_key){
-  payload.properties.$host=productionHost;
-  try{fetch('https://us.i.posthog.com/i/v0/e/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});}catch{}
- }
+ transport(payload);
  return true;}
 function getContactReference(){if(!hasConsent()||sensitive||toolPage)return null;return 'LR-'+identity().replace(/[^a-z0-9]/gi,'').slice(0,12).toUpperCase();}
-function visit(){if(!visited&&hasConsent()&&!sensitive){visited=true;push('site_visit')}}
-function applyConsent(value){consent=validConsent(value);document.querySelector('#lr-privacy')?.remove();if(consent!=='granted'){clearMeasurementSession();events=[];visited=false;milestones.clear();}else visit();window.dispatchEvent(new CustomEvent('lander:consent',{detail:{consent}}));}
+function visit(){if(!visited&&hasConsent()&&!sensitive){push('site_visit')}}
+function applyConsent(value){consent=validConsent(value);document.querySelector('#lr-privacy')?.remove();if(consent!=='granted'){clearMeasurementSession();events=[];milestones.clear();}else visit();window.dispatchEvent(new CustomEvent('lander:consent',{detail:{consent}}));}
 function choose(value){const focusedInBanner=document.querySelector('#lr-privacy')?.contains(document.activeElement);set('localStorage',KEY,value);applyConsent(value);if(focusedInBanner){const target=preferenceTrigger?.isConnected?preferenceTrigger:document.querySelector('[data-privacy-open]');target?.focus({preventScroll:true});}preferenceTrigger=null;}
 window.addEventListener('storage',event=>{if(event.key===KEY||event.key===null){applyConsent(get('localStorage',KEY));if(!consent&&!sensitive)show();}});
 function show(){if(document.querySelector('#lr-privacy'))return;const box=document.createElement('aside');box.id='lr-privacy';box.className='privacy-bar';box.setAttribute('aria-label','Preferências de privacidade');box.innerHTML='<div class="wrap privacy-inner"><p><strong>Você escolhe a medição.</strong> Podemos medir visitas, cliques e desempenho para melhorar o site? Não enviamos os dados dos formulários ao analytics. <a href="/privacidade">Saiba mais</a>.</p><div class="privacy-actions"><button type="button" data-choice="denied">Somente necessário</button><button type="button" data-choice="granted">Permitir medição</button></div></div>';

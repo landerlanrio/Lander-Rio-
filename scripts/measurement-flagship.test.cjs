@@ -5,7 +5,7 @@ function harness(consent='granted',hostname='localhost',pathname='/'){
  const storage=m=>({getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)});
  const window={localStorage:storage(local),sessionStorage:storage(session),addEventListener:(n,fn)=>handlers[n]=fn,dispatchEvent:()=>{}};
  const document={body:{dataset:{}},querySelector:()=>null,addEventListener:()=>{}};
- vm.runInNewContext(code,{window,document,location:{hostname,pathname,search:''},URLSearchParams,crypto:{randomUUID:()=> '12345678-abcd-1234-1234-123456789012'},CustomEvent:class{constructor(name,options){this.type=name;this.detail=options.detail}},fetch:(...a)=>{sent.push(a);return Promise.resolve()},Set,Date,Math});
+ vm.runInNewContext(code,{window,document,location:{hostname,pathname,search:''},URLSearchParams,crypto:{getRandomValues:bytes=>bytes.fill(42),randomUUID:()=> '12345678-abcd-1234-1234-123456789012'},CustomEvent:class{constructor(name,options){this.type=name;this.detail=options.detail}},fetch:(...a)=>{sent.push(a);return Promise.resolve()},Set,Date,Math});
  return {api:window.LanderMeasurement,sent,revoke:()=>{local.set('lr_measurement_consent_v20','denied');handlers.storage({key:'lr_measurement_consent_v20'})}};
 }
 test('denied consent blocks all new events and network writes',()=>{const h=harness('denied','landerrio.com.br');for(const e of ['hero_view','wholesale_selected','retail_selected','brand_interaction'])assert.equal(h.api.push(e),false);assert.equal(h.api.getSnapshot().length,0);assert.equal(h.sent.length,0)});
@@ -31,7 +31,7 @@ test('commercial saved event needs backend confirmation and strips contact field
  for(const denied of [harness('denied','landerrio.com.br','/varejo/'),harness('granted','landerrio.com.br','/marcas/life-peptideos/')])assert.equal(denied.api.push('commercial_request_saved',{backend_confirmed:true}),false);
 });
 
-test('production transport stamps the canonical host without disclosing the page URL', () => {
+test('only a native pageview receives a clean URL built from an approved route', () => {
  const host = 'landerrio.com.br';
  const {api, sent, revoke} = harness('granted', host, '/varejo/');
  api.push('commercial_request_saved', {
@@ -40,17 +40,23 @@ test('production transport stamps the canonical host without disclosing the page
   $current_url: 'https://test.invalid/customer?name=nonpublic',
   $referrer: 'https://test.invalid/referrer'
  });
- assert.deepEqual(sent.map(([, options]) => JSON.parse(options.body).event), ['site_visit', 'commercial_request_saved']);
+ assert.deepEqual(sent.map(([, options]) => JSON.parse(options.body).event), ['site_visit', '$pageview', 'commercial_request_saved']);
  for (const [, options] of sent) {
-  const {properties} = JSON.parse(options.body);
+  const {event,properties} = JSON.parse(options.body);
   assert.equal(properties.$host, host);
-  assert.equal(Object.hasOwn(properties, '$current_url'), false);
+  if(event==='$pageview'){
+   assert.equal(properties.$current_url,'https://landerrio.com.br/varejo/');
+   assert.equal(properties.$pathname,'/varejo/');
+  }else{
+   assert.equal(Object.hasOwn(properties, '$current_url'), false);
+   assert.equal(Object.hasOwn(properties, '$pathname'), false);
+  }
   assert.equal(Object.hasOwn(properties, '$referrer'), false);
   assert.equal(options.referrerPolicy, 'no-referrer');
  }
  revoke();
  assert.equal(api.push('site_visit'), false);
- assert.equal(sent.length, 2);
+ assert.equal(sent.length, 3);
 });
 
 test('preview and lookalike hosts never send events or claim production origin', () => {

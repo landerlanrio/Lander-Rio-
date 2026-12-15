@@ -2,6 +2,7 @@
 (()=>{'use strict';
  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
  const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const terms=value=>normalize(value).split(/[^a-z0-9]+/).filter(Boolean);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const lowPower=navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<4);
  if(lowPower)document.documentElement.classList.add('low-motion');
@@ -11,6 +12,9 @@
  const results=dialog?.querySelector('.search-links');
  const filters=dialog?.querySelector('.lr-filtros');
  const aliases=new Map([
+  ['/perguntas-frequentes/','faq duvidas perguntas frequentes'],
+  ['/conteudos/','conteudos acervo artigos leitura'],
+  ['/meu-treino/#history','historico treinos diario anteriores'],
   ["/enciclopedia/guias/recuperacao/","sono e recuperação muscular"],
   ["/conteudos/planejar-compras-refeicoes-semana/","lista de compras saudável pdf"],
   ["/ferramentas/ficha-de-treino-pdf/","diário de treino musculação pdf grátis"],
@@ -20,7 +24,7 @@
   ['/marcas/landerlan/','landerpharma lander pharma paraguai'],
   ['/marcas/landerlan-gold/','lander gold lote qr code'],
   ['/conteudos/rir-o-que-significa/','rir na musculação academia'],
-  ['/conteudos/como-organizar-semana-treino/','divisão de treino 3 vezes na semana'],
+  ['/conteudos/como-organizar-semana-treino/','divisão de treino 3 vezes na semana 3x por semana'],
   ['/enciclopedia/cadernos/alavancas-no-agachamento/','biomecânica do agachamento'],
   ['/meu-treino/#movimentos','biblioteca de exercícios de musculação'],
   ['/treino/','academia musculacao ficha exercicios planejar serie treinos'],
@@ -34,12 +38,14 @@
  // A single section name should lead to its hub before related readings.
  const shortcuts=new Map([['treino','/treino/'],['dieta','/dieta/'],['marcas','/marcas/'],
   ['atacado','/atacado/'],['varejo','/varejo/'],['ferramentas','/ferramentas/'],
-  ['enciclopedia','/enciclopedia/'],['contato','/contato/']]);
+  ['enciclopedia','/enciclopedia/'],['contato','/contato/'],
+  ['conteudos','/conteudos/'],['artigos','/conteudos/'],['cadernos','/enciclopedia/cadernos/'],
+  ['guias','/enciclopedia/guias/'],['historico','/meu-treino/#history'],['faq','/perguntas-frequentes/']]);
  const group=url=>/^\/(meu-treino|ferramentas|treino|dieta)\//.test(url)?'ferramentas':
-    /^\/(enciclopedia|conteudos)\//.test(url)?'leituras':url.startsWith('/marcas/')?'marcas':'ajuda';
+    /^\/(enciclopedia|conteudos|radar-performance)\//.test(url)?'leituras':url.startsWith('/marcas/')?'marcas':'ajuda';
  const typos={terino:'treino',trieno:'treino',atacdo:'atacado',dietaa:'dieta',wpp:'whatsapp',whatsap:'whatsapp',prummo:'prumo'};
  function filterSearch(){
-  const words=normalize(query.value).split(/[^a-z0-9]+/).filter(Boolean).map(w=>Object.hasOwn(typos,w)?typos[w]:w);
+  const words=terms(query.value).map(w=>Object.hasOwn(typos,w)?typos[w]:w);
   const destination=words.length===1?shortcuts.get(words[0]):null;
   const matches=[];
   for(const link of results.querySelectorAll('a')){
@@ -91,7 +97,7 @@
    dialog.close();
   }
  });
- dialog?.addEventListener('close',()=>summary.focus());
+ dialog?.addEventListener('close',()=>open?.focus({preventScroll:true}));
  query?.addEventListener('input',filterSearch);
  dialog?.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 
@@ -100,7 +106,7 @@
  if(toggle && panel && field) {
   const cards=$$('#brand-track a[data-brand]'), track=$('#brand-track');
   const render=()=>{
-   const words=normalize(field.value).split(/\s+/).filter(Boolean);
+   const words=terms(field.value);
    let n=0;
    for(const card of cards) {
     const match=normalize(card.dataset.search);
@@ -176,6 +182,7 @@
  if(!trigger||!panel)return;
  trigger.addEventListener('click',()=>{
   const f=document.createDocumentFragment();
+  extra.push(['/meu-treino/#history','Histórico de treinos','Minha Performance']);
   for(const [href,title,search] of extra){
    const a=document.createElement('a');a.href=href;a.textContent=title;a.dataset.search=search;a.dataset.deep='';a.hidden=true;f.append(a);
   }

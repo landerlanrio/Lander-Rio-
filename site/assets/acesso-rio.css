@@ -1,0 +1,44 @@
+/* O atalho deve ficar acima do cabeçalho ao receber o primeiro Tab. */
+@media screen {
+  body a:is(.skip, .book-skip):focus {
+    position: fixed;
+    inset: max(12px, env(safe-area-inset-top)) auto auto 12px;
+    z-index: 10001;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: calc(100vw - 24px);
+    padding: 10px 16px;
+    transform: none;
+    background: #f1d49b;
+    color: #101011;
+    border-radius: 4px;
+    box-shadow: 0 0 0 3px #101011;
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+  #catalogo .search:focus-within {
+    outline: 3px solid #725318;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 7px #fff8e7;
+  }
+  #catalogo .card-actions > a, .crumbs > a, footer .foot > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+  }
+  @media (pointer: coarse) {
+    #catalogo .card-actions > a, footer .foot > a { min-height: 44px }
+  }
+}
+form[data-qa-disabled] .lr-preview-note {
+  grid-column: 1 / -1;
+  padding: 14px 16px;
+  margin: 0 0 12px;
+  border-inline-start: 3px solid #cdac70;
+  background: #22201c;
+  color: #fff8ec;
+  font: 400 15px/1.55 system-ui, sans-serif;
+}
+form[data-qa-disabled] .lr-preview-note strong { color: #f1d49b }
+form[data-qa-disabled] :disabled { cursor: not-allowed }

@@ -10,8 +10,11 @@ const examples=[{name:"Opção A",price:"120,00",net:"900",serving:"30",protein:
 const fields=["name","price","net","serving","protein","basis"];
 let current=null, origin="example";
 function parseNumber(value){
- const s=String(value).trim().replace(/\s/g,"");
- if(!s)return NaN;
+ const s=String(value).trim();
+ // Espaços de milhar só são válidos em grupos completos, como em 1 250,50.
+ if(/^\d{1,3}(?:[ \u00A0\u202F]\d{3})+(?:[,.]\d+)?$/.test(s)){
+  return Number(s.replace(/[ \u00A0\u202F]/g,"").replace(",","."));
+ }
  if(/^\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(s))return Number(s.replace(/\./g,"").replace(",","."));
  if(/^\d+(?:[,.]\d+)?$/.test(s))return Number(s.replace(",","."));
  return NaN;

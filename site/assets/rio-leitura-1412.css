@@ -44,3 +44,89 @@ body.flagship-2026 #conteudo section#ciencia.lr-leituras h2 em,#conteudo #cienci
     column-gap: clamp(32px, 6vw, 108px);
   }
 }
+
+/* The inline ROX link works independently of the visitor's privacy choice.
+   Keep the floating shortcut hidden while the banner occupies its corner. */
+body:has(#lr-privacy) .v25-rox-root[data-open="true"] {
+  visibility: visible;
+  pointer-events: auto;
+  bottom: calc(var(--rox-notice-space, 46dvh + 20px) + 10px);
+}
+body:has(#lr-privacy) .v25-rox-root .v25-rox-launcher { display: none; }
+body:has(#lr-privacy) .v25-rox-dialog {
+  bottom: 0;
+  max-height: min(600px, calc(100dvh - var(--rox-notice-space, 46dvh + 20px) - 20px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+body:has(#lr-privacy) .v25-rox-dialog > :not(.v25-rox-log) { flex-shrink: 0; }
+
+/* ROX follows the same carbon, ivory and gold palette as the homepage. */
+.v25-rox-root .v25-rox-dialog {
+  background:#151514;
+  border-color:#74654b;
+  color:#fbf7ef;
+}
+.v25-rox-dialog .v25-rox-head {
+  background:#151514;
+  padding:10px 10px 10px 14px;
+  border-color:#494238;
+}
+.v25-rox-dialog .v25-rox-head small,
+.v25-rox-dialog .v25-rox-note { color:#d6d0c5; font-size:11px; line-height:1.4; }
+.v25-rox-dialog .v25-rox-msg { overflow-wrap:anywhere; color:#fbf7ef; background:#252522; font-size:14px; line-height:1.45; }
+.v25-rox-dialog .v25-rox-msg[data-who="user"] { color:#fff4de; background:#403626; }
+.v25-rox-dialog .v25-rox-form { border-color:#494238; }
+.v25-rox-dialog .v25-rox-form input {
+  color:#fbf7ef; background:#0d0d0c; border:1px solid #8a8172; font-size:16px;
+}
+.v25-rox-dialog .v25-rox-form input::placeholder { color:#c3bcb1; opacity:1; }
+.v25-rox-dialog .v25-rox-quick button,
+.v25-rox-dialog .lr-rox-actions a {
+  min-height:44px; border:1px solid #8a7857; color:#f7e7c7!important;
+  font-size:13px; background:#242320; border-radius:6px;
+}
+.v25-rox-dialog button { white-space:nowrap; flex-shrink:0; }
+.v25-rox-dialog .v25-rox-close { color:#fbf7ef; }
+.v25-rox-dialog .v25-rox-form button,
+.lfx-page .v25-rox-dialog a.v25-rox-handoff {
+  min-height:44px; color:#17140e; background:#e4c38a; font-size:13px;
+  font-weight:600; border-radius:6px;
+}
+.v25-rox-dialog :is(button,a,input):focus-visible { outline:2px solid #f6d493; outline-offset:2px; }
+.v25-rox-dialog :is(button,a):hover { text-decoration:underline; text-underline-offset:3px; }
+@media (max-height:600px) {
+  .v25-rox-dialog .v25-rox-head { padding-block:4px; }
+  .v25-rox-dialog .v25-rox-log { padding:8px; min-height:70px; }
+  .v25-rox-dialog .v25-rox-form { padding:7px; }
+  .v25-rox-dialog .v25-rox-note { padding:0 9px 7px; }
+  body:not(:has(#lr-privacy)) .v25-rox-root[data-open="true"] { bottom:10px; }
+  body:not(:has(#lr-privacy)) .v25-rox-root[data-open="true"] .v25-rox-dialog {
+    bottom:0; max-height:calc(100dvh - 20px); overflow-y:auto;
+  }
+}
+@media (max-height:420px) and (min-width:656px) {
+  /* Short landscape screens have room beside the 360px privacy banner. */
+  body:has(#lr-privacy) .v25-rox-root[data-open="true"] { right:370px; bottom:10px; }
+  body:has(#lr-privacy) .v25-rox-dialog {
+    width:min(380px,calc(100vw - 380px)); max-height:calc(100dvh - 20px);
+  }
+}
+@media (max-height:420px) {
+  .v25-rox-dialog .v25-rox-head small { display:none; }
+  .v25-rox-dialog .v25-rox-log { min-height:62px; }
+  .v25-rox-dialog .v25-rox-handoff { margin:0 7px 4px; }
+}
+@media (max-height:420px) and (max-width:655px) {
+  /* The disclosure and the composer stay reachable even on small landscape screens. */
+  body:has(#lr-privacy) .v25-rox-head,
+  body:has(#lr-privacy) .v25-rox-form { position:sticky; background:#151514; z-index:1; }
+  body:has(#lr-privacy) .v25-rox-head { top:0; }
+  body:has(#lr-privacy) .v25-rox-form { bottom:0; }
+}
+/* Deixe espaço para os links legais ao chegar ao fim da página com o aviso aberto. */
+@media screen and (min-width: 761px) {
+  body:has(#lr-privacy) .lfx-footer { padding-block-end: 96px; }
+}
+
+@media (scripting:none) { #conteudo #rox.lr-duvida, .v25-rox-root { display:none; } }

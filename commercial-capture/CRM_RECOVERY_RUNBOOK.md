@@ -2,7 +2,7 @@
 
 A fila comercial é o registro de cada solicitação aceita. O CRM pode conter um contato associado a várias solicitações; origem e intenção de cada recibo continuam na fila. Este guia não ativa sincronização, workflows, mensagens, notas ou negócios.
 
-As consultas abaixo exigem a conta administrativa autorizada no projeto que contém a fila. Atualmente a fila hospedada foi criada apenas no projeto isolado de homologação. Não executar alterações no projeto de produção como parte deste ensaio. Nunca colocar service role no navegador ou compartilhar essa chave com a equipe.
+As consultas abaixo exigem a conta administrativa autorizada no projeto que contém a fila. Há filas distintas em produção e em homologação. Confira o ambiente antes de iniciar. Execute ensaios com dados sintéticos apenas em homologação. Na produção, faça a triagem pelo protocolo no ambiente autorizado. Separe testes, orçamentos e suporte, confirme o atendimento pelo canal original e descarte duplicidades antes de considerar novo processamento. Um registro pendente não comprova ausência de resposta. Uma solicitação de atendimento não concede permissão para campanhas. Nunca colocar service role no navegador ou compartilhar essa chave com a equipe.
 
 ## 1. Localizar e conferir — somente leitura
 

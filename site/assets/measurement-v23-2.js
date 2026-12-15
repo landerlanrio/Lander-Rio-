@@ -25,7 +25,7 @@ const recorded=new Set();
 let consent=null,session=null,events=[],preferenceTrigger=null;
 const get=(store,k)=>{try{return window[store].getItem(k)}catch{return null}};const set=(store,k,v)=>{try{window[store].setItem(k,v)}catch{}};const remove=(store,k)=>{try{window[store].removeItem(k)}catch{}};
 const validConsent=value=>['granted','denied'].includes(value)?value:null;
-const WEB_SESSION='lr_ph_session_v1', VERSION='web-20261214';
+const WEB_SESSION='lr_ph_session_v1', VERSION='web-20261214-v2';
 const IDLE=30*60*1000, MAX_AGE=24*60*60*1000;
 let webSession=null;
 function clearContactReferences(){
@@ -139,8 +139,25 @@ function transport(payload){
   page,release:payload.properties.release
  }});
 }
+// A hint for this eligible visit only. Never persist a referrer or forward it to a form.
+// Explicit campaign tags and ad identifiers take precedence over referral heuristics.
+function entryChannel(){
+ if(sensitive||!hasConsent()||!document.referrer)return;
+ const excluded=new Set(['gclid','gbraid','wbraid','dclid','gad_source','gad_campaignid','fbclid','msclkid']);
+ for(const k of new URLSearchParams(location.search).keys()){
+  const name=k.toLowerCase();
+  if(name.startsWith('utm_')||excluded.has(name))return;
+ }
+ try{
+  const ref=new URL(document.referrer);
+  if(ref.username||ref.password)return;
+  if(['https://www.google.com.br','https://google.com.br','https://www.google.com','https://google.com'].includes(ref.origin))return 'google';
+  if(['https://www.instagram.com','https://instagram.com','https://l.instagram.com'].includes(ref.origin))return 'instagram';
+ }catch{}
+}
 function attribution(){
  if(!hasConsent()){remove('sessionStorage',ATTR);return {}}
+ if(sensitive)return {};
  const q=new URLSearchParams(location.search),fields=['source','medium','campaign','content'];let raw={};
  // A new explicit campaign replaces the complete set, preventing mixed attribution.
  if(fields.some(field=>q.has('utm_'+field)))fields.forEach(field=>{raw[field]=q.get('utm_'+field)});
@@ -161,7 +178,18 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
  if(event==='utility_registration_confirmed'&&p.backend_confirmed!==true)return false;
  if(recorded.has(event))return false;
  if(event==='web_vital'&&(!['LCP','CLS','INP'].includes(p.metric)||!Number.isFinite(p.value)||p.value<0||p.value>600000||!['good','needs-improvement','poor'].includes(p.rating)))return false;
- const data={page,release:'lander-rio-20261214-organic-360',...attribution()};if(['geral','atacado','varejo','suporte'].includes(p.profile))data.profile=p.profile;
+ const data={page,release:'lander-rio-20261214-canais-v2',...attribution()};
+ if(event==='site_visit'){
+  const channel=entryChannel();
+  if(channel){
+   // Never mix a prior tab campaign with an untagged arrival from a known domain.
+   remove('sessionStorage',ATTR);
+   clearCampaign();
+   for(const field of ['source','medium','campaign','content'])delete data[field];
+   data.entry_channel=channel;
+  }
+ }
+ if(['geral','atacado','varejo','suporte'].includes(p.profile))data.profile=p.profile;
  if(['hero','header','profile-card','optional-context','closing','mobile-sticky','fallback','whatsapp-web','content','rox','brand-directory'].includes(p.placement))data.placement=p.placement;
  if(['whatsapp','choose-profile','subject_changed','tool-training','tool-nutrition','tools-nav','tools-hero','open-diary','official-channel','review-faq','download-diario-de-treino-csv','download-lista-de-compras-semanal-csv','download-lista-de-compras-semanal-pdf','open-training-sheet','download-training-sheet','print-training-sheet'].includes(p.action))data.action=p.action;
  if(['offline','unknown','handoff','privacy','clinical'].includes(p.mode))data.rox_mode=p.mode;

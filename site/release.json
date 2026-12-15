@@ -1,16 +1,16 @@
 {
-  "release": "lander-rio-20261214-organic-360",
-  "version": "lander-rio-20261214-organic-360",
+  "release": "lander-rio-20261214-canais-v2",
+  "version": "lander-rio-20261214-canais-v2",
   "prepared_on": "2026-12-14",
   "site_id": "1632727b-a57d-4edb-85f7-9fc99bc98842",
   "required_workout_endpoint_version": "1.1.0-contact-only-20261106",
-  "release_note": "Guia de fontes, ficha para imprimir, navegação, privacidade e desempenho.",
+  "release_note": "Navegação móvel, origem de visitas com consentimento e verificação IndexNow.",
   "integrated_module": "enciclopedia-bodybuilding-v1-2026-11-09",
   "status": "release-candidate",
   "manifest": "manifest-local.json",
   "enciclopedia_release": "v23.9",
   "enciclopedia_status": "35 fichas com fontes. Revisão clínica independente pendente.",
-  "production_deploy_at_audit": "6b203c60fb6729e998157bf5",
+  "production_deploy_at_audit": "6b206dbdb2e3b6971c21a5c0",
   "integration_status": {
     "rox_local": "local-intent-classifier",
     "external_ai": "no-new-activation",
@@ -96,12 +96,12 @@
     "route": "/meu-treino/",
     "storage": "browser-local"
   },
-  "source_base_commit": "7b056662d378b07208212cbfc70717a2a91e43c7",
+  "source_base_commit": "2defac9ead5909abcc69c97c30cd2d0251ef7f1a",
   "source_reconciled": true,
   "historical_source_archive": {
     "file_count": 339,
     "sha256": "1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574"
   },
-  "measurement_version": "web-20261214",
-  "previous_version": "lander-rio-20261214-master-rc2"
+  "measurement_version": "web-20261214-v2",
+  "previous_version": "lander-rio-20261214-organic-360"
 }

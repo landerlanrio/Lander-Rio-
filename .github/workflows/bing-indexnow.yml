@@ -1,0 +1,53 @@
+name: Bing IndexNow
+on:
+  schedule:
+    - cron: '37 11 * * *' # 08h37 no Rio de Janeiro
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bing-indexnow.yml'
+      - 'scripts/bing_indexnow.py'
+      - 'scripts/test_bing_indexnow.py'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/bing-indexnow.yml'
+      - 'scripts/bing_indexnow.py'
+      - 'scripts/test_bing_indexnow.py'
+permissions:
+  contents: read
+concurrency:
+  group: bing-indexnow-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Testar IndexNow sem enviar URLs
+        run: python3 -m unittest discover -s scripts -p 'test_bing_indexnow.py' -v
+      - name: Conferir atribuição de origem em uma cópia temporária
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/aplicar_bing.py site
+      - name: Ler referência da produção
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: bing-state.json
+          key: landerrio-indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            landerrio-indexnow-v1-
+      - name: Verificar publicação e notificar mudanças elegíveis
+        id: notify
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: python3 scripts/bing_indexnow.py --state bing-state.json --submit
+      - name: Registrar a referência e preservar bloqueios em caso de falha
+        if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (steps.notify.outcome == 'success' || steps.notify.outcome == 'failure') && hashFiles('bing-state.json') != ''
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: bing-state.json
+          key: landerrio-indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}

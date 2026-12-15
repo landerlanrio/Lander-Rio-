@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""IndexNow para a produção da LANDERLAN RIO. Sem --submit, apenas simulação."""
+import argparse
+from hashlib import sha256
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.robotparser import RobotFileParser
+import xml.etree.ElementTree as ET
+
+HOST = 'landerrio.com.br'
+SITE = 'https://' + HOST
+KEY = 'ee04838a99164bf181054ba5d9b8210a'  # Token público hospedado no site
+MAX_BATCH = 10
+# Novos temas entram após revisão editorial. Nunca incluir marcas ou áreas pessoais.
+PATHS = {'/', '/dieta/', '/treino/', '/ferramentas/', '/conteudos/',
+         '/enciclopedia/', '/enciclopedia/metodologia/', '/enciclopedia/cadernos/'}
+for section, slugs in {
+    'ferramentas': 'custo-da-proteina ficha-de-treino-pdf exercicios-em-3d',
+    'conteudos': '''como-organizar-semana-treino diario-de-treino-como-registrar
+        rir-o-que-significa academia-lotada-organizar-treino planejar-compras-refeicoes-semana
+        alimento-cru-cozido-registro como-ler-ficha-treino acompanhar-progresso-treino
+        descanso-entre-series-hipertrofia''',
+    'enciclopedia/cadernos': '''alavancas-no-agachamento carboidrato-e-sessao-de-forca
+        confiabilidade-do-teste-de-forca forca-e-longevidade hipertrofia-regional
+        imc-e-composicao-corporal pausas-no-tempo-sentado percepcao-de-recuperacao
+        relogio-e-calorias retorno-ao-esporte sono-em-viagem unidades-motoras'''
+}.items():
+    PATHS.update(f'/{section}/{slug}/' for slug in slugs.split())
+
+
+def check(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+def download(path):
+    url = SITE + path
+    req = Request(url, headers={'User-Agent': 'LanderRio-IndexNow/1.0'})
+    with build_opener(NoRedirect).open(req, timeout=15) as response:
+        check(response.status == 200 and response.url == url, 'Resposta inválida ' + path)
+        raw = response.read(2_000_001)
+        check(len(raw) <= 2_000_000, 'Arquivo muito grande ' + path)
+        if path.endswith('/'):
+            check(response.headers.get_content_type() == 'text/html', 'Tipo inesperado ' + path)
+        return raw, ','.join(response.headers.get_all('X-Robots-Tag', []))
+
+
+class Page(HTMLParser):
+    excluded = {'nav', 'footer', 'script', 'style', 'template', 'noscript', 'aside', 'menu'}
+
+    def __init__(self):
+        super().__init__()
+        self.title, self.description, self.text, self.canonical, self.directives = [], [], [], [], []
+        self.main = self.in_title = False
+        self.count = 0
+        self.stack = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag in self.excluded:
+            self.stack.append(tag)
+        if self.stack:
+            return
+        if tag == 'main':
+            self.main = True
+            self.count += 1
+        elif tag == 'title':
+            self.in_title = True
+        elif tag == 'link' and 'canonical' in (attrs.get('rel') or '').lower().split():
+            self.canonical.append(attrs.get('href'))
+        elif tag == 'meta':
+            name = (attrs.get('name') or '').lower()
+            if name in ('robots', 'bingbot', 'msnbot'):
+                self.directives.append(attrs.get('content') or '')
+            if name == 'description':
+                self.description.append(attrs.get('content') or '')
+
+    def handle_endtag(self, tag):
+        if self.stack:
+            if self.stack[-1] == tag:
+                self.stack.pop()
+        elif tag == 'main':
+            self.main = False
+        elif tag == 'title':
+            self.in_title = False
+
+    def handle_data(self, data):
+        if not self.stack:
+            if self.in_title:
+                self.title.append(data)
+            elif self.main:
+                self.text.append(data)
+
+
+def fingerprint(raw, headers, url):
+    page = Page()
+    page.feed(raw.decode('utf-8-sig'))
+    page.close()
+    check(page.canonical == [url], 'Canonical divergente ' + url)
+    rules = ' '.join([headers] + page.directives)
+    check(not re.search(r'\b(noindex|none)\b', rules, re.I), 'Indexação bloqueada ' + url)
+    parts = [' '.join(' '.join(items).split()) for items in (page.title, page.description, page.text)]
+    check(all(parts) and page.count == 1 and not page.main and not page.stack,
+          'HTML incompleto ' + url)
+    return digest('\n'.join(parts).encode())
+
+
+def snapshot(fetch, old):
+    manifest = fetch('/manifest-local.json')[0]
+    files = json.loads(manifest)['files']
+
+    def verified(path, filename):
+        raw, tags = fetch(path)
+        check(digest(raw) == files[filename], 'Divergência no manifesto ' + path)
+        return raw, tags
+
+    keyfile = KEY + '.txt'
+    check(verified('/' + keyfile, keyfile)[0].decode().strip() == KEY, 'Chave inválida')
+    robots = RobotFileParser()
+    robots.parse(verified('/robots.txt', 'robots.txt')[0].decode().splitlines())
+    xml = ET.fromstring(verified('/sitemap.xml', 'sitemap.xml')[0])
+    urls = [elem.text for elem in xml.findall('{*}url/{*}loc')]
+    check(len(set(urls)) == len(urls) and SITE + '/' in urls, 'Mapa inválido')
+    current, changed = {}, []
+    for path in sorted(PATHS):
+        url = SITE + path
+        if url not in urls:
+            continue
+        check(robots.can_fetch('bingbot', url), 'Bingbot bloqueado ' + url)
+        filename = path[1:] + 'index.html'
+        previous = old.get(path)
+        if previous and previous['file'] == files[filename]:
+            current[path] = previous
+            continue
+        raw, tags = verified(path, filename)
+        content = fingerprint(raw, tags, url)
+        current[path] = {'file': digest(raw), 'content': content}
+        if old and (not previous or content != previous['content']):
+            changed.append(url)
+    check(len(changed) <= MAX_BATCH and len(changed) < len(current), 'Lote amplo, revisar manualmente')
+    check(fetch('/manifest-local.json')[0] == manifest, 'Publicação alterada durante a leitura')
+    return {'schema': 1, 'pages': current}, changed
+
+
+def notify(urls):
+    payload = {'host': HOST, 'key': KEY, 'keyLocation': SITE + '/' + KEY + '.txt', 'urlList': urls}
+    req = Request('https://api.indexnow.org/indexnow', data=json.dumps(payload).encode(),
+                  headers={'Content-Type': 'application/json; charset=utf-8'})
+    with build_opener(NoRedirect).open(req, timeout=25) as response:
+        return response.status
+
+
+def save(path, state):
+    temp = path.with_name(path.name + '.tmp')
+    temp.write_text(json.dumps(state, sort_keys=True, indent=2) + '\n', encoding='utf-8')
+    temp.replace(path)
+
+
+def run(path, submit=False, local=None):
+    check(not (submit and local), 'A referência local não pode ser enviada')
+    fetch = download
+    if local:
+        check(not path.exists(), 'Estado de referência existente')
+        site, aux = local
+        def fetch(route):
+            file = site / route[1:] / 'index.html' if route.endswith('/') else aux / route[1:]
+            return file.read_bytes(), ''
+    old = {}
+    if path.exists():
+        state = json.loads(path.read_bytes())
+        check(state.get('schema') == 1 and '/' in state['pages'], 'Estado inválido')
+        check('pending' not in state, 'Envio anterior incerto. Verificar o recibo antes de prosseguir.')
+        old = state['pages']
+    new, urls = snapshot(fetch, old)
+    print('Páginas monitoradas', len(new['pages']), 'Alterações', len(urls), *urls, sep='\n')
+    if submit and urls:
+        # A tarefa deve persistir este arquivo mesmo em caso de falha de rede.
+        save(path, {**new, 'pending': urls})
+        status = notify(urls)
+        check(status in (200, 202), f'IndexNow HTTP {status}')
+        new['receipt'] = {'status': status, 'urls': urls}
+        print('IndexNow HTTP', status, 'sem confirmação de indexação')
+    if submit or local:
+        save(path, new)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--state', required=True, type=Path)
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument('--submit', action='store_true')
+    action.add_argument('--init-local', nargs=2, type=Path, metavar=('SITE', 'AUX'))
+    args = parser.parse_args()
+    run(args.state, args.submit, args.init_local)

@@ -22,3 +22,19 @@
   status.textContent=ok?(message?'Mensagem copiada. Você decide onde colar e enviar.':'Número copiado: '+phone):'Não foi possível copiar automaticamente. Selecione o texto exibido acima.';
  });
 })();
+
+/* Pause the floating shortcut while the visitor reads or edits a contact panel. */
+(() => {
+  const sticky = document.querySelector('.mobile-contact');
+  const panels = document.querySelectorAll('main .commercial-request, main .contact-panel, main .closing');
+  if (!sticky || !panels.length || !('IntersectionObserver' in window)) return;
+  const visible = new Set();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    sticky.toggleAttribute('data-panel-visible', visible.size > 0);
+  });
+  panels.forEach(panel => observer.observe(panel));
+})();

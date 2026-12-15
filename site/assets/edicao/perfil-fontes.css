@@ -1,0 +1,30 @@
+/* Fonte primária ao lado da resposta, antes da navegação pelo perfil. */
+.fonte-perfil {
+  margin: 1.25rem 0;
+  border-left: 2px solid #c29d62;
+  padding: .15rem 0 .15rem 1rem;
+  display: grid;
+  justify-items: start;
+}
+.fonte-perfil strong {
+  color: #e7e1d6;
+  font: 600 .75rem/1.5 "Rio Sans", sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.fonte-perfil a {
+  color: #ebcc92;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  overflow-wrap: anywhere;
+}
+.fonte-perfil a:is(:focus-visible,:hover) { color: #fff; }
+@media (max-width: 640px) {
+  body main .ba-hero .ba-showcase {display: flex; align-items: center; gap: 1rem; min-height: 0; height: auto; padding: .5rem 1rem; aspect-ratio: auto}
+  body main .ba-hero .ba-showcase img { width: 72px; height: 72px; object-fit: contain }
+  body main .ba-hero .ba-showcase figcaption { position: static; border: 0; padding: 0; margin: 0; color: #292721; }
+}

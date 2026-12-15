@@ -9,12 +9,12 @@ const elements = new Map();
 const requests = [];
 const saved = new Map();
 let response;
-const document = { querySelector: element, querySelectorAll: () => [], activeElement: null };
+const document = { querySelector: element, querySelectorAll: selector => selector === ".tb-optional summary > span" ? [{},{}] : [], activeElement: null };
 function element(selector) {
   if (!elements.has(selector)) {
     const handlers = new Map();
     elements.set(selector, {
-      value: '', checked: false, hidden: false, attributes: new Map(),
+      nextElementSibling:{firstChild:{textContent:""}}, replaceChildren() {}, style: {}, elements:{dias:{value:'4'},divisao:{value:'auto'}}, value: '', checked: false, hidden: false, attributes: new Map(),
       addEventListener: (type, callback) => handlers.set(type, callback),
       dispatch: type => handlers.get(type)({preventDefault() {}}),
       checkValidity: () => true,
@@ -38,8 +38,8 @@ const feedback = element('#lead-feedback');
 const submit = () => form.dispatch('submit');
 form.elements = {consent_access: {checked:true}, consent_marketing: {checked:false}, company: {value:''}};
 const context = {
-  document,
-  window: { LanderTrainingEngine: {} },
+  document, FormData: class { entries(){return []} getAll(){return []} get(){return null} [Symbol.iterator](){return [][Symbol.iterator]()} },
+  window: { LanderTrainingEngine: {selectPattern:()=>[]} },
   location: { pathname: '/treino/' },
   localStorage: webStorage,
   AbortController, setTimeout, clearTimeout,
@@ -63,7 +63,7 @@ if (baseline) {
 } else {
   assert.equal(requests.length, 0);
   assert.equal(document.activeElement, email);
-  assert.match(feedback.textContent, /e-mail válido/);
+  assert.match(feedback.textContent, /Confira o endereço de e-mail/);
   console.log('PASS 1: single-label domain is rejected client-side with focus on email.');
   email.value = 'usuario@example.test';
   await submit();

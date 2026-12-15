@@ -1,5 +1,5 @@
 /* Adapted from the user-selected MagicPath design; public CSS snapshot 2026-11-13. */
-.lfx-page{--ink:#0a0e0b;--cream:#efeee6;--lime:#d0fa38;--edge:#424b43;background:var(--ink);color:var(--cream);width:100%;overflow:hidden;position:relative;font:400 13px DM Sans,sans-serif;text-align:left;-webkit-font-smoothing:antialiased}
+.lfx-page{--ink:#0a0e0b;--cream:#efeee6;--lime:#d6a84a;--edge:#424b43;background:var(--ink);color:var(--cream);width:100%;overflow:hidden;position:relative;font:400 13px DM Sans,sans-serif;text-align:left;-webkit-font-smoothing:antialiased}
 .lfx-page *,.lfx-page *:before,.lfx-page *:after{box-sizing:border-box}
 .lfx-page h1,.lfx-page h2,.lfx-page h3,.lfx-page p{margin:0}
 .lfx-page h1,.lfx-page h2,.lfx-page h3{font:900 60px/.88 Barlow Condensed,Arial Narrow,Impact,sans-serif;letter-spacing:-.038em}
@@ -20,7 +20,7 @@
 .lfx-menu-btn{height:40px;width:40px;border:1px solid #c6dac289;background:#0c160d55;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .lfx-menu-btn i{width:17px;height:1px;background:#fff}
 .lfx-menu-btn i:last-child{width:10px;margin-left:7px}
-.lfx-menu-sheet{position:absolute;z-index:20;top:84px;left:14px;right:14px;background:#d0fa38;color:#0d1808;padding:22px 20px 26px;box-shadow:0 16px 75px #0009}
+.lfx-menu-sheet{position:absolute;z-index:20;top:84px;left:14px;right:14px;background:#d6a84a;color:#0d1808;padding:22px 20px 26px;box-shadow:0 16px 75px #0009}
 .lfx-menu-sheet>div{font:600 9px DM Mono,monospace;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .lfx-menu-sheet>div :is(button,a[data-button]){background:none;border:1px solid #2c4217;width:27px;height:27px;font-size:21px}
 .lfx-menu-sheet>:is(button,a[data-button]){display:flex;align-items:center;gap:13px;width:100%;background:none;border:0;border-bottom:1px solid #a2b95c;color:#0c1607;padding:12px 0;font:800 27px Barlow Condensed,Impact;text-align:left}
@@ -108,7 +108,7 @@
 .lfx-rox-art{height:320px;position:relative;display:grid;place-items:center;perspective:600px}
 .lfx-orbit{width:235px;height:235px;position:relative;display:grid;place-items:center;transform-style:preserve-3d;animation:lfx-float 4s ease-in-out infinite}
 .lfx-orbit-one,.lfx-orbit-two,.lfx-orbit-three{position:absolute;top:0;right:0;bottom:0;left:0;border:1.5px solid #b5ffbb88;border-left-color:transparent;border-radius:50%;box-shadow:0 0 26px #7bfbc32e;animation:lfx-ring 14s linear infinite}
-.lfx-orbit-two{top:12px;right:12px;bottom:12px;left:12px;border-color:#d1fa37ab;border-bottom-color:transparent;transform:rotateX(68deg);animation:lfx-ring2 11s linear infinite}
+.lfx-orbit-two{top:12px;right:12px;bottom:12px;left:12px;border-color:#d6a84aab;border-bottom-color:transparent;transform:rotateX(68deg);animation:lfx-ring2 11s linear infinite}
 .lfx-orbit-three{top:31px;right:31px;bottom:31px;left:31px;border-color:#81f4ce8c;border-right-color:transparent;animation:lfx-ring 9s linear infinite reverse}
 .lfx-rox-core{width:142px;height:142px;border-radius:50%;display:grid;place-items:center;font:900 91px Barlow Condensed,Impact;color:#e7ffee;position:relative;background:radial-gradient(circle at 28% 20%,#9ef4cc,#296d5d 29%,#103a32,#061519 75%);box-shadow:0 0 47px #4bffd446,inset -16px -23px 30px #041519;border:1px solid #9bf9d092;text-shadow:0 0 20px #8bfbd5}
 .lfx-rox-core span{font-size:60px;color:var(--lime);position:absolute;right:33px;bottom:12px}
@@ -120,11 +120,11 @@
 .lfx-rox h2 em{font-style:normal;color:var(--lime)}
 .lfx-rox-copy p{font-size:12px;line-height:1.8;max-width:305px;color:#b1c7bc}
 .lfx-rox-copy .lfx-btn-acid{margin-top:27px;min-width:230px}
-.lfx-conclusion{background:#d0fa38;color:#132014;padding:55px 23px 69px;position:relative;overflow:hidden}
+.lfx-conclusion{background:#d6a84a;color:#132014;padding:55px 23px 69px;position:relative;overflow:hidden}
 .lfx-conclusion .lfx-label{border-color:#879c50}
 .lfx-conclusion-mark{position:absolute;right:-37px;top:110px;font:900 380px/.8 Barlow Condensed,Impact;color:transparent;-webkit-text-stroke:1px #29401d25;transform:rotate(-12deg)}
 .lfx-conclusion h2{font-size:clamp(55px,13.6vw,93px);position:relative;margin-top:113px}
-.lfx-conclusion h2 em{font-style:normal;color:#618329}
+.lfx-conclusion h2 em{font-style:normal;color:#473311}
 .lfx-conclusion p{font-size:12px;line-height:1.8;max-width:235px;margin-top:21px}
 .lfx-conclusion :is(button,a[data-button]){position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#101b12;color:#eaf3e1;width:100%;padding:20px 18px;border:0;font:800 10px DM Sans,sans-serif;letter-spacing:.09em;margin-top:28px}
 .lfx-footer{padding:46px 23px 25px;background:#0c130f}
@@ -133,7 +133,7 @@
 .lfx-footer-bottom{border-top:1px solid #536050;margin-top:37px;padding-top:19px;display:flex;justify-content:space-between;gap:13px;align-items:center;font:500 8px DM Mono,monospace;color:#b2c0b0}
 .lfx-footer-bottom :is(button,a[data-button]){background:none;color:var(--lime);border:0;font:500 8px DM Mono,monospace}
 .lfx-footer>small{font:500 7px DM Mono,monospace;color:#718470;display:block;margin-top:32px}
-.lfx-fab{position:fixed;z-index:50;right:16px;bottom:17px;background:#d0fa38;border:1px solid #27411d;color:#172112;width:51px;height:51px;border-radius:16px;box-shadow:0 6px 25px #0007;display:grid;place-items:center}
+.lfx-fab{position:fixed;z-index:50;right:16px;bottom:17px;background:#d6a84a;border:1px solid #27411d;color:#172112;width:51px;height:51px;border-radius:16px;box-shadow:0 6px 25px #0007;display:grid;place-items:center}
 .lfx-fab b{font:900 34px Barlow Condensed,Impact}
 .lfx-fab i{position:absolute;right:0;top:0;background:#fff;width:10px;height:10px;border:2px solid #172112;border-radius:50%}
 .lfx-overlay,.lfx-chat-overlay{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;background:#000b;display:flex;align-items:flex-end;justify-content:center}
@@ -150,7 +150,7 @@
 .lfx-editorial-sheet .lfx-close{color:#283928;border-color:#829880}
 .lfx-chat{display:flex;flex-direction:column;width:100%;max-width:530px;height:min(680px,88svh);border:1px solid #64866f;background:#101f1a;color:#f2f9eb;box-shadow:0 -15px 90px #0008}
 .lfx-chat>header{display:flex;align-items:center;gap:11px;border-bottom:1px solid #5b7967;padding:15px}
-.lfx-chat-avatar{width:42px;height:42px;background:#d0fa38;color:#152118;border-radius:11px;display:grid;place-items:center;font:900 30px Barlow Condensed,Impact}
+.lfx-chat-avatar{width:42px;height:42px;background:#d6a84a;color:#152118;border-radius:11px;display:grid;place-items:center;font:900 30px Barlow Condensed,Impact}
 .lfx-chat>header>div:nth-child(2){flex:1}
 .lfx-chat>header strong{font-size:15px}
 .lfx-chat>header strong span{font:500 8px DM Mono,monospace;color:#afccbb}
@@ -194,7 +194,7 @@
 .lfx-brands .lfx-label{border-color:#657162}
 .lfx-brands-intro{padding:63px 0 35px}
 .lfx-brands-intro>small{font:500 9px DM Mono,monospace;color:#c6d2be;letter-spacing:.13em;display:flex;align-items:center;gap:10px}
-.lfx-brands-led{display:inline-block;width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 10px #d0fa3870}
+.lfx-brands-led{display:inline-block;width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 10px #d6a84a70}
 .lfx-brands h2{font:900 clamp(57px,13.6vw,91px)/.89 "Barlow Condensed",Impact,sans-serif;letter-spacing:-.04em;margin:19px 0 22px}
 .lfx-brands h2 em{font-style:normal;color:var(--lime)}
 .lfx-brands-intro>p{font-size:11px;line-height:1.8;color:#aeb9a9;max-width:315px}
@@ -207,7 +207,7 @@
 .lfx-brand-tile{min-width:0;display:flex;flex-direction:column;scroll-snap-align:start;background:#1d251f;border:1px solid #506150;color:var(--cream);overflow:hidden;transition:transform .25s,border-color .25s}
 .lfx-brand-tile:hover,.lfx-brand-tile:focus-visible{transform:translateY(-3px);border-color:var(--lime)}
 .lfx-brand-art{position:relative;height:137px;display:flex;align-items:center;justify-content:center;padding:28px 16px 20px;background:radial-gradient(ellipse at 50% 40%,#3a4438,#242d25 52%,#1c241f);overflow:hidden}
-.lfx-brand-art:before,.lfx-brand-art:after{content:"";position:absolute;width:13px;height:13px;border-color:#c4fa38;opacity:.7}
+.lfx-brand-art:before,.lfx-brand-art:after{content:"";position:absolute;width:13px;height:13px;border-color:#d6a84a;opacity:.7}
 .lfx-brand-art:before{top:11px;left:11px;border-top:1px solid;border-left:1px solid}
 .lfx-brand-art:after{bottom:10px;right:11px;border-bottom:1px solid;border-right:1px solid}
 .lfx-brand-art img{width:100%;height:81px;max-width:190px;object-fit:contain;filter:none;transition:transform .25s}
@@ -219,7 +219,7 @@
 .lfx-brand-name svg{flex-shrink:0;color:var(--lime);width:15px;height:15px}
 .lfx-brands-footer{padding:19px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .lfx-brands-footer>span{font:500 8px DM Mono,monospace;color:#9eb49b;letter-spacing:.04em}
-.lfx-brands-footer>a{display:flex;align-items:center;gap:8px;border-bottom:1px solid #d1fa38;padding-bottom:7px;font:700 8px DM Sans,sans-serif;color:#dbf5c7;letter-spacing:.07em}
+.lfx-brands-footer>a{display:flex;align-items:center;gap:8px;border-bottom:1px solid #d6a84a;padding-bottom:7px;font:700 8px DM Sans,sans-serif;color:#dbf5c7;letter-spacing:.07em}
 .lfx-brands-footer svg{width:14px;height:14px}
 .lfx-brands-disclaimer{font-size:8px;line-height:1.7;color:#7d8c78;max-width:530px}
 @media (min-width:740px){.lfx-brands{padding:72px 8% 56px}
@@ -239,7 +239,7 @@
 .lfx-brand-count{color:#b9a486}
 .lfx-brand-name{background:#101312;border-color:#6b5a43}
 .lfx-brands-track{grid-template-rows:repeat(2,198px);grid-auto-columns:clamp(174px,52vw,250px)}
-.lfx-brand-tile:hover{border-color:var(--lime);box-shadow:0 0 27px #d0fa3817,inset 0 0 0 1px #d6ff4440}
+.lfx-brand-tile:hover{border-color:var(--lime);box-shadow:0 0 27px #d6a84a17,inset 0 0 0 1px #d6a84a40}
 @media (min-width:740px){.lfx-brands-track{grid-template-rows:repeat(2,228px);grid-auto-columns:260px}
 .lfx-brand-art{height:177px}
 .lfx-brand-art img{height:158px}

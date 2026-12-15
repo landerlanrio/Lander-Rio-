@@ -1,5 +1,8 @@
 /* LANDERLAN RIO — direct contact, optional context. No automatic message sending. */
 (()=>{'use strict';
+// A cached page can include both generations. Install only one set of handlers.
+if(window.LanderCommerceBound)return;
+window.LanderCommerceBound=true;
 const PHONE='5521920043538',body=document.body,menu=document.querySelector('.menu-toggle');
 const profiles={geral:'',varejo:'no varejo',atacado:'como revendedor no atacado'};
 const subjects={consulta:'Podem me informar disponibilidade e condições de atendimento?',orcamento:'Como posso solicitar um orçamento?',envio:'Gostaria de confirmar as possibilidades de entrega ou envio.',suporte:'Preciso de suporte sobre um atendimento.'};
@@ -14,7 +17,7 @@ function closeMenu(){body.classList.remove('menu-open');menu?.setAttribute('aria
 menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';body.classList.toggle('menu-open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');if(open)document.querySelector('.main-nav a')?.focus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&body.classList.contains('menu-open')){closeMenu();menu.focus()}});document.addEventListener('click',e=>{if(!e.target.closest('.site-head'))closeMenu()});if(menu||!document.querySelector('#site-menu'))window.addEventListener('resize',()=>{if(window.innerWidth>(body.classList.contains('flagship-2026')?800:600))closeMenu()});document.querySelector('.main-nav')?.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.hasAttribute('data-wa')||a.hasAttribute('data-wa-web')){
- const p=a.dataset.profile||profile,placement=a.dataset.placement||'fallback';if(placement==='profile-card'||a.hasAttribute('data-profile-choice'))track('profile_selected',{profile:p,placement});
+ const p=a.dataset.profile||profile,placement=a.hasAttribute('data-wa-web')?'whatsapp-web':a.dataset.placement||'fallback';if(placement==='profile-card'||a.hasAttribute('data-profile-choice'))track('profile_selected',{profile:p,placement});
  track('cta_interaction',{profile:p,placement,action:'whatsapp'});
  let ref=window.LanderMeasurement?.getContactReference();const url=new URL(a.href);const text=(url.searchParams.get('text')||'').replace(/\nRef\. LR-[A-Z0-9]+$/,'');url.searchParams.set('text',text+(ref?'\nRef. '+ref:''));a.href=url.href;
  track('whatsapp_open_click',{profile:p,placement});

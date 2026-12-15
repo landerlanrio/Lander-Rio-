@@ -1,0 +1,69 @@
+/* Isolated graphics. Touch only the cutouts and the pause control. */
+#inicio .lr-gravity{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;contain:layout paint;user-select:none;-webkit-user-select:none}
+#inicio .lr-token,#inicio .lr-fall-toggle{position:absolute;left:0;top:0;display:grid;place-items:center;pointer-events:auto;background:none;border:0;box-shadow:none;margin:0;padding:0;min-height:0;min-width:0;outline-offset:2px;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+#inicio .lr-token{border-radius:8px;touch-action:none;cursor:grab;transition:none;perspective:420px}
+#inicio .lr-token:active{cursor:grabbing;z-index:2}
+#inicio .lr-token:focus-visible,#inicio .lr-fall-toggle:focus-visible{outline:2px solid #fff1c6}
+#inicio .lr-token .lr-metal{display:block;pointer-events:none;position:relative;width:100%;height:100%;background-position:50%;background-repeat:no-repeat;background-size:contain;filter:drop-shadow(1px 7px 6px #0008) drop-shadow(0 1px 1px #0005)}
+#inicio .lr-fall-toggle{width:44px;height:44px;border-radius:50%;color:#f9e5b5;cursor:pointer;z-index:3;touch-action:manipulation}
+#inicio .lr-fall-toggle::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid #e6be745c;background:#0a0a0ab8}
+#inicio .lr-fall-toggle:hover::before{border-color:#efc879}
+#inicio .lr-fall-toggle::after{content:"";box-sizing:border-box;width:8px;height:10px;border-inline:2px solid;position:relative}
+#inicio .lr-fall-toggle[data-paused]::after{width:0;height:0;margin-left:3px;border:6px solid transparent;border-left:9px solid;border-right:0}
+#inicio .lr-gravity[data-quiet] .lr-token{cursor:pointer}
+.lr-metal[data-photo='00']{background-image:url('/art/products/00.webp')}
+.lr-metal[data-photo='01']{background-image:url('/art/products/01.webp')}
+.lr-metal[data-photo='02']{background-image:url('/art/products/02.webp')}
+.lr-metal[data-photo='03']{background-image:url('/art/products/03.webp')}
+.lr-metal[data-photo='04']{background-image:url('/art/products/04.webp')}
+.lr-metal[data-photo='05']{background-image:url('/art/products/05.webp')}
+.lr-metal[data-photo='06']{background-image:url('/art/products/06.webp')}
+.lr-metal[data-photo='07']{background-image:url('/art/products/07.webp')}
+.lr-metal[data-photo='08']{background-image:url('/art/products/08.webp')}
+.lr-metal[data-photo='09']{background-image:url('/art/products/09.webp')}
+.lr-metal[data-photo='10']{background-image:url('/art/products/10.webp')}
+.lr-metal[data-photo='11']{background-image:url('/art/products/11.webp')}
+.lr-metal[data-photo='12']{background-image:url('/art/products/12.webp')}
+.lr-metal[data-photo='13']{background-image:url('/art/products/13.webp')}
+.lr-metal[data-photo='14']{background-image:url('/art/products/14.webp')}
+.lr-metal[data-photo='15']{background-image:url('/art/products/15.webp')}
+.lr-metal[data-photo='16']{background-image:url('/art/products/16.webp')}
+.lr-metal[data-photo='17']{background-image:url('/art/products/17.webp')}
+.lr-metal[data-photo='18']{background-image:url('/art/products/18.webp')}
+.lr-metal[data-photo='19']{background-image:url('/art/products/19.webp')}
+.lr-metal[data-photo='20']{background-image:url('/art/products/20.webp')}
+.lr-metal[data-photo='21']{background-image:url('/art/products/21.webp')}
+.lr-metal[data-photo='22']{background-image:url('/art/products/22.webp')}
+.lr-metal[data-photo='23']{background-image:url('/art/products/23.webp')}
+.lr-metal[data-photo='24']{background-image:url('/art/products/24.webp')}
+.lr-metal[data-photo='25']{background-image:url('/art/products/25.webp')}
+.lr-metal[data-photo='27']{background-image:url('/art/products/27.webp')}
+.lr-metal[data-photo='28']{background-image:url('/art/products/28.webp')}
+.lr-metal[data-photo='29']{background-image:url('/art/products/29.webp')}
+.lr-metal[data-photo='30']{background-image:url('/art/products/30.webp')}
+.lr-metal[data-photo='31']{background-image:url('/art/products/31.webp')}
+.lr-metal[data-photo='32']{background-image:url('/art/products/32.webp')}
+.lr-metal[data-photo='33']{background-image:url('/art/products/33.webp')}
+.lr-metal[data-photo='34']{background-image:url('/art/products/34.webp')}
+.lr-metal[data-photo='35']{background-image:url('/art/products/35.webp')}
+.lr-metal[data-photo='36']{background-image:url('/art/products/36.webp')}
+.lr-metal[data-photo='37']{background-image:url('/art/products/37.webp')}
+.lr-metal[data-photo='38']{background-image:url('/art/products/38.webp')}
+.lr-metal[data-photo='39']{background-image:url('/art/products/39.webp')}
+.lr-metal[data-photo='40']{background-image:url('/art/products/40.webp')}
+.lr-metal[data-photo='41']{background-image:url('/art/products/41.webp')}
+.lr-metal[data-photo='42']{background-image:url('/art/products/42.webp')}
+.lr-metal[data-photo='43']{background-image:url('/art/products/43.webp')}
+.lr-gravity.is-playing .lr-token,.lr-gravity.is-playing .lr-metal{will-change:transform}
+#inicio:has(.lr-menu[open]) .lr-gravity{visibility:hidden}
+#inicio .lr-app-open{font:600 13px/1.25 'DM Sans',Arial,sans-serif;min-height:44px;display:inline-flex;gap:10px;align-items:center;color:#f6edd7;text-decoration:none;border-top:1px solid #f6edd736;margin-top:13px;letter-spacing:.01em}
+#inicio .lr-app-open svg{color:#e2b65a}
+#inicio .lr-app-open span{color:#e2b65a;font-size:16px}
+@media (max-width:600px){#inicio .lr-app-open{margin-top:9px}}
+@media (prefers-reduced-motion:reduce),print{#inicio .lr-gravity{display:none}}
+
+@media (min-width:1050px){
+ .flagship-2026 #lr-privacy{left:auto;width:min(41vw,490px);padding:19px 22px}
+ .flagship-2026 #lr-privacy .privacy-inner{grid-template-columns:1fr;gap:12px}
+ .flagship-2026 #lr-privacy .privacy-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+}

@@ -31,6 +31,10 @@ export async function readJsonBody(request) {
  }
 }
 
+export function isCaptureReceipt(receipt) {
+ return typeof receipt === 'string' && /^LR-[A-F0-9]{32}$/.test(receipt);
+}
+
 const profiles=new Set(['varejo','atacado']);
 const intents=new Set(['consulta','orcamento','envio','suporte']);
 const allowedPaths=new Set(['/','/varejo/','/atacado/','/contato/','/marcas/']);
@@ -40,16 +44,20 @@ export function normalize(input){
  const allowed=new Set(['request_id','profile','intent','name','email','origin','privacy_ack','website']);
  if(Object.keys(input).some(k=>!allowed.has(k)))throw new CaptureError('unexpected_field');
  if(input.website)throw new CaptureError('invalid_request');
- if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(input.request_id||''))throw new CaptureError('invalid_request_id');
+ if(typeof input.request_id!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(input.request_id))throw new CaptureError('invalid_request_id');
  if(!profiles.has(input.profile)||!intents.has(input.intent))throw new CaptureError('invalid_intent');
- const email=String(input.email||'').trim().toLowerCase();
+ if(typeof input.email!=='string')throw new CaptureError('invalid_email');
+ const email=input.email.trim().toLowerCase();
  if(email.length>254||(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||/[\x00-\x1f\x7f]/.test(email)))throw new CaptureError('invalid_email');
- const name=String(input.name||'').trim();
+ if(input.name!=null && typeof input.name!=='string')throw new CaptureError('invalid_name');
+ const name=(input.name??'').trim();
  if(name.length>80||/[\x00-\x1f<>]/.test(name))throw new CaptureError('invalid_name');
  if(input.privacy_ack!==true)throw new CaptureError('privacy_required');
+ if(input.origin!=null && (typeof input.origin!=='object' || Array.isArray(input.origin)))throw new CaptureError('invalid_request');
  const raw=input.origin||{},origin={entry_path:path(raw.entry_path),page_path:path(raw.page_path)};
  for(const k of ['utm_source','utm_medium','utm_campaign']){
-  const v=String(raw[k]||'').toLowerCase();
+  if(typeof raw[k]!=='string')continue;
+  const v=raw[k].toLowerCase();
   const choices={utm_source:new Set(['instagram','whatsapp','google','facebook','tiktok','direct','ig','fb']),utm_medium:new Set(['social','organic','cpc','referral','bio','story','reel','paid_social','organic_social'])};
   if(k==='utm_campaign'?/^lr-\d{6,12}$/.test(v):choices[k].has(v))origin[k]=v;
  }
@@ -69,7 +77,7 @@ export function createCaptureHandler({store,allowedOrigins=['https://landerrio.c
    const text = await readJsonBody(request);
    let data;try{data=JSON.parse(text);}catch{throw new CaptureError('invalid_json');}
    const record=normalize(data),saved=await store.save(record);
-   if(saved?.saved!==true||!/^LR-[A-F0-9]{32}$/.test(saved.receipt||''))throw Error('invalid_store_ack');
+   if(saved?.saved!==true||!isCaptureReceipt(saved.receipt))throw Error('invalid_store_ack');
    return reply({ok:true,saved:true,receipt:saved.receipt,duplicate:saved.duplicate===true,crm_status:saved.crm_status==='synced'?'synced':'pending'},saved.duplicate?200:201);
   }catch(error){
    if(error instanceof CaptureError)return reply({ok:false,error:error.code},error.status);

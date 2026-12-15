@@ -9,7 +9,7 @@ const engine=read('prototypes/rox-ai-v2/agent-v3.mjs');
 const browser=read('site/assets/rox-agent-v3-offline.js');
 const widget=read('site/assets/rox-demo-v25.js');
 const page=read('site/index.html');
-const header="/* LANDER RIO — ROX v3 offline browser, generated from prototypes/rox-ai-v2/agent-v3.mjs. No network, cookies or storage. */\n(function(){'use strict';\n";
+const header="/* LANDERLAN RIO — ROX v3 offline browser, generated from prototypes/rox-ai-v2/agent-v3.mjs. No network, cookies or storage. */\n(function(){'use strict';\n";
 const footer="\nwindow.LanderRoxAgentV3=Object.freeze({agentTurnV3,buildHumanHandoff,ROX_AGENT_VERSION});\n})();\n";
 test('browser engine is derived exactly from offline v3 source',()=>{
  const expected=header+engine.replace(/^export const /gm,'const ').replace(/^export function /gm,'function ')+footer;

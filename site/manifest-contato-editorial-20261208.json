@@ -1,0 +1,7 @@
+{
+  "base_manifest": "manifest-v23-10.json",
+  "files": {
+    "conteudos/index.html": "d2af3bf452e57f9f2347e0ce3a5fd0e6c192ec5be70c3a39dbbe9ecda3735953",
+    "politica-editorial/index.html": "a0d71029ef0ada9a990d1cb16e64c3f56204ad71f05796cd803d664e4de7e14e"
+  }
+}

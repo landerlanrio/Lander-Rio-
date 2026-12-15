@@ -1,0 +1,43 @@
+{
+  "name": "LANDERLAN RIO · Minha Performance",
+  "short_name": "Performance",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "background_color": "#101112",
+  "theme_color": "#101112",
+  "icons": [
+    {
+      "src": "icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Exercícios em 3D",
+      "url": "./#movimentos"
+    },
+    {
+      "name": "Evolução",
+      "url": "./#stats"
+    },
+    {
+      "name": "Refeições",
+      "url": "./#food"
+    }
+  ]
+}

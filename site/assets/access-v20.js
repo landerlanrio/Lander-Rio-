@@ -2,7 +2,9 @@
 (()=>{'use strict';
 const CONSENT='lr_measurement_consent_v20',ATTR='lr_attribution_v20';
 const fields=['source','medium','campaign','content'];
-function consentGranted(){try{return window.localStorage.getItem(CONSENT)==='granted'}catch{return false}}
+function consentGranted(){try{return window.localStorage.getItem(CONSENT)==='granted'&&
+ window.sessionStorage.getItem('lr_measurement_denied_v1')!=='1'&&
+ (!window.LanderMeasurement||window.LanderMeasurement.getConsent()==='granted')}catch{return false}}
 function clearAttribution(){try{window.sessionStorage.removeItem(ATTR)}catch{}}
 function sanitizeAttribution(raw){
  const a={};if(!raw||typeof raw!=='object'||Array.isArray(raw))return a;

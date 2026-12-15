@@ -1,0 +1,11 @@
+{
+  "base_manifest": "manifest-v23-10.json",
+  "files": {
+    "conteudos/peptideos-o-que-sao/index.html": "c0fa6b1523656daede0adf2cd7d6c75e88017ccd5586dcd8e3269ee8af581f95",
+    "enciclopedia/guias/endocrino/index.html": "4f36552452c443a620951c8f7910bf3904ec061c3e468b50bda23cf2a4793532",
+    "enciclopedia/cadernos/index.html": "99f728232712d56984bd02efc3d934412b122dfd187599d93f7c6bec81b5a55e",
+    "enciclopedia/index.html": "8e39cabe0fd7a401f16f154c6146eda9b6f94d6ad62e349bae3b1707dd5b15c0",
+    "enciclopedia/assets/app.js": "3d3c71043fc0c9e1573df7c245314156936651f0d3c497056b3724a0d8e1e06e",
+    "enciclopedia/assets/catalog-data.js": "0a1b781783ff09dcdd80456fbcd148f340383e2f461e605025d38a0182e38f4c"
+  }
+}

@@ -1,0 +1,153 @@
+/* Smaller, scoped blocks for the Rio homepage. */
+body #conteudo #perfis.rio-method p{color:#383530!important}
+body #conteudo #perfis.rio-method :is(a,span){color:#805a22!important}
+body #conteudo #perfis.rio-method{padding-block:clamp(30px,4vw,60px)!important}
+body #conteudo #perfis.rio-method a{min-height:44px;display:inline-flex;align-items:center}
+#conteudo :is(.lr-confira,.lr-leituras,.lr-duvida){font-family:"DM Sans",Arial,sans-serif;padding-inline:var(--rio-edge,6vw);position:relative;isolation:isolate}
+#conteudo .lr-confira,#conteudo .lr-duvida{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:11px;background:#1b1916;color:#f6f4ee;border-block:1px solid #413825;flex-wrap:wrap;font-size:clamp(14px,1.1vw,17px)}
+#conteudo .lr-confira a,#conteudo .lr-duvida button,#conteudo #ciencia .lr-jump,#conteudo #enciclopedia a{display:inline-flex;gap:8px;min-height:44px;align-items:center;font-weight:600;text-decoration:none}
+#conteudo .lr-confira a:first-child,#conteudo #rox button,#conteudo .lr-confira a span[aria-hidden]{color:#ecd29a}
+#conteudo #rox button{font:inherit;background:transparent;border:0;padding:0;font-weight:600}
+#conteudo section#ciencia.lr-leituras{padding-block:clamp(38px,5vw,88px) 0;background:#f6f4ee;color:#191612}
+#conteudo .lr-feature{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;margin-bottom:28px}
+#conteudo .lr-feature .lr-foto{display:block;overflow:hidden;background:#241f1a}
+#conteudo .lr-feature img{display:block;width:100%;aspect-ratio:1.52;height:auto;object-fit:cover;object-position:50% 44%}
+body.flagship-2026 #conteudo section#ciencia.lr-leituras h2{font-size:clamp(39px,4.5vw,75px)!important;color:#191612;letter-spacing:-.05em!important;line-height:1!important;margin:14px 0 16px}
+body.flagship-2026 #conteudo section#ciencia.lr-leituras h2 em,#conteudo #ciencia .lr-jump{color:#805a22}
+#conteudo #ciencia.lr-leituras p{max-width:45ch;color:#383530;font-size:16px;line-height:1.5}
+#conteudo #ciencia.lr-leituras .lr-data{letter-spacing:.14em;font-size:11px;font-weight:700;color:#755221}
+#conteudo #ciencia .lr-jump{margin-top:7px}
+#conteudo #enciclopedia{border-block:1px solid #d1c9b9;display:grid;grid-template-columns:repeat(4,1fr);gap:0 4%;padding-block:13px}
+#conteudo #enciclopedia a{justify-content:space-between;font-size:16px}
+#conteudo #enciclopedia a span{color:#805a22}
+#conteudo :is(.lr-confira,.lr-leituras,.lr-duvida) :is(button,a):hover{text-decoration:underline;text-underline-offset:5px}
+#conteudo #ciencia a:focus-visible{outline:3px solid #755221;outline-offset:3px}
+@media(max-width:740px){
+#conteudo .lr-feature{grid-template-columns:1fr;gap:21px;margin-bottom:16px}
+#conteudo .lr-feature img{aspect-ratio:2.02}
+#conteudo #enciclopedia{grid-template-columns:1fr 1fr;column-gap:7%}
+#conteudo #enciclopedia a{font-size:15px}
+#conteudo .lr-confira,#conteudo #rox.lr-duvida{font-size:14px;gap:6px;padding-block:6px}
+#conteudo .lr-confira .lr-more{display:none}
+#conteudo .lr-confira a{gap:6px}
+}
+@media(max-width:366px){
+#conteudo .lr-confira,#conteudo #rox.lr-duvida{font-size:13px}
+#conteudo .lr-confira svg{width:16px}
+}
+
+/* Keep the discovery links outside the desktop consent panel's footprint. */
+@media (min-width: 900px) {
+  #conteudo #inicio .origem-rodape,
+  #conteudo #como-funciona.lr-confira {
+    justify-content: flex-start;
+    column-gap: clamp(32px, 6vw, 108px);
+  }
+}
+
+/* The inline ROX link works independently of the visitor's privacy choice.
+   Keep the floating shortcut hidden while the banner occupies its corner. */
+body:has(#lr-privacy) .v25-rox-root[data-open="true"] {
+  visibility: visible;
+  pointer-events: auto;
+  bottom: calc(var(--rox-notice-space, 46dvh + 20px) + 10px);
+}
+body:has(#lr-privacy) .v25-rox-root .v25-rox-launcher { display: none; }
+body:has(#lr-privacy) .v25-rox-dialog {
+  bottom: 0;
+  max-height: min(600px, calc(100dvh - var(--rox-notice-space, 46dvh + 20px) - 20px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+body:has(#lr-privacy) .v25-rox-dialog > :not(.v25-rox-log) { flex-shrink: 0; }
+
+/* ROX follows the same carbon, ivory and gold palette as the homepage. */
+.v25-rox-root .v25-rox-dialog {
+  background:#151514;
+  border-color:#74654b;
+  color:#fbf7ef;
+}
+.v25-rox-dialog .v25-rox-head {
+  background:#151514;
+  padding:10px 10px 10px 14px;
+  border-color:#494238;
+}
+.v25-rox-dialog .v25-rox-head small,
+.v25-rox-dialog .v25-rox-note { color:#d6d0c5; font-size:11px; line-height:1.4; }
+.v25-rox-dialog .v25-rox-msg { overflow-wrap:anywhere; color:#fbf7ef; background:#252522; font-size:14px; line-height:1.45; }
+.v25-rox-dialog .v25-rox-msg[data-who="user"] { color:#fff4de; background:#403626; }
+.v25-rox-dialog .v25-rox-form { border-color:#494238; }
+.v25-rox-dialog .v25-rox-form input {
+  color:#fbf7ef; background:#0d0d0c; border:1px solid #8a8172; font-size:16px;
+}
+.v25-rox-dialog .v25-rox-form input::placeholder { color:#c3bcb1; opacity:1; }
+.v25-rox-dialog .v25-rox-quick button,
+.v25-rox-dialog .lr-rox-actions a {
+  min-height:44px; border:1px solid #8a7857; color:#f7e7c7!important;
+  font-size:13px; background:#242320; border-radius:6px;
+}
+.v25-rox-dialog button { white-space:nowrap; flex-shrink:0; }
+.v25-rox-dialog .v25-rox-close { color:#fbf7ef; }
+.v25-rox-dialog .v25-rox-form button,
+.lfx-page .v25-rox-dialog a.v25-rox-handoff {
+  min-height:44px; color:#17140e; background:#e4c38a; font-size:13px;
+  font-weight:600; border-radius:6px;
+}
+.v25-rox-dialog :is(button,a,input):focus-visible { outline:2px solid #f6d493; outline-offset:2px; }
+.v25-rox-dialog :is(button,a):hover { text-decoration:underline; text-underline-offset:3px; }
+@media (max-height:600px) {
+  .v25-rox-dialog .v25-rox-head { padding-block:4px; }
+  .v25-rox-dialog .v25-rox-log { padding:8px; min-height:70px; }
+  .v25-rox-dialog .v25-rox-form { padding:7px; }
+  .v25-rox-dialog .v25-rox-note { padding:0 9px 7px; }
+  body:not(:has(#lr-privacy)) .v25-rox-root[data-open="true"] { bottom:10px; }
+  body:not(:has(#lr-privacy)) .v25-rox-root[data-open="true"] .v25-rox-dialog {
+    bottom:0; max-height:calc(100dvh - 20px); overflow-y:auto;
+  }
+}
+@media (max-height:420px) and (min-width:656px) {
+  /* Short landscape screens have room beside the 360px privacy banner. */
+  body:has(#lr-privacy) .v25-rox-root[data-open="true"] { right:370px; bottom:10px; }
+  body:has(#lr-privacy) .v25-rox-dialog {
+    width:min(380px,calc(100vw - 380px)); max-height:calc(100dvh - 20px);
+  }
+}
+@media (max-height:420px) {
+  .v25-rox-dialog .v25-rox-head small { display:none; }
+  .v25-rox-dialog .v25-rox-log { min-height:62px; }
+  .v25-rox-dialog .v25-rox-handoff { margin:0 7px 4px; }
+}
+@media (max-height:420px) and (max-width:655px) {
+  /* The disclosure and the composer stay reachable even on small landscape screens. */
+  body:has(#lr-privacy) .v25-rox-head,
+  body:has(#lr-privacy) .v25-rox-form { position:sticky; background:#151514; z-index:1; }
+  body:has(#lr-privacy) .v25-rox-head { top:0; }
+  body:has(#lr-privacy) .v25-rox-form { bottom:0; }
+}
+/* Deixe espaço para os links legais ao chegar ao fim da página com o aviso aberto. */
+@media screen and (min-width: 761px) {
+  body:has(#lr-privacy) .lfx-footer { padding-block-end: 96px; }
+}
+
+@media (scripting:none) { #conteudo #rox.lr-duvida, .v25-rox-root { display:none; } }
+
+/* Keep the gallery and directory usable without requiring a privacy choice. */
+@media (max-width:760px) and (min-height:540px) and (max-height:820px) {
+  body:has(#lr-privacy) #conteudo #inicio .origem-rodape {
+    margin-top:0; padding-top:2px;
+  }
+  body:has(#lr-privacy) #conteudo #inicio .origem-texto {
+    padding-block:clamp(18px, calc(100svh - 600px), 22svh) 3px;
+  }
+}
+@media (max-width:760px) and (min-height:540px) and (max-height:620px) {
+  body:has(#lr-privacy) #conteudo #inicio #hero-title {margin-block:10px}
+  body:has(#lr-privacy) #conteudo #inicio .origem-canais {margin-top:10px}
+}
+@media (min-width:761px) and (max-width:899px) {
+  body:has(#lr-privacy) #conteudo #inicio .origem-rodape {
+    justify-content:flex-start; column-gap:12px;
+  }
+  body:has(#lr-privacy) #conteudo #inicio .origem-indice i {width:36px}
+  body:has(#lr-privacy) #conteudo #inicio .origem-rodape>a {font-size:13px; gap:6px}
+}

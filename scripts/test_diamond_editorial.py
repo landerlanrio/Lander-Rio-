@@ -60,7 +60,10 @@ class Editorial(unittest.TestCase):
             data=json.loads(raw)
             self.assertNotRegex(json.dumps(data),r'"(?:Offer|Product|AggregateRating)"')
             for item in data.get('@graph',[]):
-                if item.get('@type')=='WebPage':self.assertEqual(item['dateModified'],'2026-11-15')
+                if item.get('@type')=='WebPage':
+                    self.assertEqual(item['dateModified'],'2026-12-11')
+                    self.assertIn('<time datetime="2026-12-11">', PAGE)
+                    self.assertIn('<time datetime="2026-11-15">', PAGE)
 
     def test_manufacturer_images_and_no_commercial_handoff(self):
         self.assertIn('Imagens originais do catálogo da Landerpharma, publicadas como mockups',PAGE)
@@ -89,10 +92,11 @@ class Editorial(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(asset.read_bytes()).hexdigest(),record[kind+'_sha256'])
 
     def test_prior_manifest_bytes_are_preserved(self):
-        original=ROOT.parent.parent/'seo-organic-work/lander-rio/site'
-        # If the original local candidate is available, compare immutable manifests.
-        if not original.is_dir():self.skipTest('Historic hashes are checked by verify_site instead')
-        for path in original.glob('manifest*.json'):
-            self.assertEqual(hashlib.sha256(path.read_bytes()).digest(),hashlib.sha256((SITE/path.name).read_bytes()).digest(),path.name)
+        # Published master-rc2 snapshot. manifest-local.json tracks the new release.
+        expected = json.loads((ROOT/'content/organic-immutable-manifests.json').read_text())
+        self.assertEqual(len(expected), 69)
+        for name, digest in expected.items():
+            with self.subTest(name=name):
+                self.assertEqual(hashlib.sha256((SITE/name).read_bytes()).hexdigest(), digest)
 
 if __name__=='__main__':unittest.main(verbosity=2)

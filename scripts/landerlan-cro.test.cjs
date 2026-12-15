@@ -6,7 +6,7 @@ const pages=['index.html','atacado/index.html','varejo/index.html','contato/inde
 test('approved Landerlan Rio identity on conversion and trust routes',()=>{
  for(const p of pages){const html=read('site/'+p);
   assert.match(html,/LANDERLAN RIO/i,p);assert.doesNotMatch(html,/LANDER RIO/,p);
-  assert.match(html,/\/assets\/landerlan-cro\.css\?v=20261205/,p);
+  assert.match(html,/\/assets\/otimiza\/(rio|atendimento-editorial)-[a-f0-9]{12}\.css/,p);
   assert.match(html,/href="https:\/\/landerrio\.com\.br\//,p);
  }
 });

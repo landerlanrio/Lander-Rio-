@@ -1,0 +1,146 @@
+/* Planejador alimentar · leitura, cozinha e compras */
+.nutrition-page .shell {
+  --gold:#e4c282; --paper:#f6f4ee; --muted:#c7c4bc; --line:#393734; --dark:#19191a; --ink:#101011;
+  --lime:var(--gold); color:var(--paper); font-family:"DM Sans",system-ui,sans-serif;
+  font-size:16px; line-height:1.5; width:min(calc(100% - 36px),1060px);
+  overflow-wrap:anywhere; padding:18px 0 48px;
+}
+.nutrition-page .shell [hidden]{display:none!important}
+.nutrition-page .shell :is([data-view],#dietMeals,#shoppingPanel,#dietTrend,.result-heading h2){scroll-margin-top:24px}
+.nutrition-page .shell :is(button,a.primary){font-family:inherit;cursor:pointer;min-height:46px;font-size:15px;border-radius:10px;font-weight:600}
+.nutrition-page .shell button:disabled{opacity:.66;cursor:default}
+.nutrition-page .shell :is(.primary,.primary:hover){background:var(--gold);color:#101011}
+.nutrition-page .shell .primary:hover{background:#f1d59f}
+.nutrition-page .shell :is(.secondary,.ghost,.swap-btn,.swap-option){background:transparent;border-color:#67635c;color:var(--paper)}
+.nutrition-page .shell :is(.secondary,.ghost,.swap-btn,.swap-option):hover {background:#292722}
+.nutrition-page .shell .diet-link{color:var(--gold);font-size:14px;background:none;border:0;padding:4px}
+.nutrition-page .shell .diet-link:hover{text-decoration:underline}
+.nutrition-page .shell :focus-visible, .nutrition-page .shell input[type=radio]:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}
+.nutrition-page .shell :is(h2,h3)[tabindex="-1"]:focus,.nutrition-page .section-head:focus{outline:none}
+.nutrition-page .shell :is(.eyebrow,.nutrition-label){font:500 11px/1.45 "DM Mono",monospace;letter-spacing:.09em;text-transform:uppercase}
+.nutrition-page .shell .eyebrow{color:var(--gold)}
+.nutrition-page .shell :is(.field-help,.disclaimer,.muted,.why,.diet-note,.diet-expand p){font-size:14px;line-height:1.55;color:var(--muted)}
+.nutrition-page .shell h2{font:600 clamp(26px,4vw,37px)/1.1 "DM Sans",sans-serif;letter-spacing:-.04em;text-wrap:balance}
+.nutrition-page .shell h3{font:600 20px/1.25 "DM Sans",sans-serif;letter-spacing:-.025em}
+.nutrition-page .nutrition-hero{padding:22px 0 18px;display:grid;grid-template-columns:minmax(0,1.33fr) minmax(0,1fr);align-items:center;gap:6%}
+.nutrition-page .nutrition-hero h1{margin:12px 0 18px;max-width:13ch;color:var(--paper);font:600 clamp(42px,5.7vw,70px)/1.01 "DM Sans",sans-serif;letter-spacing:-.055em}
+.nutrition-page .nutrition-hero h1 em{display:block;color:var(--gold);font:italic 500 .88em/1.14 "Playfair Display",Georgia,serif;letter-spacing:-.05em}
+.nutrition-page .nutrition-hero p{margin:0 0 16px;font-size:clamp(16px,1.6vw,18px);line-height:1.5;color:#dfdcd6;max-width:46ch}
+.nutrition-page .diet-intro .cta-row{margin:24px 0 14px;gap:10px}
+.nutrition-page .diet-intro .cta-row button{min-height:52px}
+.nutrition-page .diet-intro .lr-breadcrumbs{margin:0 0 24px;padding:0;min-height:0}
+.nutrition-page .diet-example{position:relative;overflow:hidden;margin:0;border-radius:18px;isolation:isolate}
+.nutrition-page .diet-example img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.72)}
+.nutrition-page .diet-example figcaption{position:absolute;inset:auto 0 0;padding:52px 22px 22px;color:var(--paper);background:linear-gradient(transparent,rgba(7,7,7,.87) 48%,#101011)}
+.nutrition-page .diet-example strong{display:flex;justify-content:space-between;align-items:center;font-size:21px;letter-spacing:-.025em}
+.nutrition-page .diet-example small{font-size:14px;color:var(--muted)}
+.nutrition-page .nutrition-topbar{border-top:1px solid var(--line);padding-top:20px;margin-top:32px}
+.nutrition-page .shell .nutrition-topbar .ghost{font-size:13px;padding:10px 12px}
+.nutrition-page .nutrition-topbar .ghost:after{content:none}
+.nutrition-page .shell [data-view]:not([data-view=landing]){max-width:800px;margin-inline:auto}
+.nutrition-page .shell .step-meta{color:var(--paper);font-size:15px;font-weight:600;margin:0 0 5px;gap:12px}
+.nutrition-page .shell .progress{margin-bottom:20px;background:#363331}
+.nutrition-page .shell .panel{padding:clamp(18px,3vw,32px);border-radius:16px}
+.nutrition-page .step h2{margin-top:0}
+.nutrition-page .step>p{font-size:15px;line-height:1.5}
+.nutrition-page .shell .option-grid{gap:8px;margin-bottom:20px}
+.nutrition-page .step:first-child .option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nutrition-page .shell .option{display:flex;position:relative}
+.nutrition-page .shell .option span{display:flex;align-items:center;width:100%;font-size:15px;line-height:1.3;border-radius:10px;border-color:#68655c;padding:12px 14px;min-height:52px}
+.nutrition-page .shell .option input:checked+span{border-color:var(--gold);background:#31291d}
+.nutrition-page .shell .option input{top:50%;left:10px}
+.nutrition-page .shell .checkbox{line-height:1.45;font-size:15px}
+.nutrition-page .step .checkbox{border-top:1px solid var(--line);padding:12px 0}
+.nutrition-page .shell .field-grid,.nutrition-page .shell .checkin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:end}
+.nutrition-page .shell .field{min-width:0;margin-bottom:16px;gap:6px}
+.nutrition-page .shell .field label{font-size:14px;color:var(--paper);line-height:1.35;margin:0}
+.nutrition-page .shell .field :is(input,select,textarea),.nutrition-page #dietDays{border:1px solid #706c62;background:var(--ink);border-radius:9px;color:var(--paper);height:auto;min-width:0;padding:12px;min-height:48px;color-scheme:dark;font-size:16px}
+.nutrition-page .shell .field :is(input,textarea)::placeholder{color:#aba79f;opacity:1}
+.nutrition-page .shell .field [aria-invalid=true]{border-color:#ffb6a0}
+.nutrition-page .shell .field+.field-help{margin:-6px 0 21px}
+.nutrition-page .shell .diet-expand{border-block:1px solid var(--line);margin-top:6px;color:var(--muted)}
+.nutrition-page .shell .diet-expand summary{font-size:15px;font-weight:600;color:var(--gold);cursor:pointer;min-height:50px;padding:14px 0;line-height:1.4}
+.nutrition-page .shell .wizard-actions{background:none;position:static;margin-top:16px}
+.nutrition-page .shell .wizard-actions button{padding:14px 10px}
+.nutrition-page .shell #prevBtn{flex:.5}
+.nutrition-page .shell .review-summary{display:block;margin:0}
+.nutrition-page .shell .review-summary>div{padding:8px 0 12px;border:0;border-top:1px solid var(--line)}
+.nutrition-page .shell .review-summary dd{margin-top:0;color:var(--muted);font-size:15px}
+.nutrition-page .shell .review-summary button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:none;border:0;color:var(--gold);font-size:14px;padding:0}
+.nutrition-page .shell .review-summary button span{font-size:17px;color:var(--paper)}
+.nutrition-page .diet-notice,.nutrition-page #dietStorage{background:#30271a;border-left:3px solid var(--gold);padding:12px 16px;font-size:15px}
+.nutrition-page .shell #dietAccess h3{margin-top:32px}
+.nutrition-page .shell .gate .lr-tool-preview{margin-bottom:0}
+.nutrition-page .shell .gate #gateBackBtn{margin:16px auto}
+.nutrition-page .shell .gate .preview-score{margin:12px 0 4px;color:var(--gold)}
+.nutrition-page .shell .gate h2{margin:12px 0}
+.nutrition-page .diet-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.nutrition-page .shell .diet-quick button{padding:12px 4px}
+.nutrition-page .shell .dash-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:10px}
+.nutrition-page .shell .dash-hero .macro-grid{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.nutrition-page .shell .dash-hero .metric{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.nutrition-page .shell .dash-hero .metric span{font-size:14px}
+.nutrition-page .shell .dash-hero .muted{margin:10px 0 0}
+.nutrition-page .shell .big-number{font:600 54px/1.1 "DM Sans",sans-serif}
+.nutrition-page .shell .section-head{display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.nutrition-page .shell .food-row small,.nutrition-page .shell .food-macros{font-size:13px}
+.nutrition-page .shell .food-row b{color:var(--gold)}
+.nutrition-page .shell .meal-head{flex-wrap:wrap;border-color:#45423d}
+.nutrition-page .shell .meal-head h3{font-size:22px}
+.nutrition-page .shell .swap-option,.nutrition-page .shell .dialog-head{gap:14px}
+.nutrition-page .shell .swap-option small{font-size:13px}
+.nutrition-page .shell .swap-option>span:last-child{color:var(--gold);font-size:14px}
+.nutrition-page #shoppingPanel label,.nutrition-page .diet-count{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px}
+.nutrition-page .shell .shopping{align-items:start}
+.nutrition-page .shell .shop-group h3{margin:0 0 8px;font-size:19px}
+.nutrition-page .shop-group label{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px 0;min-height:52px;border-top:1px solid #393734;font-size:15px;cursor:pointer}
+.nutrition-page .shop-group label small{font-size:13px;color:var(--muted)}
+.nutrition-page .shop-group label input{margin:0;accent-color:var(--gold);width:21px;height:21px}
+.nutrition-page .shop-group label input:checked+span{text-decoration:line-through;color:#aaa69f}
+.nutrition-page .shop-group label b{white-space:nowrap;color:var(--gold);font-size:15px}
+.nutrition-page .shell #dietReturn{margin-top:12px}
+.nutrition-page .shell .adjustment{background:#29251f}
+@media screen{
+  body.nutrition-page{background:#101011;color:#f6f4ee}
+  .nutrition-page .shell .panel{background:#19191a;border-color:#393734}
+}
+@media(max-width:760px){
+  .nutrition-page .nutrition-hero{grid-template-columns:1fr;gap:8px;padding:4px 0}
+  .nutrition-page .nutrition-hero h1{font-size:clamp(42px,11.6vw,64px)}
+  .nutrition-page .diet-intro .lr-breadcrumbs{margin-bottom:12px}
+  .nutrition-page .diet-intro .cta-row{margin:18px 0 14px}
+  .nutrition-page .diet-intro .cta-row button{width:100%;padding:13px}
+  .nutrition-page .diet-example{height:clamp(210px,58vw,310px)}
+  .nutrition-page .diet-example img{object-position:50% 46%}
+  .nutrition-page .shell .dash-hero{grid-template-columns:1fr}
+  .nutrition-page .shell .step:first-child .option span{font-size:14px;min-height:60px;padding:10px}
+  .nutrition-page .shell .checkin-grid{grid-template-columns:1fr}
+  .nutrition-page .shell .field-grid{column-gap:10px}
+  .nutrition-page .shell .field :is(input,select,textarea){padding:10px}
+  .nutrition-page .shell .shopping{grid-template-columns:1fr}
+}
+@media(max-width:370px){
+  .nutrition-page .shell{width:calc(100% - 28px)}
+  .nutrition-page .shell .panel{padding:16px 14px}
+  .nutrition-page .shell .diet-quick button,.nutrition-page .shell .wizard-actions button{font-size:14px}
+  .nutrition-page .shell .field label{font-size:13px}
+  .nutrition-page .shell .step:nth-child(3) .field-grid{grid-template-columns:1fr}
+  .nutrition-page .shell .swap-option{display:block}
+  .nutrition-page .shell .swap-option>span:last-child{display:block;margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){.nutrition-page .shell *{transition:none!important;animation:none!important}}
+@media print{
+  .nutrition-page .shell .diet-quick,.nutrition-page .shell :is(#dietReturn,#dietClear,.nutrition-topbar,.lr-perf-link,#downloadBtn,.diet-expand){display:none!important}
+  .nutrition-page .shell *{color:#111!important}
+  .nutrition-page .shop-group label,.nutrition-page .food-row{break-inside:avoid}
+}
+.nutrition-page .shell .gate .lr-tool-preview{border:1px solid #655436;background:#211f1b;color:var(--paper);border-radius:12px}
+.nutrition-page .shell .gate .lr-tool-preview :is(p,li,small){color:#dfd9ce}
+.nutrition-page .shell .gate .lr-tool-preview h3{color:var(--gold)}
+.nutrition-page .shell .step h3{margin:18px 0 14px}
+.nutrition-page .shell .diet-notice{margin-bottom:14px}
+.nutrition-page .shell .error{margin:8px 0 12px;line-height:1.45}
+.nutrition-page .shell .gate .error{text-align:left}
+.nutrition-page .shell .step .option-grid:has([aria-invalid=true]) span{border-color:#ffb6a0}
+.nutrition-page .shell .diet-example figcaption strong{gap:16px}
+.nutrition-page .shell .diet-example figcaption strong span{white-space:nowrap}

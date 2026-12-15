@@ -114,3 +114,31 @@ test('campaign signals, unapproved and internal referrers stay private', () => {
     assert.equal(page('', 'granted', '/', url).calls('config')[0][2].page_referrer, '');
   }
 });
+
+test('origin hint is per eligible visit only, without terms, paths or raw referral URLs',()=>{
+  for (const [ref,expected] of [['https://www.google.com.br/search?q=private-term','google'],
+   ['https://l.instagram.com/?u=private-term','instagram'],['https://www.instagram.com/p/private-term','instagram']]){
+    const p=page('', 'granted','/',ref);
+    const api=p.window.LanderMeasurement;
+    assert.equal(api.getSnapshot()[0].entry_channel,expected);
+    assert.equal(api.getAttribution().source,undefined);
+    api.push('whatsapp_open_click');
+    assert.equal(api.getSnapshot().at(-1).entry_channel,undefined);
+    assert.doesNotMatch(JSON.stringify(api.getSnapshot()),/private-term|https:/);
+    assert.doesNotMatch(JSON.stringify(p.window.dataLayer),/private-term|entry_channel/);
+  }
+});
+test('no guessed channel on ad clicks, tagged, private, untrusted or excluded pages',()=>{
+  const good='https://www.google.com/';
+  for(const [q,ref] of [['?utm_source=ig&utm_medium=social',good],['?utm_term=redacted',good],
+    ['?gclid=private',good],['?FBCliD=private',good],['','https://user@www.google.com/'],
+    ['','https://www.instagram.com.untrusted.test/'],['','https://landerrio.com.br/marcas/'],['','']]){
+    const p=page(q,'granted','/',ref);
+    assert.equal(p.window.LanderMeasurement.getSnapshot()[0].entry_channel,undefined);
+  }
+  for(const p of [page('','denied','/',good),page('?utm_source=ig','granted','/marcas/',good),
+    page('','granted','/enciclopedia/',good),page('','granted','/meu-treino/',good)]){
+    assert.equal(p.window.LanderMeasurement.getSnapshot().length,0);
+    assert.equal(p.window.LanderMeasurement.getAttribution().source,undefined);
+  }
+});

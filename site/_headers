@@ -25,3 +25,251 @@
 
 /release.json
   Cache-Control: no-store
+  X-Robots-Tag: noindex
+
+/meu-treino/*
+  Cache-Control: no-cache, must-revalidate
+  X-Robots-Tag: noindex, follow
+
+/meu-treino/sw.js
+  Cache-Control: no-store, must-revalidate
+  Service-Worker-Allowed: /meu-treino/
+
+/assets/otimiza/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/social/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/dieta/food-data-manifest.json
+  X-Robots-Tag: noindex
+
+/enciclopedia/assets/catalogo.json
+  X-Robots-Tag: noindex
+
+/manifest-cadernos-brand-20261207.json
+  X-Robots-Tag: noindex
+
+/manifest-commercial-capture-20261122.json
+  X-Robots-Tag: noindex
+
+/manifest-contato-editorial-20261208.json
+  X-Robots-Tag: noindex
+
+/manifest-conteudos-font-preload-20261207.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc10.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc11.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc12.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc13.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc14.1.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc14.2.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc14.3.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc14.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc2.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc3.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc4.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc5.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc6.1.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc6.2.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc6.3.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc6.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc8.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026-rc9.json
+  X-Robots-Tag: noindex
+
+/manifest-digital-flagship-2026.json
+  X-Robots-Tag: noindex
+
+/manifest-editorial-instagram-20261204.json
+  X-Robots-Tag: noindex
+
+/manifest-email-20261205.json
+  X-Robots-Tag: noindex
+
+/manifest-flagship-v25.json
+  X-Robots-Tag: noindex
+
+/manifest-ga4-attribution-20261202.json
+  X-Robots-Tag: noindex
+
+/manifest-guardas-editoriais-20261208.json
+  X-Robots-Tag: noindex
+
+/manifest-home-mobile-spacing-20261207.json
+  X-Robots-Tag: noindex
+
+/manifest-home-nome-acessivel-20261208.json
+  X-Robots-Tag: noindex
+
+/manifest-home-resize-local-20261206.json
+  X-Robots-Tag: noindex
+
+/manifest-imc-editorial-20261208.json
+  X-Robots-Tag: noindex
+
+/manifest-indexacao-20261208.json
+  X-Robots-Tag: noindex
+
+/manifest-indexacao-reconciliacao-20261206.json
+  X-Robots-Tag: noindex
+
+/manifest-landerlan-cro-20261205.json
+  X-Robots-Tag: noindex
+
+/manifest-landerlan-hub-20261206.json
+  X-Robots-Tag: noindex
+
+/manifest-landerlan-origem-20261210-r2.json
+  X-Robots-Tag: noindex
+
+/manifest-landerlan-origem-20261211-r3.json
+  X-Robots-Tag: noindex
+
+/manifest-landerlan-origem-20261211-r4.json
+  X-Robots-Tag: noindex
+
+/manifest-landerlan-origem-20261212-canais.json
+  X-Robots-Tag: noindex
+
+/manifest-landerlan-performance-20261210-r1.json
+  X-Robots-Tag: noindex
+
+/manifest-landerlan-produtos-20261210.json
+  X-Robots-Tag: noindex
+
+/manifest-landerlan-seo-gold-canais-20261212.json
+  X-Robots-Tag: noindex
+
+/manifest-landerlan-tools-20261206.json
+  X-Robots-Tag: noindex
+
+/manifest-marcas-criterios-editoriais-20261208.json
+  X-Robots-Tag: noindex
+
+/manifest-navigation-recovery-20261208.json
+  X-Robots-Tag: noindex
+
+/manifest-openseo-20261112.json
+  X-Robots-Tag: noindex
+
+/manifest-organic-authority-pilot-20261208.json
+  X-Robots-Tag: noindex
+
+/manifest-performance-app-20261210.json
+  X-Robots-Tag: noindex
+
+/manifest-prumo-educacional-20261205.json
+  X-Robots-Tag: noindex
+
+/manifest-prumo-reconcile-20261207.json
+  X-Robots-Tag: noindex
+
+/manifest-prumo-reconciliacao-20261206.json
+  X-Robots-Tag: noindex
+
+/manifest-reconciliacao-deploy-20261207.json
+  X-Robots-Tag: noindex
+
+/manifest-redirects-20261204.json
+  X-Robots-Tag: noindex
+
+/manifest-titan-v1.json
+  X-Robots-Tag: noindex
+
+/manifest-v23-10.json
+  X-Robots-Tag: noindex
+
+/manifest-v23-2.json
+  X-Robots-Tag: noindex
+
+/manifest-v23-3.json
+  X-Robots-Tag: noindex
+
+/manifest-v23-4.json
+  X-Robots-Tag: noindex
+
+/manifest-v23-6.json
+  X-Robots-Tag: noindex
+
+/manifest-v23-7.json
+  X-Robots-Tag: noindex
+
+/manifest-v23-8.json
+  X-Robots-Tag: noindex
+
+/manifest-v23-9.json
+  X-Robots-Tag: noindex
+
+/manifest-website-audit-20261203.json
+  X-Robots-Tag: noindex
+
+/manifest-website-identidade-20261210.json
+  X-Robots-Tag: noindex
+
+/manifest-website-release-20261203.json
+  X-Robots-Tag: noindex
+
+/manifest-website-remediacao-20261209.json
+  X-Robots-Tag: noindex
+
+/manifest-whatsapp-cta-20261205.json
+  X-Robots-Tag: noindex
+
+/manifest-wordmark-accessible-20261207.json
+  X-Robots-Tag: noindex
+
+/netlify.toml
+  X-Robots-Tag: noindex
+
+/recursos/diario-de-treino-landerlan-rio.xlsx
+  Content-Disposition: attachment; filename="Diario-de-Treino-Landerlan-Rio.xlsx"
+  X-Robots-Tag: noindex
+
+/manifest-local.json
+  X-Robots-Tag: noindex
+
+/api/instagram/latest
+  Cache-Control: no-store
+
+/ferramentas/ficha-de-treino-pdf/ficha-de-treino.pdf
+  X-Robots-Tag: noindex
+  Link: <https://landerrio.com.br/ferramentas/ficha-de-treino-pdf/>; rel="canonical"
+
+/recursos/lista-de-compras-semanal-landerlan-rio.pdf
+  X-Robots-Tag: noindex

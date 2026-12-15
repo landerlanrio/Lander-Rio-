@@ -7,7 +7,7 @@
 .reference-rc6 .lfx-brand-tile .lfx-brand-count{color:#504b44;text-shadow:none}
 
 /* Scoped editorial archive: static HTML, no new runtime dependency. */
-.brand-archive{--ba-bg:#101211;--ba-text:#f1f0eb;--ba-soft:#b7bbb5;--ba-line:#343834;--ba-lime:#d3ed8c;margin:0;background:var(--ba-bg);color:var(--ba-text);font-family:'DM Sans',Arial,sans-serif;font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.brand-archive{--ba-bg:#101211;--ba-text:#f1f0eb;--ba-soft:#b7bbb5;--ba-line:#343834;--ba-lime:#d6a84a;margin:0;background:var(--ba-bg);color:var(--ba-text);font-family:'DM Sans',Arial,sans-serif;font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .brand-archive *{box-sizing:border-box}
 .brand-archive a{color:inherit;text-underline-offset:5px}
 .brand-archive a:focus-visible{outline:3px solid var(--ba-lime);outline-offset:5px;border-radius:2px}

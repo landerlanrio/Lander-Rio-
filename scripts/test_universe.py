@@ -24,6 +24,12 @@ class Universe(unittest.TestCase):
                 if not target.exists(): errors.append((str(p.relative_to(S)),a['href']))
                 elif u.fragment and target.suffix=='.html':
                     ids={b.get('id') for _,b in Doc(target.read_text()).tags}
+                    if target == S/'meu-treino/index.html':
+                        # The local diary routes by fragment instead of DOM IDs.
+                        app=(S/'meu-treino/app.js').read_text()
+                        self.assertIn('location.hash.slice(1)', app)
+                        routes=re.search(r"const pages=\[([^]]+)\]",app)
+                        ids.update(re.findall(r"'(\w+)'",routes[1]))
                     if unquote(u.fragment) not in ids: errors.append((str(p.relative_to(S)),a['href']))
         self.assertEqual(errors,[])
     def test_radar_is_reachable_from_the_editorial_hub_and_its_generator(self):
@@ -35,12 +41,13 @@ class Universe(unittest.TestCase):
                 self.assertIsNotNone(science)
                 links = re.findall(r'<a href="/radar-performance/">(.*?)</a>', science[1], re.S)
                 self.assertEqual(len(links), 1)
-                self.assertIn('Radar Performance', re.sub(r'<[^>]+>', '', links[0]))
+                expected = 'Como comparar séries com a mesma carga' if name == 'rendered' else 'Radar Performance'
+                self.assertIn(expected, re.sub(r'<[^>]+>', '', links[0]))
 
     def test_indexable_sitemap_matches_robots_and_canonical(self):
         ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
         urls=[e.text for e in ET.parse(S/'sitemap.xml').findall('.//s:loc',ns)]
-        expected_count = 59 if (S/'manifest-digital-flagship-2026-rc14.3.json').exists() else 46
+        expected_count = 61
         self.assertEqual(len(urls), expected_count); self.assertEqual(len(urls),len(set(urls)))
         for url in urls:
             p=S/urlsplit(url).path.lstrip('/')
@@ -75,11 +82,11 @@ class Universe(unittest.TestCase):
         reviewed = 0
         for guide in guides:
             source = guide.read_text()
-            if 'Revisão editorial · ' not in source:
+            if 'Texto atualizado em ' not in source:
                 continue
             reviewed += 1
             with self.subTest(guide=guide.parent.name):
-                label = re.search(r'Revisão editorial · <time datetime="([^"]+)">([^<]+)</time>', source)
+                label = re.search(r'Texto atualizado em <time datetime="([^"]+)">([^<]+)</time>', source)
                 self.assertIsNotNone(label)
                 day = date.fromisoformat(label[1])
                 self.assertEqual(label[2], day.strftime('%d/%m/%Y'))
@@ -87,6 +94,7 @@ class Universe(unittest.TestCase):
                 nodes = [node for block in map(json.loads, blocks) for node in block.get('@graph', [block])]
                 article, = [node for node in nodes if node.get('@type') == 'Article']
                 self.assertEqual(article['dateModified'], label[1])
+        self.assertEqual(reviewed, len(guides))
         self.assertGreater(reviewed, 0)
 
     def test_caderno_article_matches_the_visible_headline_and_sources(self):
@@ -106,7 +114,7 @@ class Universe(unittest.TestCase):
                 self.assertNotEqual(article['@id'], page['@id'])
                 headline = re.search(r'<h1[^>]*>(.*?)</h1>', source, re.S)[1]
                 self.assertEqual(article['headline'], unescape(re.sub(r'<[^>]+>', '', headline)))
-                references = re.search(r'<section class="sources">(.*?)</section>', source, re.S)[1]
+                references = re.search(r'<section class="sources"[^>]*>(.*?)</section>', source, re.S)[1]
                 urls = [attrs['href'] for tag, attrs in Doc(references).tags if tag == 'a']
                 self.assertTrue(urls)
                 self.assertEqual(article['citation'], urls)
@@ -133,17 +141,21 @@ class Universe(unittest.TestCase):
         after=(S/'index.html').read_text()
         extract=lambda s:re.search(r'<section\b[^>]*id="inicio"[^>]*>.*?</section>',s,re.S)[0]
         old,new=extract(before),extract(after)
-        original_picture = re.search(r'<picture.*?</picture>', old, re.S)[0]
-        mobile_avif = '/assets/flagship-hero-mobile-rc2.avif'
-        responsive_picture = original_picture.replace(
-            f'srcset="{mobile_avif}"',
-            f'sizes="100vw" srcset="/assets/home/home-hero-mobile-rc2-756.avif 756w, {mobile_avif} 864w"',
-        ).replace('fetchpriority="high"', 'fetchpriority="auto"')
-        self.assertEqual(re.search(r'<picture.*?</picture>', new, re.S)[0], responsive_picture)
-        self.assertEqual(re.search(r'<h1.*?</h1>', old, re.S)[0], re.search(r'<h1.*?</h1>', new, re.S)[0])
+        self.assertIn('/assets/flagship-hero-mobile-rc2.avif', old)
+        self.assertIn('/assets/flagship-hero-mobile-rc2.avif', new)
+        # The live opening is now the Rio photo. Pin both widths and keep the original gallery.
+        images = {'origem.webp': 'f1fcc66c83affb5d8946410e197104e8238eea357d7366967bb7ff299502477c',
+                  'origem-768.webp': '99886014e1ab8310fcfbe24597ea197e9b583686b1ef458d6ae38de2412a5187'}
+        picture = re.search(r'<picture.*?</picture>', new, re.S)[0]
+        for filename, digest in images.items():
+            self.assertIn('/assets/maison/' + filename, picture)
+            self.assertEqual(hashlib.sha256((S/'assets/maison'/filename).read_bytes()).hexdigest(), digest)
+        self.assertIn('fetchpriority="high"', picture)
+        headline = re.search(r'<h1.*?>(.*?)</h1>', new, re.S)[1]
+        self.assertEqual(re.sub(r'<[^>]+>', '', headline).strip(), 'A força tem origem.')
         hero_links=[a for t,a in Doc(new).tags if t=='a' and a.get('data-placement')=='hero']
         self.assertEqual(len(hero_links), 3)
-        primary, *routes = hero_links
+        *routes, primary = hero_links
         self.assertEqual(primary.get('data-profile'), 'geral')
         self.assertIn('data-wa', primary)
         self.assertTrue(primary['href'].startswith('https://wa.me/5521920043538?text='))

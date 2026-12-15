@@ -1,28 +1,23 @@
 {
-  "release": "website-release-20261203",
-  "version": "website-release-20261203",
-  "prepared_on": "2026-12-03",
+  "release": "lander-rio-20261214-canais-v2",
+  "version": "lander-rio-20261214-canais-v2",
+  "prepared_on": "2026-12-14",
   "site_id": "1632727b-a57d-4edb-85f7-9fc99bc98842",
-  "base_package": "LANDER_RIO_RC10_SITE_DEPLOY.zip",
   "required_workout_endpoint_version": "1.1.0-contact-only-20261106",
-  "release_note": "Revisão para homologação do site e da captação comercial.",
+  "release_note": "Navegação móvel, origem de visitas com consentimento e verificação IndexNow.",
   "integrated_module": "enciclopedia-bodybuilding-v1-2026-11-09",
   "status": "release-candidate",
-  "manifest": "manifest-website-release-20261203.json",
-  "enciclopedia_release": "v23.8",
-  "enciclopedia_status": "pre-publicação; revisão científica externa pendente",
-  "production_deploy_at_audit": "6afe96a8a12db106eae1b9cd",
+  "manifest": "manifest-local.json",
+  "enciclopedia_release": "v23.9",
+  "enciclopedia_status": "35 fichas com fontes. Revisão clínica independente pendente.",
+  "production_deploy_at_audit": "6b206dbdb2e3b6971c21a5c0",
   "integration_status": {
-    "rox_local": "offline-rules-preserved",
+    "rox_local": "local-intent-classifier",
     "external_ai": "no-new-activation",
-    "crm_write": "disabled; manual recovery tested with simulated CRM",
-    "commercial_capture": "Verificada em infraestrutura isolada; homologação hospedada desta revisão pendente."
+    "crm_write": "Operação privada separada. Sem sincronização automática no site.",
+    "commercial_capture": "Recebimento pela função comercial v3. O formulário não gera venda ou inscrição em marketing."
   },
-  "visual_provenance": "Hero: imagens selecionadas pelo usuário, preservadas desde RC2. Logos: 14 arquivos recebidos e selecionados em 13/11/2026, WebP proporcional, sem recriação, retoque ou remoção de fundo. Ver docs/LOGOS_RC5_ASSETS.json. A seleção não comprova vínculo oficial com fabricantes.",
-  "source_branch": "release/website-deploy-20261203",
-  "recovered_base": "LANDER_RIO_TITAN_RC2_FONTE.zip",
-  "previous_candidate_commit": "e412a6eccaed51681d6dd47e7f33c19e47f4fb17",
-  "source_base_commit": "e412a6eccaed51681d6dd47e7f33c19e47f4fb17",
+  "visual_provenance": "Abertura com a imagem “Atleta diante do Pão de Açúcar” do acervo do usuário convertida para WebP. Galeria com duas imagens da versão anterior. O diretório usa os 14 logotipos anteriores. A inclusão de marcas não comprova vínculo oficial com fabricantes.",
   "indexability_held_routes": [
     "/enciclopedia/substancias/anastrozol/",
     "/enciclopedia/substancias/boldenona/",
@@ -64,63 +59,49 @@
     "/marcas/synedica/",
     "/marcas/alpha-laboratory/"
   ],
-  "revision": "website-release-1",
-  "previous_release_changes": [
-    "GA4 e CSP reconciliados com os arquivos publicados em 14/11; nenhuma ativação nova.",
-    "Teste da Hero utiliza fixture RC9 com hash, permitindo verificar pacotes sem histórico Git.",
-    "Artigo sobre descanso entre séries com fonte, limites da evidência, links no hub e na home.",
-    "Remoção de identificação pessoal; apresentação exclusivamente institucional.",
-    "Dois CTAs de tamanho equivalente e atendimento explicado em três passos.",
-    "Busca de marcas sempre visível, linhas pesquisáveis e diretório antes do destaque.",
-    "Assinatura e navegação comuns; páginas de equipe e política editorial.",
-    "Portfólios com mapa visual por linha; ROX reduzido a guia de navegação.",
-    "Universo de Marcas: diretório com busca, filtros, 14 perfis, 43 FAQs e dados estruturados; Gold ampliada na URL existente.",
-    "Hub editorial por assunto; um novo guia de peptídeos com 5 fontes e três guias ampliados; relações de leitura corrigidas.",
-    "Indexação suspensa no candidato para 35 fichas científicas sem revisão e 4 identidades incompletas; conteúdo e URLs preservados.",
-    "Home preservada; seção editorial antes das ferramentas. Logos originais uniformes sem alterações binárias.",
-    "14 logos com superfície branca uniforme sem editar os arquivos; 14 perfis próprios, diretório reconstruído e 3 links genéricos corrigidos. 67 referências de produtos atribuídas a fontes em 12 marcas.",
-    "Corrigidos contraste do botão de contato do ROX e mensagem do CTA genérico. Hero sem logos e galeria de 14 marcas mantidas.",
-    "Removidas as quatro logos da Hero: Landerlan, Topharma, Life Peptídeos e Oxygen KW Pharma. Galeria abaixo, fotos, CTAs e demais conteúdos preservados.",
-    "14 imagens mais recentes substituem os logos anteriores; Éticos, Quimfa e Indufar agora têm arquivos individuais, sem recortes; formatos WebP proporcionais e carregamento diferido na galeria.",
-    "Links de 35 verbetes corrigidos para contraste e distinção visual; setas decorativas vetoriais eliminam glifos ausentes.",
-    "Texto comercial maior, rótulos legíveis, foco e toque refinados; variantes proporcionais dos quatro logos da Hero reduzem seu peso de 233.070 para 61.158 bytes.",
-    "12 arquivos enviados integrados como 14 marcas, preservando cores e proporções; grade Hero mobile 2×2 e galeria interativa.",
-    "Hero mobile 864×1536 e desktop 1536×864 com picture/AVIF/WebP/JPEG e ajuste de posição dos textos.",
-    "Homepage reconstruída com direção Cinematic Performance Monolith, CSS leve e enhancement progressivo.",
-    "Jornadas atacado e varejo, diretório de marcas informativo, busca local e contato contextual.",
-    "81 páginas, ferramentas, SEO, redirects e integrações existentes preservados.",
-    "Eventos de Hero, perfil comercial e marcas sujeitos a consentimento, sem dados digitados.",
-    "Preferência por movimento reduzido, fallback sem JavaScript e imagens AVIF/WebP."
+  "previous_release": "lander-rio-20261213",
+  "validation_scope": "Base imediata conferida contra o inventário do deploy anterior. A versão pública ativa é identificada pelo provedor Netlify.",
+  "source_commits": {
+    "pr48": "6f0c1e06f78d7de43650c4ccbce8a54aef691611",
+    "pr49": "3089373a11460b4fc7a2cfefb13c3a01ebf2d042",
+    "merge_base": "9aeb53cb361a41ad7161e2c36a4ebd68a78a639a",
+    "main_at_check": "2d41d4c7ad8ba8106baac39c923d3722428d88a8"
+  },
+  "diary": {
+    "url": "/meu-treino/",
+    "catalog_size": 87,
+    "indexed": false,
+    "data": "browser-local",
+    "cache": "c6b8a9c86216c30f"
+  },
+  "home_motion": {
+    "amount": 43,
+    "placement": "home",
+    "effect": "embalagens",
+    "new_catalog": false,
+    "individual_links": false,
+    "anchor": "#movimento",
+    "after": "#marcas",
+    "reduced_motion": "hidden"
+  },
+  "integrated_candidates": [
+    "landerlan-origem-20261212-canais",
+    "landerlan-gold-seo-20261212"
   ],
-  "changes": [
-    "Home com folha de estilos consolidada, fontes locais e imagens responsivas.",
-    "Varejo e Enciclopédia com menos CSS bloqueante.",
-    "Versão de mensuração atualizada e manifesto da correção de atribuição publicada preservado.",
-    "CTAs Hero encaminham para Varejo e Revendedores.",
-    "Formulários comerciais com confirmação apenas após recibo do armazenamento.",
-    "Chave de idempotência preservada para clique duplo e repetição após timeout.",
-    "Origem e intenção recuperáveis; CRM fora da transação de recebimento.",
-    "Evento commercial_request_saved separado de WhatsApp e cadastros de ferramentas.",
-    "Os 339 caminhos da baseline oficial foram conciliados com o ZIP do deploy identificado em production_deploy_at_audit."
-  ],
-  "previous_candidate": "website-audit-20261203",
-  "publication_state": "environment_specific",
-  "rc13_changes": [
-    "Dois modelos CSV públicos sem cadastro e sem coleta de dados.",
-    "Cinco páginas existentes aprimoradas; URLs e formulários preservados.",
-    "Metadados, breadcrumbs visíveis e JSON-LD alinhados ao conteúdo.",
-    "Auditoria GSC/GA4, mapa de palavras-chave e evidências mantidos fora da pasta publicada."
-  ],
-  "previous_release": "website-audit-20261203",
+  "performance_app": {
+    "version": "performance-app-20261210",
+    "manifest": "manifest-performance-app-20261210.json",
+    "source_base_commit": "9aeb53cb361a41ad7161e2c36a4ebd68a78a639a",
+    "status": "included",
+    "route": "/meu-treino/",
+    "storage": "browser-local"
+  },
+  "source_base_commit": "2defac9ead5909abcc69c97c30cd2d0251ef7f1a",
   "source_reconciled": true,
-  "source_reconciliation": "O inventário histórico de 339 caminhos foi conferido com o conteúdo servido pelo domínio antes desta revisão. Foram identificados o processamento da Netlify e o manifesto adicional da correção de atribuição.",
-  "publication_gates": [
-    "final-candidate-hosted-recheck",
-    "production-storage-and-routing-health",
-    "post-publication-receipt-and-analytics-verification"
-  ],
-  "source_archive_sha256": "1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574",
-  "source_archive_file_count": 339,
-  "publication_evidence": "Homologação e produção usam pacotes separados, gerados do mesmo commit. A publicação é comprovada pelo deploy ativo do provedor e pela versão entregue no domínio.",
-  "validation_scope": "Consulte as evidências da revisão e o identificador do deploy ativo para confirmar o ambiente servido."
+  "historical_source_archive": {
+    "file_count": 339,
+    "sha256": "1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574"
+  },
+  "measurement_version": "web-20261214-v2",
+  "previous_version": "lander-rio-20261214-organic-360"
 }

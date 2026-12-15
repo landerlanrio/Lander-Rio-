@@ -20,14 +20,14 @@ if(shareSearch){shareSearch.addEventListener('click',()=>{
  if(search&&search.value.trim())u.searchParams.set('q',search.value.trim());
  if(category&&category.value!=='Todos')u.searchParams.set('categoria',category.value);
  if(source&&source.value!=='todos')u.searchParams.set('origem',source.value);
- shareLink(u.href,'LANDER RIO — pesquisa na enciclopédia');
+ shareLink(u.href,'LANDERLAN RIO — pesquisa na enciclopédia');
 });}
 const shareComparison=document.getElementById('lr-share-comparison');
 if(shareComparison){shareComparison.addEventListener('click',()=>{
  const selected=(document.getElementById('compare-dock')?.dataset.selected||'').split(',').filter(Boolean).slice(0,2);
  if(selected.length!==2){feedback('Selecione duas substâncias antes de compartilhar.');return;}
  const u=new URL(location.pathname,location.origin);u.searchParams.set('compare',selected.join(','));
- shareLink(u.href,'LANDER RIO — comparação científica');
+ shareLink(u.href,'LANDERLAN RIO — comparação científica');
 });}
 const shareArticle=document.getElementById('lr-share-article');
 if(shareArticle){shareArticle.addEventListener('click',()=>shareLink(location.href,document.title));}

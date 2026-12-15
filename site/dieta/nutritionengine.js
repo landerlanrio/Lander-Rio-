@@ -1,4 +1,4 @@
-import { screenSafety, validateProfile } from './safety.js';
+import { screenSafety, validateProfile, validCheckin } from './safety.js';
 
 const clamp = (v,min,max) => Math.max(min, Math.min(max,v));
 
@@ -86,14 +86,20 @@ export function calculateTargets(p) {
   };
 }
 
-export function adaptCalories({currentCalories, goal, checkins}) {
-  const valid = (checkins||[])
-    .filter(c => Number.isFinite(+c.weight) && Number.isFinite(+c.adherence) && c.date)
+export function adaptCalories({currentCalories, bmr, goal, checkins}) {
+  const valid = (Array.isArray(checkins) ? checkins : [])
+    .filter(validCheckin)
     .sort((a,b)=>new Date(a.date)-new Date(b.date));
   if (valid.length < 3) return { change:0, next:currentCalories, reason:'Ainda há poucos dados. Registre pelo menos três médias semanais antes de recalibrar calorias.' };
   const last = valid.slice(-3);
-  const spanDays=(new Date(last[last.length-1].date)-new Date(last[0].date))/86400000;
-  if (!Number.isFinite(spanDays) || spanDays < 10) return { change:0, next:currentCalories, reason:'Os check-ins estão muito próximos. Mantenha o plano e complete pelo menos duas semanas de tendência antes de ajustar.' };
+  // Calendar days keep the weekly interval stable across daylight-saving changes.
+  const dayNumber = c => {
+    const d = new Date(c.date);
+    return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
+  };
+  if (last.some((c, i) => i > 0 && dayNumber(c) - dayNumber(last[i-1]) < 7)) {
+    return {change:0, next:currentCalories, reason:'Use três médias semanais com pelo menos sete dias entre registros para avaliar a tendência.'};
+  }
   const mean=k=>last.reduce((s,c)=>s+(Number.isFinite(+c[k])?+c[k]:0),0)/last.length;
   const adherence = mean('adherence');
   if (adherence < 75) return {change:0,next:currentCalories,reason:'A aderência média está abaixo de 75%. Antes de mexer nas calorias, vale estabilizar a execução do plano.'};
@@ -116,5 +122,8 @@ export function adaptCalories({currentCalories, goal, checkins}) {
   if (goal==='gain' && trendPct < 0.001) { change=Math.min(150,currentCalories*0.06); reason='O ganho está abaixo do esperado com boa aderência; ajuste pequeno no superávit.'; }
   if (goal==='gain' && trendPct > 0.02) { change=-100; reason='O ganho está rápido; ajuste pequeno para reduzir excesso de energia.'; }
   const bounded=Math.round(Math.max(-200,Math.min(200,change))/10)*10;
+  if (bounded < 0 && (!Number.isFinite(bmr) || currentCalories + bounded < Math.max(1200, bmr * .90))) {
+    return {change:0, next:currentCalories, reason:'Mantenha a estimativa atual. O ajuste ultrapassaria o limite conservador da ferramenta e requer avaliação profissional.'};
+  }
   return {change:bounded,next:Math.round(currentCalories+bounded),reason};
 }

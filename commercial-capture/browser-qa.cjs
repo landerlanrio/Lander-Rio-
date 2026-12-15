@@ -44,10 +44,12 @@ function sanitizeRow(row) {
   // Deliberately retain only the synthetic proof needed to assess persistence and attribution.
   return Object.fromEntries(['request_id','receipt','profile','intent','email','origin','crm_status'].map(key=>[key,row[key]]));
 }
-function assertRow(row, profile, intent) {
+function assertRow(row, profile, intent, consent=false) {
   assert.equal(row.profile,profile); assert.equal(row.intent,intent); assert.equal(row.crm_status,'pending');
   assert.equal(row.origin.entry_path,'/'); assert.equal(row.origin.page_path,'/'+profile+'/');
-  assert.equal(row.origin.utm_source,'instagram'); assert.equal(row.origin.utm_medium,'social'); assert.equal(row.origin.utm_campaign,'lr-261122');
+  if (consent) {
+    assert.equal(row.origin.utm_source,'instagram'); assert.equal(row.origin.utm_medium,'social'); assert.equal(row.origin.utm_campaign,'lr-261122');
+  } else assert.deepEqual(row.origin, {entry_path:'/',page_path:'/'+profile+'/'});
   assert.match(row.receipt,/^LR-[A-Z0-9-]{8,64}$/);
 }
 async function context(width=390, javaScriptEnabled=true) {
@@ -66,9 +68,10 @@ async function context(width=390, javaScriptEnabled=true) {
 async function prepare(width,profile,suffix,{consent=false}={}) {
   const state=await context(width); const {page}=state;
   await page.goto(host+'/?utm_source=ig&utm_medium=social&utm_campaign=lr-261122',{waitUntil:'networkidle'});
-  await page.getByRole('button',{name:consent?'Permitir medição':'Somente necessário',exact:true}).click();
+  await page.getByRole('button',{name:consent?'Permitir medição':'Só essenciais',exact:true}).click();
   await page.locator('.lfx-hero-actions a[href="/'+profile+'/"]').click();
   await page.waitForURL(host+'/'+profile+'/');
+  await page.locator('.r2-actions a[href="#solicitacao"]').click();
   const form=page.locator('[data-commercial-request]');
   const email=run+'-'+suffix+'@example.test';
   const name='Pessoa Fictícia '+suffix;
@@ -82,8 +85,8 @@ async function fill(form,{email,name,intent}) {
   await form.locator('[name=intent]').selectOption(intent);
   await form.locator('[name=privacy_ack]').check();
 }
-async function success(form) {await form.locator('[role=status]').filter({hasText:'Solicitação recebida e salva'}).waitFor();}
-async function uncertain(form) {await form.locator('[role=status]').filter({hasText:'Ainda não foi possível confirmar'}).waitFor();}
+async function success(form) {await form.locator('[role=status]').filter({hasText:'Solicitação recebida. Protocolo'}).waitFor();}
+async function uncertain(form) {await form.locator('[role=status]').filter({hasText:'Recebimento ainda não confirmado'}).waitFor();}
 async function submit(page,form) {
   const reply=page.waitForResponse(response=>response.url()===host+'/api/commercial/lead');
   await form.locator('button[type=submit]').click();
@@ -121,12 +124,15 @@ async function verifyNoLeaks(state) {assert.deepEqual(state.external,[]); assert
       ), 'The menu must close as focus continues to the page on ' + route);
     }
     await page.goto(host + '/enciclopedia/');
-    const toggle = page.locator('.ency-menu-toggle');
+    const menu = page.locator('#site-menu');
+    const toggle = menu.locator('summary');
     await toggle.focus();
     await page.keyboard.press('Enter');
-    assert(await page.locator('#ency-nav a').first().evaluate(link => link === document.activeElement));
+    assert(await menu.evaluate(element => element.open));
+    await page.keyboard.press('Tab');
+    assert(await menu.locator('nav a').first().evaluate(link => link === document.activeElement));
     await page.keyboard.press('Escape');
-    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    assert.equal(await menu.evaluate(element => element.open),false);
     assert(await toggle.evaluate(button => button === document.activeElement));
     await verifyNoLeaks(state);
     await instance.close();
@@ -134,12 +140,12 @@ async function verifyNoLeaks(state) {assert.deepEqual(state.external,[]); assert
   });
   for(const width of [360,390,1440]) for(const profile of ['varejo','atacado']) {
     await runCase('normal-'+width+'-'+profile, async()=>{
-      await mode('normal'); const state=await prepare(width,profile,width+'-'+profile);
+      await mode('normal'); const state=await prepare(width,profile,width+'-'+profile,{consent:width!==360});
       const {page,form,email,intent,instance}=state;
       const response=await submit(page,form); assert.equal(response.status(),201);
       const body=await response.json(); assert.equal(body.ok,true); assert.equal(body.saved,true);
       await success(form);
-      const rows=await rowsFor(email); assert.equal(rows.length,1); assertRow(rows[0],profile,intent);
+      const rows=await rowsFor(email); assert.equal(rows.length,1); assertRow(rows[0],profile,intent,width!==360);
       assert.equal(body.receipt,rows[0].receipt);
       const status=await form.locator('[role=status]').innerText(); assert(status.includes(rows[0].receipt));
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
@@ -154,6 +160,7 @@ async function verifyNoLeaks(state) {assert.deepEqual(state.external,[]); assert
       const state = await context(390, false);
       const {page, instance} = state;
       await page.goto(host + '/' + profile + '/');
+      await page.locator('.r2-actions a[href="#solicitacao"]').click();
       assert.equal(await page.locator('[data-commercial-request]').isVisible(), false);
       const link = page.locator('[data-request-fallback] a');
       assert.equal(await link.isVisible(), true);
@@ -172,6 +179,8 @@ async function verifyNoLeaks(state) {assert.deepEqual(state.external,[]); assert
       sessionStorage.setItem('lr_commercial_request_id_atacado', '0'.repeat(36));
     });
     await page.goto(host + '/atacado/');
+    await page.locator('[data-choice=denied]').click();
+    await page.locator('.r2-actions a[href="#solicitacao"]').click();
     const form = page.locator('[data-commercial-request]');
     const email = run + '-old-session@example.test';
     await fill(form, {name:'', email, intent:'orcamento'});
@@ -194,7 +203,7 @@ async function verifyNoLeaks(state) {assert.deepEqual(state.external,[]); assert
       assert.equal((await submit(page, form)).status(), 400);
       await page.waitForFunction(name => document.activeElement.name === name, field);
       assert.equal(await control.getAttribute('aria-invalid'), 'true');
-      assert.match(await form.locator('[role=status]').innerText(), field === 'email' ? /e-mail/ : /nome/);
+      assert.match(await form.locator('[role=status]').innerText(), field === 'email' ? /endereço completo, como nome\x40exemplo\.com/ : /nome/i);
       assert.equal((await rowsFor(email)).length, 0);
       await control.fill(accepted);
       assert.equal(await control.getAttribute('aria-invalid'), null);
@@ -246,7 +255,7 @@ async function verifyNoLeaks(state) {assert.deepEqual(state.external,[]); assert
     let posts=0; page.on('request',request=>{if(request.url()===host+'/api/commercial/lead') posts++;});
     await form.locator('button[type=submit]').evaluate(button=>{button.click();button.click();});
     await page.waitForTimeout(200);
-    const earlyStatus=await form.locator('[role=status]').innerText(); assert(earlyStatus.includes('Salvando'));
+    const earlyStatus=await form.locator('[role=status]').innerText(); assert(earlyStatus.includes('Enviando'));
     assert(!earlyStatus.includes('recebida')); assert.equal((await rowsFor(email)).length,0);
     await success(form); const rows=await rowsFor(email); assert.equal(rows.length,1); assert.equal(posts,1);
     assertRow(rows[0],'varejo','envio'); await verifyNoLeaks(state); await instance.close();
@@ -256,7 +265,7 @@ async function verifyNoLeaks(state) {assert.deepEqual(state.external,[]); assert
     await mode('saved_timeout'); const state=await prepare(390,'atacado','timeout'); const {page,form,email,instance}=state;
     const sent=[]; page.on('request',request=>{if(request.url()===host+'/api/commercial/lead') sent.push(JSON.parse(request.postData()));});
     await form.locator('button[type=submit]').click(); await uncertain(form);
-    const uncertainty=await form.locator('[role=status]').innerText(); assert(!uncertainty.includes('Solicitação recebida e salva'));
+    const uncertainty=await form.locator('[role=status]').innerText(); assert(!uncertainty.includes('Solicitação recebida. Protocolo'));
     assert.equal((await rowsFor(email)).length,1); assert.equal(await form.locator('[name=email]').isDisabled(),true);
     const reply=await submit(page,form); assert.equal(reply.status(),200); const body=await reply.json(); assert.equal(body.duplicate,true);
     await success(form); const rows=await rowsFor(email); assert.equal(rows.length,1); assert.equal(sent.length,2); assert.deepEqual(sent[0],sent[1]);
@@ -268,7 +277,7 @@ async function verifyNoLeaks(state) {assert.deepEqual(state.external,[]); assert
     await mode('database_down'); const state=await prepare(390,'varejo','database-down'); const {page,form,email,instance}=state;
     const failed=await submit(page,form); assert.equal(failed.status(),503); await uncertain(form);
     assert.equal((await rowsFor(email)).length,0);
-    const failedStatus=await form.locator('[role=status]').innerText(); assert(!failedStatus.includes('Solicitação recebida e salva'));
+    const failedStatus=await form.locator('[role=status]').innerText(); assert(!failedStatus.includes('Solicitação recebida. Protocolo'));
     await page.locator('#solicitacao').screenshot({path:path.join(out,'database-unavailable.png')});
     await mode('normal'); const recovered=await submit(page,form); assert.equal(recovered.status(),201); await success(form);
     const rows=await rowsFor(email); assert.equal(rows.length,1); assertRow(rows[0],'varejo','envio');

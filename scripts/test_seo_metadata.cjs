@@ -10,7 +10,7 @@ const paths = [
 for (const path of paths) {
   const html = fs.readFileSync(path, 'utf8');
   const title = html.match(/<title>([^<]+)<\/title>/i)?.[1];
-  const description = html.match(/<meta\s+content="([^"]*)"\s+name="description"\s*\/>/i)?.[1];
+  const description = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] || html.match(/<meta\s+content="([^"]*)"\s+name="description"\s*\/>/i)?.[1];
   assert.ok(title, path + ': title missing');
   assert.ok(description, path + ': description missing');
   assert.ok(title.length <= 60, path + ': title too long (' + title.length + ')');

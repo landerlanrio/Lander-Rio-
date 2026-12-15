@@ -1,8 +1,8 @@
 {
   "origin": "https://landerrio.com.br",
-  "baseline_commit": "572dbe3e93cfbcd8ce6872c8465e6d360e69b02a",
-  "reviewed_on": "2026-11-16",
-  "policy_note": "Explicit baseline of RC14. Indexable means technical eligibility, not Google indexing. Preserve held routes in docs/INDEXABILITY_RC8.json. Changes require editorial review, never automatic regeneration.",
+  "baseline_commit": "35d9b60eee5def1c7408da7fa266f5df97d3e146",
+  "reviewed_on": "2026-12-14",
+  "policy_note": "Revisão manual da base web2 e master-rc2. Elegibilidade técnica. Mantidas as retenções editoriais e as páginas privadas.",
   "pages": [
     {
       "path": "404.html",
@@ -131,6 +131,84 @@
     {
       "path": "dieta/index.html",
       "canonical": "https://landerrio.com.br/dieta/",
+      "indexable": true,
+      "reason": "published_public_content"
+    },
+    {
+      "path": "enciclopedia/cadernos/alavancas-no-agachamento/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/alavancas-no-agachamento/",
+      "indexable": true,
+      "reason": "published_public_content"
+    },
+    {
+      "path": "enciclopedia/cadernos/carboidrato-e-sessao-de-forca/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/carboidrato-e-sessao-de-forca/",
+      "indexable": true,
+      "reason": "published_public_content"
+    },
+    {
+      "path": "enciclopedia/cadernos/confiabilidade-do-teste-de-forca/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/confiabilidade-do-teste-de-forca/",
+      "indexable": true,
+      "reason": "published_public_content"
+    },
+    {
+      "path": "enciclopedia/cadernos/forca-e-longevidade/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/forca-e-longevidade/",
+      "indexable": true,
+      "reason": "published_public_content"
+    },
+    {
+      "path": "enciclopedia/cadernos/hipertrofia-regional/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/hipertrofia-regional/",
+      "indexable": true,
+      "reason": "published_public_content"
+    },
+    {
+      "path": "enciclopedia/cadernos/imc-e-composicao-corporal/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/imc-e-composicao-corporal/",
+      "indexable": true,
+      "reason": "published_public_content"
+    },
+    {
+      "path": "enciclopedia/cadernos/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/",
+      "indexable": true,
+      "reason": "published_public_content"
+    },
+    {
+      "path": "enciclopedia/cadernos/pausas-no-tempo-sentado/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/pausas-no-tempo-sentado/",
+      "indexable": true,
+      "reason": "published_public_content"
+    },
+    {
+      "path": "enciclopedia/cadernos/percepcao-de-recuperacao/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/percepcao-de-recuperacao/",
+      "indexable": true,
+      "reason": "published_public_content"
+    },
+    {
+      "path": "enciclopedia/cadernos/relogio-e-calorias/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/relogio-e-calorias/",
+      "indexable": true,
+      "reason": "published_public_content"
+    },
+    {
+      "path": "enciclopedia/cadernos/retorno-ao-esporte/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/retorno-ao-esporte/",
+      "indexable": true,
+      "reason": "published_public_content"
+    },
+    {
+      "path": "enciclopedia/cadernos/sono-em-viagem/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/sono-em-viagem/",
+      "indexable": true,
+      "reason": "published_public_content"
+    },
+    {
+      "path": "enciclopedia/cadernos/unidades-motoras/index.html",
+      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/unidades-motoras/",
       "indexable": true,
       "reason": "published_public_content"
     },
@@ -399,6 +477,18 @@
       "reason": "published_public_content"
     },
     {
+      "path": "ferramentas/custo-da-proteina/index.html",
+      "canonical": "https://landerrio.com.br/ferramentas/custo-da-proteina/",
+      "indexable": true,
+      "reason": "published_public_content"
+    },
+    {
+      "path": "ferramentas/ficha-de-treino-pdf/index.html",
+      "canonical": "https://landerrio.com.br/ferramentas/ficha-de-treino-pdf/",
+      "indexable": true,
+      "reason": "published_public_content"
+    },
+    {
       "path": "ferramentas/index.html",
       "canonical": "https://landerrio.com.br/ferramentas/",
       "indexable": true,
@@ -513,6 +603,12 @@
       "reason": "brand_identity_review_pending"
     },
     {
+      "path": "meu-treino/index.html",
+      "canonical": "https://landerrio.com.br/meu-treino/",
+      "indexable": false,
+      "reason": "browser_local_private_diary"
+    },
+    {
       "path": "perguntas-frequentes/index.html",
       "canonical": "https://landerrio.com.br/perguntas-frequentes/",
       "indexable": true,
@@ -563,84 +659,6 @@
     {
       "path": "varejo/index.html",
       "canonical": "https://landerrio.com.br/varejo/",
-      "indexable": true,
-      "reason": "published_public_content"
-    },
-    {
-      "path": "enciclopedia/cadernos/index.html",
-      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/",
-      "indexable": true,
-      "reason": "published_public_content"
-    },
-    {
-      "path": "enciclopedia/cadernos/alavancas-no-agachamento/index.html",
-      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/alavancas-no-agachamento/",
-      "indexable": true,
-      "reason": "published_public_content"
-    },
-    {
-      "path": "enciclopedia/cadernos/carboidrato-e-sessao-de-forca/index.html",
-      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/carboidrato-e-sessao-de-forca/",
-      "indexable": true,
-      "reason": "published_public_content"
-    },
-    {
-      "path": "enciclopedia/cadernos/confiabilidade-do-teste-de-forca/index.html",
-      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/confiabilidade-do-teste-de-forca/",
-      "indexable": true,
-      "reason": "published_public_content"
-    },
-    {
-      "path": "enciclopedia/cadernos/forca-e-longevidade/index.html",
-      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/forca-e-longevidade/",
-      "indexable": true,
-      "reason": "published_public_content"
-    },
-    {
-      "path": "enciclopedia/cadernos/hipertrofia-regional/index.html",
-      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/hipertrofia-regional/",
-      "indexable": true,
-      "reason": "published_public_content"
-    },
-    {
-      "path": "enciclopedia/cadernos/imc-e-composicao-corporal/index.html",
-      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/imc-e-composicao-corporal/",
-      "indexable": true,
-      "reason": "published_public_content"
-    },
-    {
-      "path": "enciclopedia/cadernos/pausas-no-tempo-sentado/index.html",
-      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/pausas-no-tempo-sentado/",
-      "indexable": true,
-      "reason": "published_public_content"
-    },
-    {
-      "path": "enciclopedia/cadernos/percepcao-de-recuperacao/index.html",
-      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/percepcao-de-recuperacao/",
-      "indexable": true,
-      "reason": "published_public_content"
-    },
-    {
-      "path": "enciclopedia/cadernos/relogio-e-calorias/index.html",
-      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/relogio-e-calorias/",
-      "indexable": true,
-      "reason": "published_public_content"
-    },
-    {
-      "path": "enciclopedia/cadernos/retorno-ao-esporte/index.html",
-      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/retorno-ao-esporte/",
-      "indexable": true,
-      "reason": "published_public_content"
-    },
-    {
-      "path": "enciclopedia/cadernos/sono-em-viagem/index.html",
-      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/sono-em-viagem/",
-      "indexable": true,
-      "reason": "published_public_content"
-    },
-    {
-      "path": "enciclopedia/cadernos/unidades-motoras/index.html",
-      "canonical": "https://landerrio.com.br/enciclopedia/cadernos/unidades-motoras/",
       "indexable": true,
       "reason": "published_public_content"
     }

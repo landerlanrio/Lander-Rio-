@@ -26,8 +26,8 @@ def build(destination):
     for route, filename in routes.items():
         html = (SITE / filename).read_text()
         html = re.sub(r'<script\b[^>]*src="/assets/measurement-[^"]+"[^>]*></script>', '', html)
-        html = re.sub(r'<script\b[^>]*src="/assets/(?:performance-rc9|vendor/web-vitals-5.3.0.iife)\.js"[^>]*></script>', '', html)
-        html = re.sub(r'<script\b[^>]*src="/assets/ga4-(?:config|intent)\.js"[^>]*></script>', '', html)
+        html = re.sub(r'<script\b[^>]*src="/assets/(?:performance-rc9|vendor/web-vitals-5.3.0.iife)\.js(?:\?[^"]*)?"[^>]*></script>', '', html)
+        html = re.sub(r'<script\b[^>]*src="/assets/ga4-(?:config|intent)\.js(?:\?[^"]*)?"[^>]*></script>', '', html)
         html = re.sub(r'<meta\b[^>]*name="robots"[^>]*>', '', html)
         html = html.replace('</head>', '<meta name="robots" content="noindex,nofollow,noarchive"></head>')
 

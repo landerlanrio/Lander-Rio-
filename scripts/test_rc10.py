@@ -21,7 +21,10 @@ class RC10(unittest.TestCase):
    self.assertEqual(replacement['version'], 'commercial-capture-20261122')
    expected_intent = replacement['files']['assets/ga4-intent.js']
   self.assertEqual(hashlib.sha256((S/'assets/ga4-config.js').read_bytes()).hexdigest(), production['ga4_config_sha256'])
-  self.assertEqual(hashlib.sha256((S/'assets/ga4-intent.js').read_bytes()).hexdigest(), expected_intent)
+  # Preserve the historical overlay chain and independently pin the reviewed bridge.
+  self.assertEqual(expected_intent, 'c1040793c1b100753bf369afcfee864f94676d1a266499aeae5408566ce353e1')
+  self.assertEqual(hashlib.sha256((S/'assets/ga4-intent.js').read_bytes()).hexdigest(),
+                   'a0b1d8d3a6dac715b5a0d00d4577a551aaff544841ab10797f3909fb1f1c8fa7')
  def test_google_scripts_are_singletons_and_ordered(self):
   tracked=[]
   for p in S.rglob('*.html'):
@@ -31,7 +34,7 @@ class RC10(unittest.TestCase):
    for n in ['measurement-v23-2','ga4-config','ga4-intent']:self.assertEqual(s.count('/assets/'+n+'.js'),1,str(p))
    self.assertLess(s.index('/assets/measurement-v23-2.js'),s.index('/assets/ga4-config.js'))
    self.assertLess(s.index('/assets/ga4-config.js'),s.index('/assets/ga4-intent.js'))
-  self.assertEqual(len(tracked),51)
+  self.assertEqual(len(tracked),52)
  def test_private_preview_strips_collection_and_stays_noindex(self):
   with tempfile.TemporaryDirectory() as d:
    build(Path(d))

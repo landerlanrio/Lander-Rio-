@@ -43,7 +43,10 @@ class Flagship(unittest.TestCase):
         for a in links:
             u=urlsplit(a['href']);self.assertEqual(u.scheme,'https');self.assertEqual(u.netloc,'wa.me');self.assertEqual(u.path,'/5521920043538');self.assertIn('text',parse_qs(u.query));self.assertIn('noopener',a.get('rel',''))
     def test_original_routes_preserved(self):
-        self.assertEqual(len(list(SITE.rglob('*.html'))),109)
+        pages={p.relative_to(SITE).as_posix() for p in SITE.rglob('*.html')}
+        additions={'marcas/king-pharma/index.html','marcas/alpha-pharma/index.html'}
+        self.assertTrue(additions.issubset(pages))
+        self.assertEqual(len(pages-additions),109)
         for x in ('treino','dieta','atacado','varejo','conteudos','enciclopedia','marcas','ferramentas','sobre','contato'):
             self.assertIn('href="/'+x+'/"',self.html);self.assertTrue((SITE/x/'index.html').is_file())
     def test_images_have_dimensions_and_local_sources(self):
@@ -70,7 +73,7 @@ class Flagship(unittest.TestCase):
         import re
         active.feed(re.sub(r'<noscript>.*?</noscript>', '', self.html, flags=re.S))
         live = [a for t,a in active.tags if t=='img' and '/logos/' in a.get('src','')]
-        self.assertEqual(len(live),14)
+        self.assertEqual(len(live),16)
         self.assertTrue(all(a in live for a in logos))
         logos = live
         for asset in evidence['assets']:
@@ -82,9 +85,28 @@ class Flagship(unittest.TestCase):
                 match=[a for a in logos if a['src']=='/'+output['path']]
                 self.assertEqual(len(match),1)
                 self.assertEqual([int(match[0]['width']),int(match[0]['height'])],output['dimensions'])
+        # These two profiles were published separately from the 14 RC5 logos.
+        # Pin both sizes against the production assets from 15 December.
+        additions={
+            'king-pharma': (640,554,'c325f63ec0f30074fae691675a5de7184d14a37bf1b6cd30f0b5b196babd61e9',
+                           '23bd4f328e65329c9c59f8d44247636522dad2a3ceb0a1313a20516d7bec02a6'),
+            'alpha-pharma': (587,346,'0be63d44c90228d03274bffbcb19b008e225873ac71b5ed777343c51b6b3a62d',
+                            'ff44021b2c5e46e8014b62e636f09a27d44325f09e2e783eaa74cd8e3a51aeb4'),
+        }
+        for slug,(width,height,digest,small_digest) in additions.items():
+            src=f'/assets/logos/{slug}.webp'
+            small=f'/assets/logos/{slug}-384.webp'
+            image, = [a for a in live if a['src']==src]
+            self.assertEqual((int(image['width']),int(image['height'])),(width,height))
+            self.assertEqual(image['srcset'],f'{small} 384w, {src} {width}w')
+            for url,expected_hash in ((src,digest),(small,small_digest)):
+                self.assertEqual(hashlib.sha256((SITE/url.lstrip('/')).read_bytes()).hexdigest(),expected_hash)
         self.assertNotIn('labs-group-rc3.webp',self.html)
     def test_brands_are_informational_and_not_checkout_links(self):
-        brands=[a for t,a in self.p.tags if t=='a' and 'data-brand' in a];self.assertEqual(len(brands),14)
+        brands=[a for t,a in self.p.tags if t=='a' and 'data-brand' in a];self.assertEqual(len(brands),16)
+        self.assertEqual(len({a['data-brand'] for a in brands}),16)
+        for a in brands:
+            self.assertEqual(a['href'],f"/marcas/{a['data-brand']}/")
         self.assertTrue(all(urlsplit(a['href']).netloc=='' for a in brands))
         self.assertIn('não indica parceria oficial',self.html.lower())
     def test_supplied_hero_has_portrait_and_landscape_fallbacks(self):

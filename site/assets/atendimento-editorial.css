@@ -76,6 +76,18 @@ main .ba-directory-card{border-color:#393737;background:#181819}
 main .ba-directory-card:hover{border-color:var(--lime)}
 main .ba-directory-card .ba-directory-label{background:transparent}
 main .ba-directory-card .ba-directory-label p{color:#ccc9c1}
+main .ba-directory-card[data-brand=king-pharma] .ba-logo-canvas img,
+main .ba-showcase[data-brand=king-pharma] img{filter:drop-shadow(0 0 .9px #352104) drop-shadow(0 0 .9px #352104)}
+@media(min-width:741px){
+ main .ba-directory{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main .ba-directory-card{display:flex;flex-direction:column}
+ main .ba-directory-card .ba-logo-canvas{border-radius:5px 5px 0 0}
+ main .ba-directory-label{display:flex;flex-direction:column;flex:1}
+ main .ba-directory-label .ba-card-link{margin-top:auto}
+}
+@media(min-width:1200px){
+ main .ba-directory{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 main .ba-intro h1{font-size:clamp(54px,6.8vw,92px);letter-spacing:-.015em}
 main .ba-action{border-color:#8a7b61;border-radius:6px;min-height:48px;font-size:14px}
 main .ba-action:hover{background:#242424;color:#e9c888}
@@ -98,7 +110,7 @@ main .ba-sources ol a{display:inline-block;padding-block:10px;line-height:1.55}
  main .ba-universe-aside{display:none}
  main .ba-directory{grid-template-columns:minmax(0,1fr);gap:8px}
  main .ba-directory-card{display:grid;grid-template-columns:29% minmax(0,1fr);gap:14px;align-items:center;padding:12px 12px 12px 10px;border-radius:7px}
- main .ba-directory-card .ba-logo-canvas{height:86px;padding:12px 6px 6px;border-radius:4px}
+ main .ba-directory-card .ba-logo-canvas{height:92px;padding:18px 6px 6px;border-radius:4px}
  main .ba-logo-canvas>span{font-size:9px;top:4px;left:5px}
  main .ba-directory-card .ba-directory-label{min-height:0;padding:0}
  main .ba-directory-label h3{font-size:19px;line-height:1.2;margin:0 0 6px;letter-spacing:-.025em}
@@ -113,7 +125,7 @@ main .ba-sources ol a{display:inline-block;padding-block:10px;line-height:1.55}
  main .ba-hero .ba-lede{font-size:17px;margin:0 0 10px}
  main .ba-hero .ba-intro h1{font-size:clamp(44px,13vw,64px);margin-bottom:14px}
  main .ba-hero .ba-focus{font-size:14px;margin-bottom:15px}
- main .ba-hero .ba-showcase{height:172px;min-height:0;padding:18px 20px 34px}
+ main .ba-hero .ba-showcase{display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);justify-items:center;gap:12px;height:184px;min-height:0;padding:16px 18px 10px}
  main .ba-hero .ba-showcase img{max-height:115px}
  main .ba-hero .ba-showcase figcaption{font-size:10px;line-height:1.3}
  main .process{gap:12px}
@@ -132,7 +144,7 @@ main .ba-sources ol a{display:inline-block;padding-block:10px;line-height:1.55}
 }
 @media(max-width:360px){
  main .ba-directory-card{gap:10px}
- main .ba-directory-card .ba-logo-canvas{height:74px}
+ main .ba-directory-card .ba-logo-canvas{height:80px}
  main .ba-directory-label h3{font-size:17px}
  main .ba-controls fieldset button{font-size:13px}
 }
@@ -142,7 +154,7 @@ main .ba-directory-card[hidden],main .ba-controls [hidden],main .ba-controls[hid
 @media(max-width:740px){
  main .ba-directory-card .ba-logo-canvas{min-height:0}
  main .ba-hero .ba-showcase{width:100%;aspect-ratio:auto}
- main .ba-hero .ba-showcase figcaption{bottom:10px;padding-top:6px}
+ main .ba-hero .ba-showcase figcaption{position:static;width:100%;padding-top:6px}
 }
 .mobile-contact[data-panel-visible],body:has(#site-menu[open]) .mobile-contact{visibility:hidden!important;pointer-events:none!important}
 main .commercial-request [role=status]:not(:empty){padding:12px 0;color:var(--paper)}

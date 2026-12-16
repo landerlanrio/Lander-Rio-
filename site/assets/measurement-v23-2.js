@@ -151,6 +151,7 @@ function entryChannel(){
  try{
   const ref=new URL(document.referrer);
   if(ref.username||ref.password)return;
+  if(ref.protocol==='https:'&&['https://www.bing.com','https://bing.com'].includes(ref.origin))return 'bing';
   if(['https://www.google.com.br','https://google.com.br','https://www.google.com','https://google.com'].includes(ref.origin))return 'google';
   if(['https://www.instagram.com','https://instagram.com','https://l.instagram.com'].includes(ref.origin))return 'instagram';
  }catch{}
@@ -178,7 +179,7 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
  if(event==='utility_registration_confirmed'&&p.backend_confirmed!==true)return false;
  if(recorded.has(event))return false;
  if(event==='web_vital'&&(!['LCP','CLS','INP'].includes(p.metric)||!Number.isFinite(p.value)||p.value<0||p.value>600000||!['good','needs-improvement','poor'].includes(p.rating)))return false;
- const data={page,release:'lander-rio-20261214-canais-v2',...attribution()};
+ const data={page,release:'lander-rio-20261215-atendimento',...attribution()};
  if(event==='site_visit'){
   const channel=entryChannel();
   if(channel){

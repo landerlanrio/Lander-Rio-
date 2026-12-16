@@ -51,11 +51,19 @@ test('each service page leads with its WhatsApp draft and keeps the email form',
   }
 });
 
-test('14 curated brands navigate to real educational pages, not a checkout', () => {
+test('16 brand cards lead to individual informational profiles', () => {
   const home = read('site/index.html');
   const brands = [...home.matchAll(/<a class="marca-item"[^>]+href="(\/marcas\/[^"]+)"/g)].map(m => m[1]);
-  assert.equal(brands.length, 14);
-  assert.equal(new Set(brands).size, 14);
+  assert.equal(brands.length, 16);
+  assert.equal(new Set(brands).size, 16);
+  for (const slug of ['king-pharma', 'alpha-pharma']) {
+    const url = '/marcas/' + slug + '/';
+    assert.ok(brands.includes(url), url);
+    const profile = read('site' + url + 'index.html');
+    assert.match(profile, /data-informational="true"/);
+    assert.match(profile, /Catálogo em verificação/);
+    assert.doesNotMatch(profile, /data-wa\b|wa\.me|checkout|comprar agora|finalizar compra/i);
+  }
   for (const url of brands) {
     assert.ok(fs.existsSync(path.join(site, url, 'index.html')), url);
   }

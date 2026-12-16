@@ -1,7 +1,7 @@
 {
   "origin": "https://landerrio.com.br",
   "baseline_commit": "35d9b60eee5def1c7408da7fa266f5df97d3e146",
-  "reviewed_on": "2026-12-14",
+  "reviewed_on": "2026-12-15",
   "policy_note": "Revisão manual da base web2 e master-rc2. Elegibilidade técnica. Mantidas as retenções editoriais e as páginas privadas.",
   "pages": [
     {
@@ -507,6 +507,12 @@
       "reason": "brand_identity_review_pending"
     },
     {
+      "path": "marcas/alpha-pharma/index.html",
+      "canonical": "https://landerrio.com.br/marcas/alpha-pharma/",
+      "indexable": false,
+      "reason": "brand_identity_review_pending"
+    },
+    {
       "path": "marcas/alpha-x-prime/index.html",
       "canonical": "https://landerrio.com.br/marcas/alpha-x-prime/",
       "indexable": false,
@@ -547,6 +553,12 @@
       "canonical": "https://landerrio.com.br/marcas/indufar/",
       "indexable": true,
       "reason": "published_public_content"
+    },
+    {
+      "path": "marcas/king-pharma/index.html",
+      "canonical": "https://landerrio.com.br/marcas/king-pharma/",
+      "indexable": false,
+      "reason": "brand_identity_review_pending"
     },
     {
       "path": "marcas/landerlan-gold/index.html",

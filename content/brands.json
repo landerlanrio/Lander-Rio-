@@ -1209,14 +1209,14 @@
     },
     {
       "slug": "muscle-labs-india",
-      "name": "Muscle Labs India",
+      "name": "Muscle Pharma",
       "image": {
         "src": "/assets/logos/muscle-labs-india-rc5.webp",
         "width": "449",
         "height": "520"
       },
       "focus": "Linha farmacêutica",
-      "about": "Muscle Labs India publica linhas de comprimidos, injetáveis, ampolas e peptídeos. O catálogo consultado pertence à identidade Muscle Labs India apresentada nesta página, distinta de empresas de nutrição esportiva com nomes semelhantes.",
+      "about": "Muscle Pharma é o nome usado neste diretório. As referências a comprimidos, injetáveis, ampolas e peptídeos vêm do catálogo publicado em musclelabsindia.com. O nome exibido aqui não comprova vínculo com outras empresas de nome semelhante.",
       "lines": [
         "Comprimidos",
         "Injetáveis",
@@ -1251,7 +1251,7 @@
       ],
       "sources": [
         {
-          "label": "Muscle Labs India · linhas e produtos",
+          "label": "musclelabsindia.com · linhas e produtos",
           "url": "https://www.musclelabsindia.com/",
           "checked": "2026-11-13"
         }
@@ -1259,9 +1259,9 @@
       "review_status": "catalog_attributed",
       "indexable": true,
       "seo": {
-        "title": "Muscle Labs India: marca, linhas e informações | LANDER RIO",
-        "description": "Linhas e identidade Muscle Labs India, sem confundir marcas de nome semelhante. Fontes, dúvidas e contexto editorial independente da LANDER RIO.",
-        "keyword": "muscle labs india"
+        "title": "Muscle Pharma | Identidade da marca e linhas",
+        "description": "Linhas e identidade Muscle Pharma, sem confundir marcas de nome semelhante. Fontes, dúvidas e contexto editorial independente da LANDERLAN RIO.",
+        "keyword": "muscle pharma"
       },
       "related": [
         {
@@ -1275,29 +1275,29 @@
       ],
       "faqs": [
         {
-          "question": "Muscle Labs India e Muscle Labs são sempre a mesma marca?",
+          "question": "Muscle Pharma e Muscle Labs são sempre a mesma marca?",
           "answer": "Não é possível concluir isso apenas pelo nome abreviado. Este perfil se refere ao catálogo publicado em musclelabsindia.com."
         },
         {
-          "question": "Quais categorias a Muscle Labs India publica?",
+          "question": "Quais categorias aparecem no catálogo consultado?",
           "answer": "O site consultado organiza referências em comprimidos, injetáveis, ampolas e peptídeos. A seleção desta página reúne apenas alguns nomes documentados."
         },
         {
-          "question": "A palavra India comprova a origem de fabricação de um produto?",
+          "question": "O nome da marca comprova a origem de fabricação de um produto?",
           "answer": "O nome da marca não comprova, sozinho, a origem de uma unidade. Essa verificação exige identificação do fabricante, documentação e rastreabilidade; não foi feita para lotes específicos neste perfil."
         }
       ],
       "knowledge": [
         {
           "title": "Nome completo, identidade mais precisa",
-          "text": "Muscle Labs India é a identificação deste perfil. Usar apenas Muscle Labs pode trazer resultados de outras empresas. O domínio e o nome completo ajudam a reconhecer qual catálogo está sendo consultado."
+          "text": "Muscle Pharma é a identificação deste perfil. Usar apenas Muscle pode trazer resultados de outras empresas. O domínio e o nome completo ajudam a reconhecer qual catálogo está sendo consultado."
         }
       ],
       "category": "laboratorios",
       "commercial_authorization": "not_verified",
       "regulatory_review": "pending_no_offers",
       "verified_on": "2026-11-13",
-      "summary": "Linhas e identidade Muscle Labs India, sem confundir marcas de nome semelhante."
+      "summary": "Como distinguir Muscle Pharma de marcas com nomes parecidos."
     },
     {
       "slug": "synedica",

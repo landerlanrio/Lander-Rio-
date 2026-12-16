@@ -1,23 +1,23 @@
 {
-  "release": "lander-rio-20261214-canais-v2",
-  "version": "lander-rio-20261214-canais-v2",
-  "prepared_on": "2026-12-14",
+  "release": "lander-rio-20261215-atendimento",
+  "version": "lander-rio-20261215-atendimento",
+  "prepared_on": "2026-12-15",
   "site_id": "1632727b-a57d-4edb-85f7-9fc99bc98842",
   "required_workout_endpoint_version": "1.1.0-contact-only-20261106",
-  "release_note": "Navegação móvel, origem de visitas com consentimento e verificação IndexNow.",
+  "release_note": "Preserva 16 marcas, inclui a origem Bing após consentimento, recupera endereços antigos e oferece opção de atendimento manual em caso de falha no formulário.",
   "integrated_module": "enciclopedia-bodybuilding-v1-2026-11-09",
   "status": "release-candidate",
   "manifest": "manifest-local.json",
   "enciclopedia_release": "v23.9",
   "enciclopedia_status": "35 fichas com fontes. Revisão clínica independente pendente.",
-  "production_deploy_at_audit": "6b206dbdb2e3b6971c21a5c0",
+  "production_deploy_at_audit": "6b20b03ecb8c0cb3a2f2f510",
   "integration_status": {
     "rox_local": "local-intent-classifier",
     "external_ai": "no-new-activation",
     "crm_write": "Operação privada separada. Sem sincronização automática no site.",
     "commercial_capture": "Recebimento pela função comercial v3. O formulário não gera venda ou inscrição em marketing."
   },
-  "visual_provenance": "Abertura com a imagem “Atleta diante do Pão de Açúcar” do acervo do usuário convertida para WebP. Galeria com duas imagens da versão anterior. O diretório usa os 14 logotipos anteriores. A inclusão de marcas não comprova vínculo oficial com fabricantes.",
+  "visual_provenance": "Abertura com a imagem “Atleta diante do Pão de Açúcar” do acervo do usuário convertida para WebP. Galeria com duas imagens da versão anterior. O diretório preserva os 14 logotipos anteriores e inclui os WebP originais de King Pharma e Alpha Pharma Healthcare fornecidos pela LANDERLAN RIO. A inclusão de marcas não comprova vínculo oficial com fabricantes.",
   "indexability_held_routes": [
     "/enciclopedia/substancias/anastrozol/",
     "/enciclopedia/substancias/boldenona/",
@@ -57,10 +57,12 @@
     "/marcas/zphc/",
     "/marcas/alpha-x-prime/",
     "/marcas/synedica/",
-    "/marcas/alpha-laboratory/"
+    "/marcas/alpha-laboratory/",
+    "/marcas/king-pharma/",
+    "/marcas/alpha-pharma/"
   ],
-  "previous_release": "lander-rio-20261213",
-  "validation_scope": "Base imediata conferida contra o inventário do deploy anterior. A versão pública ativa é identificada pelo provedor Netlify.",
+  "previous_release": "lander-rio-20261214-canais-v2",
+  "validation_scope": "Base local comparada com o SHA-256 do manifesto registrado em docs/PUBLICACAO-20261214-CANAIS.md. Conferência do ambiente ativo pendente.",
   "source_commits": {
     "pr48": "6f0c1e06f78d7de43650c4ccbce8a54aef691611",
     "pr49": "3089373a11460b4fc7a2cfefb13c3a01ebf2d042",
@@ -96,12 +98,12 @@
     "route": "/meu-treino/",
     "storage": "browser-local"
   },
-  "source_base_commit": "2defac9ead5909abcc69c97c30cd2d0251ef7f1a",
+  "source_base_commit": "cdce9681ad1f941c540f1049840321911836359a",
   "source_reconciled": true,
   "historical_source_archive": {
     "file_count": 339,
     "sha256": "1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574"
   },
   "measurement_version": "web-20261214-v2",
-  "previous_version": "lander-rio-20261214-organic-360"
+  "previous_version": "lander-rio-20261215-marcas"
 }

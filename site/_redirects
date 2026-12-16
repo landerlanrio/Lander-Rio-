@@ -1,4 +1,7 @@
 /favicon.ico /favicon.png 302
+/apple-touch-icon-precomposed.png /apple-touch-icon.png 301
+/assets/lander-rio-logo-v13-3.webp /assets/home/emblema.webp 301
+/minha-performance/ /meu-treino/ 301
 
 /api/nutrition/lead https://artcokrtuqppgtawuczq.supabase.co/functions/v1/nutrition-entry 200!
 /api/workout/lead https://artcokrtuqppgtawuczq.supabase.co/functions/v1/workout-entry 200!

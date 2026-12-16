@@ -165,8 +165,30 @@ class Universe(unittest.TestCase):
     def test_directory_without_javascript_has_all_destinations(self):
         text=(S/'marcas/index.html').read_text(); tags=Doc(text).tags
         cards=[a for t,a in tags if t=='a' and 'data-brand' in a]
-        self.assertEqual(len(cards),14); self.assertTrue(all('hidden' not in a for a in cards))
+        self.assertEqual(len(cards),16); self.assertTrue(all('hidden' not in a for a in cards))
+        for slug in ('king-pharma','alpha-pharma'):
+            card, = [a for a in cards if a['data-brand']==slug]
+            self.assertEqual(card['data-category'],'verificacao')
+            self.assertEqual(card['href'],f'/marcas/{slug}/')
         self.assertIn('data-enhanced hidden',text)
+    def test_brand_lists_match_the_visible_navigation(self):
+        names={b['slug']:b['name'] for b in json.loads((R/'content/brands.json').read_text())['brands']}
+        names.update({'king-pharma':'King Pharma','alpha-pharma':'Alpha Pharma Healthcare'})
+        self.assertEqual(len(names),16)
+        for path in ('index.html','marcas/index.html'):
+            with self.subTest(path=path):
+                text=(S/path).read_text()
+                cards=[a for t,a in Doc(text).tags if t=='a' and 'data-brand' in a]
+                self.assertCountEqual([a['data-brand'] for a in cards],names.keys())
+                blocks=re.findall(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)
+                listing, = [n for raw in blocks for n in json.loads(raw).get('@graph',[]) if n['@type']=='ItemList']
+                self.assertEqual(listing['numberOfItems'],len(cards))
+                items=listing['itemListElement']
+                self.assertEqual(len(items),len(cards))
+                for position,(card,item) in enumerate(zip(cards,items),1):
+                    self.assertEqual(item['position'],position)
+                    self.assertEqual(item['name'],names[card['data-brand']])
+                    self.assertEqual(item['url'],'https://landerrio.com.br'+card['href'])
     def test_brands_are_unique_specific_and_sourced(self):
         brands=json.loads((R/'content/brands.json').read_text())['brands']
         self.assertEqual(len({b['slug'] for b in brands}),14)

@@ -14,6 +14,7 @@ PH = "assets/measurement-v23-2.js"
 GA = "assets/ga4-intent.js"
 MF = "manifest-local.json"
 BASE = {
+    "lander-rio-20261215-atendimento": "6cc0caba5270a9827c876958c1e537cfb4a961f6a7b55544b13569593d1d8bf0",
     "lander-rio-20261214-canais-v2": "dabf4edfe8f77f4356d36051d26bf27fce491ef64a82dea5cdd5f6aacc7e4cd6",
     "lander-rio-20261215-marcas": "b458667473fa979555466bcda297ddcc9d72e8aa9d3656401fc6f4f51d3b08b5",
 }

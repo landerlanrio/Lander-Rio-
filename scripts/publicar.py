@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Operação manual em release/. Python 3.10+, Node 24 e Netlify CLI autenticada.
-Sem opções cria uma prévia. Não roda GitHub Actions. Não grava dados de clientes.
+Sem opções valida localmente. --previa cria a prévia. Não roda GitHub Actions. Não grava dados de clientes.
 """
 import argparse
 import hashlib
@@ -17,10 +17,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
 STATE = ROOT / '.lr-operacao'
 ID = '1632727b-a57d-4edb-85f7-9fc99bc98842'
-BASE = '6b206dbdb2e3b6971c21a5c0'
+BASE = '6b20b03ecb8c0cb3a2f2f510'
 NAME = 'lander-rio-oficial'
 HOST = 'https://landerrio.com.br'
-VERSION = 'lander-rio-20261214-canais-v2'
+VERSION = 'lander-rio-20261215-atendimento'
 DASH = 'https://app.netlify.com/projects/' + NAME + '/deploys/'
 GAME = '466dbd38cde6c2dad5d0eafaffe110f0cf9a362c00e118cb83336fff1e98fea5'
 OFF = '<!-- LANDER RIO / Snake Rush desativado web2 -->'
@@ -56,10 +56,14 @@ def local():
           and release['site_id'] == ID, 'Versão ou projeto inesperado.')
     expected = {'site/'+n: h for n,h in meta['files'].items()}
     expected.update(SERVER)
+    # The checkout also includes SQL, tests and operator tools outside the publish directory.
+    # Validate every deployable byte and reject extra function entry points.
     actual = {}
     for d in (SITE, ROOT/'netlify', ROOT/'commercial-capture', ROOT/'netlify.toml'):
         for f in (d, *d.rglob('*')):
             check(not f.is_symlink(), 'Link simbólico fora do escopo.')
+            if d == ROOT/'commercial-capture' and f.relative_to(ROOT).as_posix() not in SERVER:
+                continue
             if f.is_file() and f != mf:
                 actual[f.relative_to(ROOT).as_posix()] = sha(f.read_bytes())
     check(actual == expected, 'Falha de integridade em site, configuração ou funções.')
@@ -103,7 +107,7 @@ def health():
 def pages(host):
     for page in ('/release.json','/manifest-local.json','/sitemap.xml','/assets/measurement-v23-2.js',
                  '/meu-treino/sw.js','/','/atacado/','/varejo/','/contato/','/conteudos/',
-                 '/meu-treino/','/ferramentas/','/treino/','/dieta/','/ferramentas/ficha-de-treino-pdf/','/marcas/indufar/'):
+                 '/meu-treino/','/ferramentas/','/treino/','/dieta/','/ferramentas/ficha-de-treino-pdf/','/marcas/indufar/','/marcas/king-pharma/','/marcas/alpha-pharma/','/marcas/'):
         data = get(host+page)
         path = SITE / page.lstrip('/')
         if page.endswith('/'):
@@ -149,7 +153,7 @@ def publish(prod):
     STATE.mkdir(exist_ok=True,mode=0o700)
     with lock.open('x') as fp:
         json.dump(dict(base=BASE,draft=draft,manifest=digest),fp)
-    print('Uma tentativa de publicação. Em caso de dúvida confira o painel. Restauração manual em',DASH+BASE,flush=True)
+    print('Uma tentativa de publicação. Em caso de dúvida confira a base em',DASH+BASE,flush=True)
     key, live = deploy(True)
     check(live==fns,'Os hashes das funções diferem da prévia. Revise a produção.')
     current(key)
@@ -199,12 +203,12 @@ def snippet(restore):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
-    for key,helptext in [('local','Confere integridade sem rede.'),('publicar','Cria prévia, confere e publica uma vez. Consome créditos de produção.'),
+    for key,helptext in [('local','Confere integridade sem rede.'), ('previa','Cria uma prévia na Netlify.'),('publicar','Cria prévia, confere e publica uma vez. Consome créditos de produção.'),
                           ('desativar-jogo','Guarda e desativa unicamente a entrada oficial do jogo.'),
                           ('restaurar-jogo','Restaura a entrada guardada na pasta .lr-operacao.')]:
         group.add_argument('--'+key, action='store_true',help=helptext)
     args = parser.parse_args()
-    if args.local:
+    if args.local or not any(vars(args).values()):
         local()
     elif args.restaurar_jogo or args.desativar_jogo:
         snippet(args.restaurar_jogo)

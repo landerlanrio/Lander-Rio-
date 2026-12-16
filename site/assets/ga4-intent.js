@@ -11,7 +11,7 @@
  function tag(){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};window.gtag.apply(window,arguments);}
  function cleanLocation(){return 'https://landerrio.com.br'+location.pathname;}
  // Keep free-form referrers, search terms and ad identifiers out of analytics.
- const searchOrigins=new Set(['https://google.com','https://www.google.com','https://google.com.br','https://www.google.com.br']);
+ const searchOrigins=new Set(['https://www.bing.com','https://bing.com','https://google.com','https://www.google.com','https://google.com.br','https://www.google.com.br']);
  const clickIds=new Set(['gclid','gbraid','wbraid','dclid','gad_source','gad_campaignid','fbclid','msclkid']);
  function approvedSearchOrigin(){
   if(!document.referrer)return '';
@@ -21,7 +21,7 @@
   }
   try{
    const referrer=new URL(document.referrer);
-   if(!referrer.username&&!referrer.password&&searchOrigins.has(referrer.origin))return referrer.origin+'/';
+   if(referrer.protocol==='https:'&&!referrer.username&&!referrer.password&&searchOrigins.has(referrer.origin))return referrer.origin+'/';
   }catch{}
   return '';
  }

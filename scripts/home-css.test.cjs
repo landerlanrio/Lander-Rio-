@@ -11,7 +11,7 @@ test('home serves reviewed styles in order, with a cache key for each revision',
   const manifest = JSON.parse(readFileSync(path.join(site, 'manifest-local.json')));
   assert.deepEqual(links.map(url => url.split('?')[0]), [
     '/assets/edicao/capa-organic.css',
-    '/assets/otimiza/rio-54a0fd952a84.css',
+    '/assets/otimiza/rio-608cbd82682b.css',
     '/assets/rio-leitura-1412.css'
   ]);
   for (const url of links) {

@@ -7,17 +7,38 @@ from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/'site'
 DATA=json.loads((ROOT/'content/brands.json').read_text())['brands']
+REVIEW_PROFILES={'king-pharma':'King Pharma','alpha-pharma':'Alpha Pharma Healthcare'}
 class Document(HTMLParser):
     def __init__(self,text):super().__init__();self.tags=[];self.feed(text)
     def handle_starttag(self,tag,attrs):self.tags.append((tag,dict(attrs)))
 class Brands(unittest.TestCase):
     def test_every_gallery_card_reaches_its_own_brand(self):
+        expected={b['slug'] for b in DATA} | REVIEW_PROFILES.keys()
+        self.assertEqual(len(expected),16)
         for path in ['index.html','marcas/index.html']:
             links=[a for t,a in Document((SITE/path).read_text()).tags if t=='a' and 'data-brand' in a]
-            self.assertEqual(len(links),14);self.assertEqual(len({a['href'] for a in links}),14)
+            self.assertCountEqual([a['data-brand'] for a in links],expected)
+            self.assertEqual(len({a['href'] for a in links}),16)
             for a in links:
                 self.assertEqual(a['href'],'/marcas/'+a['data-brand']+'/')
                 self.assertTrue((SITE/a['href'].lstrip('/')/'index.html').is_file())
+    def test_review_profiles_are_distinct_and_withheld_from_search(self):
+        sitemap=(SITE/'sitemap.xml').read_text()
+        for slug,name in REVIEW_PROFILES.items():
+            with self.subTest(slug=slug):
+                url=f'https://landerrio.com.br/marcas/{slug}/'
+                source=(SITE/'marcas'/slug/'index.html').read_text()
+                tags=Document(source).tags
+                self.assertEqual([a.get('content') for t,a in tags if t=='meta' and a.get('name')=='robots'],['noindex,follow'])
+                self.assertEqual([a.get('href') for t,a in tags if t=='link' and a.get('rel')=='canonical'],[url])
+                self.assertNotIn(url,sitemap)
+                self.assertEqual(sum(t=='h1' for t,a in tags),1)
+                self.assertIn(f'<h1 id="brand-title">{name}</h1>',source)
+                self.assertEqual([a.get('data-brand') for t,a in tags if t=='figure' and 'data-brand' in a],[slug])
+                self.assertEqual([a['src'] for t,a in tags if t=='img' and '/logos/' in a.get('src','')],[f'/assets/logos/{slug}.webp'])
+                self.assertIn('<h3>Catálogo em verificação</h3>',source)
+                self.assertIn('não indica parceria oficial',source)
+                self.assertNotRegex(source,r'wa\.me|data-wa\b|"@type"\s*:\s*"(?:Product|Offer|AggregateRating)"')
     def test_indufar_lot_guidance_points_to_manufacturer(self):
         from build_universe import profile
 

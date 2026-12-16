@@ -80,6 +80,11 @@ def gold():
 def write(path,html):
     p=S/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(html)
 def main():
+    # Keep a historical generator from silently dropping manually reviewed pages.
+    known = {b['slug'] for b in BRANDS}
+    rendered = set(re.findall(r'data-brand="([^"]+)"', (S/'marcas/index.html').read_text()))
+    if rendered - known:
+        raise SystemExit("Diretório preservado. Marcas fora deste gerador histórico: " + ", ".join(sorted(rendered-known)))
     for i,b in enumerate(BRANDS):write('marcas/'+b['slug']+'/index.html',profile(b,i,BRANDS))
     write('marcas/index.html',directory());write('marcas/landerlan-gold/index.html',gold())
     home=(S/'index.html').read_text()

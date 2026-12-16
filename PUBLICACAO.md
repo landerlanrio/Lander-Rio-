@@ -1,21 +1,17 @@
-# LANDERLAN RIO • Canais e navegação móvel
+# LANDERLAN RIO • Atendimento e continuidade
 
-Esta versão corrige o acesso aos controles da galeria em telas pequenas e separa a categoria da origem da visita de uma campanha marcada. O arquivo de validação na raiz se destina ao IndexNow. Antes de publicar, confira se esta versão já está ativa em /release.json. Se estiver, não a publique de novo. Não arraste o ZIP para a área de upload estático. O diretório público é apenas `site/`. O projeto também contém o `netlify.toml` da raiz, o código das duas funções, os módulos locais de captação e os scripts de conferência. A configuração histórica em `site/netlify.toml` não substitui a da raiz. Não publique a raiz como conteúdo do site.
+Esta candidata parte do manifesto público de produção de 15/12/2026, versão lander-rio-20261215-marcas, com os 607 arquivos estáticos reconciliados antes das mudanças. A base Git do projeto era cdce9681ad1f941c540f1049840321911836359a. A versão candidata preserva 16 marcas e as duas páginas sob revisão editorial. A captação continua independente do CRM e o contato pelo WhatsApp depende de iniciativa do visitante.
 
-## Validação sem publicar
+## Conferência
 
-1. Compare o SHA-256 do arquivo com o recibo fornecido separadamente. Descompacte em uma pasta vazia. Use Python 3.12 e Node 24. Trabalhe na raiz descompactada.
-2. Execute `python3 scripts/publicar.py --local`, `python3 scripts/verify_site.py`, `python3 scripts/smoke_http.py` e `python3 scripts/test_publicar.py`. O último simula as chamadas à Netlify e as falhas. Nenhum desses comandos deve alterar serviços.
-3. Confirme no painel a produção `lander-rio-oficial`, domínio `landerrio.com.br`, deploy ativo `6b206dbdb2e3b6971c21a5c0`. Se mudou, interrompa e reconcilie o código antes de promover. Confira a função de saúde, as funções instaladas e os destinos existentes. Não mude chaves, CRM, templates, integrações, DNS ou o banco. A linha de base do conteúdo tem 594 hashes e não atesta os binários privados das funções.
+1. Rode a partir da raiz do projeto, com Python 3.12 e Node 24. Execute `python3 scripts/publicar.py --local`, `python3 scripts/verify_site.py`, `python3 scripts/audit_indexability.py`, `python3 scripts/smoke_http.py` e `python3 scripts/test_publicar.py`. O último comando simula a Netlify sem enviar arquivos. A execução de `publicar.py` sem argumentos agora valida localmente.
+2. Confira a versão em https://landerrio.com.br/release.json e o [deploy de referência](https://app.netlify.com/projects/lander-rio-oficial/deploys/6b20b03ecb8c0cb3a2f2f510). Se a candidata já estiver publicada, encerre. Se a base mudar, reconcilie as diferenças antes de prosseguir.
+3. O projeto usa o netlify.toml da raiz, site/ como pasta pública, netlify/functions/ para commercial-health e commercial-lead e os módulos de commercial-capture/ importados pelas funções. O diretório público isolado não inclui as funções. O gerador histórico build_universe.py não é uma etapa da publicação. Mantenha a configuração de ambiente existente fora do pacote e preserve a separação entre prévia e produção.
 
-## Somente com autorização de publicação e orçamento
+## Promoção manual
 
-A prévia Netlify e a promoção podem consumir créditos. As etapas seguintes não foram executadas. A aplicação precisa das variáveis mantidas na conta, fora do pacote. Não ative deploy por Git. Revise as regras de `site/_headers` e `site/_redirects`, inclusive a proteção de `/meu-treino/`, formulários e as duas rotas de API externas. As migrações Supabase não fazem parte desta entrega.
+Com Netlify CLI autenticada no projeto lander-rio-oficial e crédito disponível, `python3 scripts/publicar.py --publicar` realiza as verificações de origem, cria uma prévia, compara os arquivos e as funções e promove uma vez. Para conferir exclusivamente uma prévia remota, use `--previa`. Evite repetições. A pasta .lr-operacao guarda o recibo local e deve permanecer privada. O processo não muda chaves, cadastros, banco, DNS ou integrações.
 
-Use a Netlify CLI autenticada, de versão verificada (referência do repositório 27.22.0). Após autorização específica, `python3 scripts/publicar.py --publicar` cria uma prévia no projeto oficial e confere site, conteúdo e funções antes de tentar a promoção. Não execute sem argumentos durante testes locais, pois o padrão cria uma prévia remota. Esse comando não é um publicador para o projeto comercial de homologação. As variáveis de produção não devem ser copiadas para prévias. Não use as opções de gerenciamento de snippets.
+Confira os três endereços antigos, o menu de celular, os dois perfis de atendimento e as três consultas de saúde. Confira a política de privacidade e os eventos por versão, sem enviar dados de teste para produção. A API antiga de Instagram deve continuar em 404.
 
-Registre o ID das duas versões e os hashes. Confira a resposta HTTP de uma rota inválida, os dois PDFs, as tags de privacidade, os dois sitemaps, os links de atendimento, o carregamento da calculadora, a persistência do diário e o estado de saúde comercial. Verifique em ambiente autorizado o consentimento e a entrega de eventos sem enviar mensagens ou pedidos. Clique no WhatsApp não demonstra conversa ou venda.
-
-## Reversão
-
-Se houver perda de funções, resposta de formulário incorreta, erro de privacidade ou quebra de navegação, interrompa a promoção. Após publicação, com autorização, volte ao deploy anterior no [painel da Netlify](https://app.netlify.com/projects/lander-rio-oficial/deploys/6b206dbdb2e3b6971c21a5c0) pela opção de publicar esse deploy. Confirme o ID que estava ativo imediatamente antes da mudança. Refaça as verificações. A reversão do site não restaura bancos nem altera dados de clientes. Não limpe o armazenamento dos visitantes. No Git, reverta a integração por um novo commit, sem reescrever o histórico. A cópia estática exata da produção de referência está no commit `2defac9ead5909abcc69c97c30cd2d0251ef7f1a`.
+Se houver falha, confira o ID ativo. Para corrigir uma publicação defeituosa, prepare uma nova versão corrigida sobre o estado em produção, repita as validações e preserve o histórico. Não restaure dados do banco nem limpe o armazenamento dos visitantes.

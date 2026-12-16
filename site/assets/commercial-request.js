@@ -48,6 +48,7 @@ const fieldErrors = new Map([
 ]);
 for(const form of document.querySelectorAll('[data-commercial-request]')){
  const fields=form.querySelector('fieldset'),button=form.querySelector('button[type=submit]'),status=form.querySelector('[role=status]');let pending=false,complete=false,payload=null;
+ const assistance=form.querySelector('[data-request-help]');
  const storageKey='lr_commercial_request_id_'+form.dataset.profile;let id;try{id=sessionStorage.getItem(storageKey)}catch{}if(!requestIdFormat.test(id||''))id=newRequestId();if(!id)continue;try{sessionStorage.setItem(storageKey,id)}catch{}
  let retryAt=0,removedCampaign=false,needsReview=false;
  function clearRevokedAttribution(){
@@ -75,6 +76,8 @@ for(const form of document.querySelectorAll('[data-commercial-request]')){
  form.addEventListener('submit',async event=>{event.preventDefault();if(pending||complete||needsReview||Date.now()<retryAt)return;if(!payload&&!form.reportValidity())return;
  if(!payload){const f=new FormData(form);payload={request_id:id,profile:form.dataset.profile,intent:f.get('intent'),name:String(f.get('name')||'').trim(),email:String(f.get('email')||'').trim(),origin:origin(),privacy_ack:f.get('privacy_ack')==='on',website:f.get('website')||''};}
  clearRevokedAttribution();
+ let conflict=false;
+ if(assistance)assistance.hidden=true;
  pending=true;fields.disabled=true;button.disabled=true;form.setAttribute('aria-busy','true');status.textContent='Enviando… Aguarde o protocolo.';
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
  try{const response=await fetch('/api/commercial/lead',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',referrerPolicy:'strict-origin',redirect:'error',body:JSON.stringify(payload),signal:controller.signal});
@@ -96,6 +99,7 @@ for(const form of document.querySelectorAll('[data-commercial-request]')){
    field.focus();
   }
  }else if(response.status===409){
+  conflict=true;
   payload=null;
   if(removedCampaign){
    needsReview=true;
@@ -113,6 +117,8 @@ for(const form of document.querySelectorAll('[data-commercial-request]')){
   clearTimeout(timer);pending=false;form.setAttribute('aria-busy','false');
   const remaining=retryAt-Date.now();
   button.disabled=complete||needsReview||remaining>0;
+  // A manual contact option must never submit or forward the form fields.
+  if(assistance)assistance.hidden=complete||!(payload||conflict||remaining>0);
   if(remaining>0){
    status.textContent='Recebimento ainda não confirmado. Aguarde '+Math.ceil(remaining/1000)+' segundos antes de tentar novamente.';
    setTimeout(function allowRetry(){
@@ -128,7 +134,7 @@ for(const form of document.querySelectorAll('[data-commercial-request]')){
  if(complete||payload||needsReview){
    status.tabIndex=-1;
    status.focus({preventScroll:true});
-   status.scrollIntoView({block:'nearest',behavior:'instant'});
+   (assistance&&!assistance.hidden?assistance:status).scrollIntoView({block:'nearest',behavior:'instant'});
  }
  if (complete) {
    const code=status.textContent.match(/LR-[A-F0-9]{32}/)?.[0];

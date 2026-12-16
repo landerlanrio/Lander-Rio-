@@ -216,7 +216,7 @@ test('web: all instrumented HTML routes match the approved eligibility set',()=>
       assert.deepEqual(names(other),[],pathname);assert.deepEqual(other.ga(),[],pathname);
     }
   }
-  assert.deepEqual({total,eligible},{total:52,eligible:22});
+  assert.deepEqual({total,eligible},{total:54,eligible:22});
 });
 
 test('web: an older engine without Object.hasOwn can use reviewed routes',()=>{

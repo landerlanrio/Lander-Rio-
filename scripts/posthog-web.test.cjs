@@ -224,3 +224,16 @@ test('web: an older engine without Object.hasOwn can use reviewed routes',()=>{
   assert.deepEqual(names(load({legacy:true,pathname:'/conteudos/rir-o-que-significa/',guide:'seo-03'})),visit);
   assert.deepEqual(names(load({legacy:true,pathname:'/marcas/'})),[]);
 });
+
+test('rest challenge: consent gates both fixed actions and omits the result',()=>{
+  for(const state of [null, 'denied', 'granted']){
+    const x=load({state,pathname:'/conteudos/descanso-entre-series-hipertrofia/',guide:'seo-15'});
+    const actions=['start-rest-challenge','finish-rest-challenge'];
+    for(const action of actions)x.api.push('cta_interaction',{action,placement:'content',elapsed:'SENTINEL_TIME'});
+    assert.deepEqual(x.posts.filter(p=>p.event==='cta_interaction').map(p=>p.properties.action),state==='granted'?actions:[]);
+    assert.deepEqual(x.ga(),state==='granted'?['page_view','cta_interaction','cta_interaction']:[]);
+    assert.ok(!JSON.stringify(x.posts).includes('SENTINEL_TIME'));
+    x.consent('denied');
+    assert.equal(x.api.push('cta_interaction',{action:actions[0]}),false);
+  }
+});

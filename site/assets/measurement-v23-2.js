@@ -141,13 +141,17 @@ function transport(payload){
 }
 // A hint for this eligible visit only. Never persist a referrer or forward it to a form.
 // Explicit campaign tags and ad identifiers take precedence over referral heuristics.
-function entryChannel(){
- if(sensitive||!hasConsent()||!document.referrer)return;
+function markedEntry(){
  const excluded=new Set(['gclid','gbraid','wbraid','dclid','gad_source','gad_campaignid','fbclid','msclkid']);
  for(const k of new URLSearchParams(location.search).keys()){
   const name=k.toLowerCase();
-  if(name.startsWith('utm_')||excluded.has(name))return;
+  if(name.startsWith('utm_')||excluded.has(name))return true;
  }
+ return false;
+}
+function entryChannel(){
+ if(sensitive||!hasConsent()||!document.referrer)return;
+ if(markedEntry())return;
  try{
   const ref=new URL(document.referrer);
   if(ref.username||ref.password)return;
@@ -179,7 +183,13 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
  if(event==='utility_registration_confirmed'&&p.backend_confirmed!==true)return false;
  if(recorded.has(event))return false;
  if(event==='web_vital'&&(!['LCP','CLS','INP'].includes(p.metric)||!Number.isFinite(p.value)||p.value<0||p.value>600000||!['good','needs-improvement','poor'].includes(p.rating)))return false;
- const data={page,release:'lander-rio-20261215-atendimento',...attribution()};
+ // A new campaign on a guide must not leave a previous commercial tag in this tab.
+ // Clear old tags once on arrival. The form only reads its own approved fields.
+ if(event==='site_visit'&&markedEntry()){
+  remove('sessionStorage',ATTR);
+  clearCampaign();
+ }
+ const data={page,release:'lander-rio-20261216-desafio',...attribution()};
  if(event==='site_visit'){
   const channel=entryChannel();
   if(channel){
@@ -192,7 +202,7 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
  }
  if(['geral','atacado','varejo','suporte'].includes(p.profile))data.profile=p.profile;
  if(['hero','header','profile-card','optional-context','closing','mobile-sticky','fallback','whatsapp-web','content','rox','brand-directory'].includes(p.placement))data.placement=p.placement;
- if(['whatsapp','choose-profile','subject_changed','tool-training','tool-nutrition','tools-nav','tools-hero','open-diary','official-channel','review-faq','download-diario-de-treino-csv','download-lista-de-compras-semanal-csv','download-lista-de-compras-semanal-pdf','open-training-sheet','download-training-sheet','print-training-sheet'].includes(p.action))data.action=p.action;
+ if(['whatsapp','choose-profile','subject_changed','tool-training','tool-nutrition','tools-nav','tools-hero','open-diary','official-channel','review-faq','download-diario-de-treino-csv','download-lista-de-compras-semanal-csv','download-lista-de-compras-semanal-pdf','open-training-sheet','download-training-sheet','print-training-sheet','start-rest-challenge','finish-rest-challenge'].includes(p.action))data.action=p.action;
  if(['offline','unknown','handoff','privacy','clinical'].includes(p.mode))data.rox_mode=p.mode;
  if(event==='web_vital'){data.metric=p.metric;data.value=Math.round(p.value*1000)/1000;data.rating=p.rating;data.device=window.innerWidth<=600?'mobile':window.innerWidth<=1024?'tablet':'desktop';}
  if(!educational&&event!=='web_vital')data.contact_reference=getContactReference();if(page==='guide')data.guide=guideId;const payload={api_key:window.LR_PUBLIC_ANALYTICS_TOKEN,event,properties:{distinct_id:identity(),...data,$process_person_profile:false,$geoip_disable:true,$ip:null}};

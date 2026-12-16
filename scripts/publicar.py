@@ -17,10 +17,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
 STATE = ROOT / '.lr-operacao'
 ID = '1632727b-a57d-4edb-85f7-9fc99bc98842'
-BASE = '6b20b03ecb8c0cb3a2f2f510'
+BASE = '6b21f37be04910a46de27d6b'
 NAME = 'lander-rio-oficial'
 HOST = 'https://landerrio.com.br'
-VERSION = 'lander-rio-20261215-atendimento'
+VERSION = 'lander-rio-20261216-desafio'
 DASH = 'https://app.netlify.com/projects/' + NAME + '/deploys/'
 GAME = '466dbd38cde6c2dad5d0eafaffe110f0cf9a362c00e118cb83336fff1e98fea5'
 OFF = '<!-- LANDER RIO / Snake Rush desativado web2 -->'
@@ -106,7 +106,8 @@ def health():
 
 def pages(host):
     for page in ('/release.json','/manifest-local.json','/sitemap.xml','/assets/measurement-v23-2.js',
-                 '/meu-treino/sw.js','/','/atacado/','/varejo/','/contato/','/conteudos/',
+                 '/assets/desafio-90.css','/assets/desafio-90.js','/assets/ga4-intent.js',
+                 '/conteudos/descanso-entre-series-hipertrofia/','/meu-treino/sw.js','/','/atacado/','/varejo/','/contato/','/conteudos/',
                  '/meu-treino/','/ferramentas/','/treino/','/dieta/','/ferramentas/ficha-de-treino-pdf/','/marcas/indufar/','/marcas/king-pharma/','/marcas/alpha-pharma/','/marcas/'):
         data = get(host+page)
         path = SITE / page.lstrip('/')
@@ -140,7 +141,7 @@ def deploy(prod=False):
 
 def publish(prod):
     digest = local()
-    lock = STATE / 'publicacao-organic-360.json'
+    lock = STATE / ('publicacao-'+VERSION+'.json')
     check(not lock.exists(), 'Tentativa anterior registrada. Confira o painel antes de nova ação.')
     current(BASE)
     health()
@@ -165,7 +166,7 @@ def gamehash(code):
     return sha(code.replace('\r\n','\n').strip().encode())
 
 def snippet(restore):
-    receipt = STATE/'publicacao-organic-360.json'
+    receipt = STATE/('publicacao-'+VERSION+'.json')
     expected = read(receipt)['production'] if receipt.exists() else BASE
     current(expected)
     backup = STATE/'snake-rush-original.json'

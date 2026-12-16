@@ -23,7 +23,11 @@ class RC10(unittest.TestCase):
   self.assertEqual(hashlib.sha256((S/'assets/ga4-config.js').read_bytes()).hexdigest(), production['ga4_config_sha256'])
   # Preserve the historical overlay chain and independently pin the reviewed bridge.
   self.assertEqual(expected_intent, 'c1040793c1b100753bf369afcfee864f94676d1a266499aeae5408566ce353e1')
-  self.assertEqual(hashlib.sha256((S/'assets/ga4-intent.js').read_bytes()).hexdigest(),
+  # The reviewed change adds only the two fixed challenge actions to the allowlist.
+  intent = (S/'assets/ga4-intent.js').read_bytes()
+  self.assertEqual(hashlib.sha256(intent).hexdigest(), 'a1325567b61a9291ebebc597584a87e9a39e2ed955012338459443ed74ae2aa5')
+  prior = intent.replace(b",'start-rest-challenge','finish-rest-challenge'", b'')
+  self.assertEqual(hashlib.sha256(prior).hexdigest(),
                    '86d71ec0197ede9fd7a609d5ae45ade493f2c0d9665d41c999a9126c9d76c357')
  def test_google_scripts_are_singletons_and_ordered(self):
   tracked=[]

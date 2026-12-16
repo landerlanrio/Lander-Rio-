@@ -1,16 +1,16 @@
 {
-  "release": "lander-rio-20261215-atendimento",
-  "version": "lander-rio-20261215-atendimento",
-  "prepared_on": "2026-12-15",
+  "release": "lander-rio-20261216-desafio",
+  "version": "lander-rio-20261216-desafio",
+  "prepared_on": "2026-12-16",
   "site_id": "1632727b-a57d-4edb-85f7-9fc99bc98842",
   "required_workout_endpoint_version": "1.1.0-contact-only-20261106",
-  "release_note": "Preserva 16 marcas, inclui a origem Bing após consentimento, recupera endereços antigos e oferece opção de atendimento manual em caso de falha no formulário.",
+  "release_note": "Desafio dos 90 segundos no guia de descanso, atalho /90/ e ficha em PDF na página inicial. Mantém as 16 marcas, o formulário e o consentimento. O tempo da tentativa permanece no aparelho.",
   "integrated_module": "enciclopedia-bodybuilding-v1-2026-11-09",
   "status": "release-candidate",
   "manifest": "manifest-local.json",
   "enciclopedia_release": "v23.9",
   "enciclopedia_status": "35 fichas com fontes. Revisão clínica independente pendente.",
-  "production_deploy_at_audit": "6b20b03ecb8c0cb3a2f2f510",
+  "production_deploy_at_audit": "6b21f37be04910a46de27d6b",
   "integration_status": {
     "rox_local": "local-intent-classifier",
     "external_ai": "no-new-activation",
@@ -98,12 +98,12 @@
     "route": "/meu-treino/",
     "storage": "browser-local"
   },
-  "source_base_commit": "cdce9681ad1f941c540f1049840321911836359a",
+  "source_base_commit": "988dd518f8e382759d7a81e896e097c58b6189f2",
   "source_reconciled": true,
   "historical_source_archive": {
     "file_count": 339,
     "sha256": "1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574"
   },
   "measurement_version": "web-20261214-v2",
-  "previous_version": "lander-rio-20261215-marcas"
+  "previous_version": "lander-rio-20261215-atendimento"
 }

@@ -14,11 +14,12 @@ HOST = 'landerrio.com.br'
 SITE = 'https://' + HOST
 KEY = 'ee04838a99164bf181054ba5d9b8210a'  # Token público hospedado no site
 MAX_BATCH = 10
+RADAR = '/radar-performance/'
 # Novos temas entram após revisão editorial. Nunca incluir marcas ou áreas pessoais.
-PATHS = {'/', '/dieta/', '/treino/', '/ferramentas/', '/conteudos/',
+PATHS = {'/', '/dieta/', '/treino/', '/ferramentas/', '/conteudos/', RADAR,
          '/enciclopedia/', '/enciclopedia/metodologia/', '/enciclopedia/cadernos/'}
 for section, slugs in {
-    'ferramentas': 'custo-da-proteina ficha-de-treino-pdf exercicios-em-3d',
+    'ferramentas': 'custo-da-proteina ficha-de-treino-pdf',
     'conteudos': '''como-organizar-semana-treino diario-de-treino-como-registrar
         rir-o-que-significa academia-lotada-organizar-treino planejar-compras-refeicoes-semana
         alimento-cru-cozido-registro como-ler-ficha-treino acompanhar-progresso-treino
@@ -29,6 +30,12 @@ for section, slugs in {
         relogio-e-calorias retorno-ao-esporte sono-em-viagem unidades-motoras'''
 }.items():
     PATHS.update(f'/{section}/{slug}/' for slug in slugs.split())
+
+# Conteúdo já publicado na admissão do Radar (16af5295). Sem histórico,
+# a mera ampliação da lista não deve simular uma edição deste artigo.
+REVIEWED_CONTENT = {
+    RADAR: '8bf728c7439fc5d736442d245525b197f07463742864f284519b78e3d57dd24a',
+}
 
 
 def check(ok, message):
@@ -60,8 +67,10 @@ def download(path):
 class Page(HTMLParser):
     excluded = {'nav', 'footer', 'script', 'style', 'template', 'noscript', 'aside', 'menu'}
 
-    def __init__(self):
+    def __init__(self, *, skip_form_text=False):
         super().__init__()
+        self.skip_form_text = skip_form_text
+        self.form_depth = 0
         self.title, self.description, self.text, self.canonical, self.directives = [], [], [], [], []
         self.main = self.in_title = False
         self.count = 0
@@ -78,6 +87,8 @@ class Page(HTMLParser):
             self.count += 1
         elif tag == 'title':
             self.in_title = True
+        elif tag == 'form' and self.skip_form_text:
+            self.form_depth += 1
         elif tag == 'link' and 'canonical' in (attrs.get('rel') or '').lower().split():
             self.canonical.append(attrs.get('href'))
         elif tag == 'meta':
@@ -95,24 +106,28 @@ class Page(HTMLParser):
             self.main = False
         elif tag == 'title':
             self.in_title = False
+        elif tag == 'form' and self.form_depth:
+            self.form_depth -= 1
 
     def handle_data(self, data):
         if not self.stack:
             if self.in_title:
                 self.title.append(data)
-            elif self.main:
+            elif self.main and not self.form_depth:
                 self.text.append(data)
 
 
 def fingerprint(raw, headers, url):
-    page = Page()
+    # No Radar, rótulos de inscrição não fazem parte do texto do artigo.
+    # Continuar lendo todas as diretivas, inclusive dentro do formulário.
+    page = Page(skip_form_text=(url == SITE + RADAR))
     page.feed(raw.decode('utf-8-sig'))
     page.close()
     check(page.canonical == [url], 'Canonical divergente ' + url)
     rules = ' '.join([headers] + page.directives)
     check(not re.search(r'\b(noindex|none)\b', rules, re.I), 'Indexação bloqueada ' + url)
     parts = [' '.join(' '.join(items).split()) for items in (page.title, page.description, page.text)]
-    check(all(parts) and page.count == 1 and not page.main and not page.stack,
+    check(all(parts) and page.count == 1 and not page.main and not page.stack and not page.form_depth,
           'HTML incompleto ' + url)
     return digest('\n'.join(parts).encode())
 
@@ -147,7 +162,8 @@ def snapshot(fetch, old):
         raw, tags = verified(path, filename)
         content = fingerprint(raw, tags, url)
         current[path] = {'file': digest(raw), 'content': content}
-        if old and (not previous or content != previous['content']):
+        baseline = previous['content'] if previous else REVIEWED_CONTENT.get(path)
+        if old and content != baseline:
             changed.append(url)
     check(len(changed) <= MAX_BATCH and len(changed) < len(current), 'Lote amplo, revisar manualmente')
     check(fetch('/manifest-local.json')[0] == manifest, 'Publicação alterada durante a leitura')

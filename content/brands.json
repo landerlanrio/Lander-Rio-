@@ -1454,6 +1454,324 @@
       "regulatory_review": "pending_no_offers",
       "verified_on": "2026-11-13",
       "summary": "Geniqs Pharma, seu domínio de referência e nomes publicados no catálogo."
+    },
+    {
+      "slug": "king-pharma",
+      "name": "King Pharma",
+      "image": {
+        "src": "/assets/logos/king-pharma.webp",
+        "width": "640",
+        "height": "554"
+      },
+      "lines": [
+        "Orais",
+        "Injetáveis hormonais",
+        "Peptídeos"
+      ],
+      "products": [
+        {
+          "name": "King Estano",
+          "detail": "Estanozolol · comprimidos",
+          "group": "Orais",
+          "source": 1
+        },
+        {
+          "name": "King Tamoxifeno",
+          "detail": "Citrato de tamoxifeno · comprimidos",
+          "group": "Orais",
+          "source": 2
+        },
+        {
+          "name": "King Testoviron",
+          "detail": "Enantato de testosterona · solução injetável",
+          "group": "Injetáveis hormonais",
+          "source": 3
+        },
+        {
+          "name": "King Estano",
+          "detail": "Estanozolol · suspensão injetável",
+          "group": "Injetáveis hormonais",
+          "source": 4
+        },
+        {
+          "name": "GHK-Cu",
+          "detail": "Tripeptídeo ligado ao cobre · liofilizado",
+          "group": "Peptídeos",
+          "source": 5
+        },
+        {
+          "name": "Selank",
+          "detail": "Heptapeptídeo sintético · liofilizado",
+          "group": "Peptídeos",
+          "source": 6
+        }
+      ],
+      "sources": [
+        {
+          "label": "King Estano · comprimidos",
+          "url": "https://kingpharma.com.mx/productos/king-estano/",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "King Tamoxifeno · comprimidos",
+          "url": "https://kingpharma.com.mx/productos/king-tamoxifeno/",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "King Testoviron · solução injetável",
+          "url": "https://kingpharma.com.mx/productos/king-testoviron/",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "King Estano · suspensão injetável",
+          "url": "https://kingpharma.com.mx/productos/king-estano-50-mg-ml-30-ml/",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "GHK-Cu · liofilizado",
+          "url": "https://kingpharma.com.mx/productos/ghk-cu-100-mg-liofilizado-king-pharma/",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "Selank · liofilizado",
+          "url": "https://kingpharma.com.mx/productos/selank-10-mg-liofilizado-king-pharma/",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "King Pharma · catálogo por linha",
+          "url": "https://kingpharma.com.mx/productos.html",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "King Pharma · consulta por código ou QR",
+          "url": "https://kingpharma.com.mx/autenticidad.html",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "King Pharma · contato institucional",
+          "url": "https://kingpharma.com.mx/contacto.html",
+          "checked": "2026-12-17"
+        }
+      ],
+      "review_status": "catalog_attributed_identity_pending",
+      "indexable": false,
+      "seo": {
+        "title": "King Pharma | Linhas, apresentações e fontes",
+        "description": "Conheça as três linhas do catálogo King Pharma. Compare as duas apresentações de King Estano e entenda como funciona a consulta por código.",
+        "keyword": "king pharma"
+      },
+      "related": [
+        {
+          "title": "Procedência: quais informações conferir",
+          "path": "/conteudos/como-verificar-procedencia-canais-oficiais/"
+        },
+        {
+          "title": "Como a redação confere as fontes",
+          "path": "/politica-editorial/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Quais linhas aparecem no catálogo da King Pharma?",
+          "answer": "O site kingpharma.com.mx divide o catálogo em orais, injetáveis hormonais e peptídeos. Selecionamos duas fichas de cada grupo. O número no canto de cada cartão leva à fonte da informação."
+        },
+        {
+          "question": "Por que há seis fichas e cinco nomes?",
+          "answer": "Cada ficha corresponde a uma apresentação. King Estano aparece duas vezes porque o catálogo separa os comprimidos da suspensão injetável."
+        },
+        {
+          "question": "O que o código da embalagem permite consultar?",
+          "answer": "A página de verificação da King aceita o código da etiqueta ou a leitura do QR. A resposta informa o que consta no sistema da marca. A LANDERLAN RIO não testou nenhuma embalagem ou lote."
+        },
+        {
+          "question": "Como distinguir empresas com King no nome?",
+          "answer": "Confira a razão social, o domínio e os dados de contato no mesmo documento. O K coroado ajuda a reconhecer o desenho, mas outras empresas também usam a palavra King."
+        }
+      ],
+      "knowledge": [
+        {
+          "title": "Um nome, duas apresentações",
+          "text": "King Estano aparece em dois grupos. O nome e a substância se repetem, mas a apresentação muda de comprimido para suspensão injetável. Por isso, cada cartão tem uma fonte própria."
+        },
+        {
+          "title": "Como ler as fichas de peptídeos",
+          "text": "Nas fichas de GHK-Cu e Selank, a palavra “liofilizado” descreve a forma do material. Os textos citam pesquisas experimentais. Essas referências não comprovam eficácia clínica ou aprovação para uso."
+        }
+      ],
+      "category": "verificacao",
+      "commercial_authorization": "not_verified",
+      "regulatory_review": "pending_no_offers",
+      "verified_on": "2026-12-17",
+      "summary": "Orais, injetáveis hormonais e peptídeos. Veja como diferenciar as duas apresentações de King Estano.",
+      "focus": "Três linhas do catálogo King Pharma",
+      "about": "O site kingpharma.com.mx apresenta o catálogo da King Pharma em espanhol. Os grupos “Orales” e “Inyectables hormonales” separam os produtos pela forma de apresentação. O terceiro grupo, “Péptidos”, reúne compostos como GHK-Cu e Selank.",
+      "pending": "As fichas reproduzem informações de kingpharma.com.mx. Ainda falta confirmar, em um documento da empresa, o vínculo entre esse domínio e o logotipo com o K coroado exibido aqui.",
+      "search": "King Pharma KingPharma coroa escudo orais injetáveis hormonais peptídeos procedência",
+      "source_note": "Consultamos cópias indexadas das páginas de kingpharma.com.mx. O acesso direto ao site oscilou durante a revisão."
+    },
+    {
+      "slug": "alpha-pharma",
+      "name": "Alpha Pharma Healthcare",
+      "image": {
+        "src": "/assets/logos/alpha-pharma.webp",
+        "width": "587",
+        "height": "346"
+      },
+      "lines": [
+        "Micro Tablets",
+        "Oncologia",
+        "Hormônios"
+      ],
+      "products": [
+        {
+          "name": "Alphabol",
+          "detail": "Metandienona · comprimidos em frasco",
+          "group": "Micro Tablets",
+          "source": 1
+        },
+        {
+          "name": "Rexobol",
+          "detail": "Estanozolol · comprimidos em frasco",
+          "group": "Micro Tablets",
+          "source": 2
+        },
+        {
+          "name": "Altamofen",
+          "detail": "Citrato de tamoxifeno · comprimidos",
+          "group": "Oncologia",
+          "source": 3
+        },
+        {
+          "name": "Anazole",
+          "detail": "Anastrozol · comprimidos",
+          "group": "Oncologia",
+          "source": 4
+        },
+        {
+          "name": "Vitagon",
+          "detail": "Gonadotrofina coriônica humana (hCG) · frascos com diluente",
+          "group": "Hormônios",
+          "source": 5
+        },
+        {
+          "name": "Vitex",
+          "detail": "Somatropina · frasco com diluente",
+          "group": "Hormônios",
+          "source": 6
+        }
+      ],
+      "sources": [
+        {
+          "label": "Alphabol · Micro Tablets",
+          "url": "https://www.alpha-pharma.com/products_02_hormone_Alphabol_micro.php",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "Rexobol · Micro Tablets",
+          "url": "https://www.alpha-pharma.com/products_02_hormone_Rexobol_micro.php",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "Altamofen · comprimidos",
+          "url": "https://www.alpha-pharma.com/products_04_oncology_altamofen.php",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "Anazole · comprimidos",
+          "url": "https://www.alpha-pharma.com/products_04_anazole.php",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "Vitagon · frascos e diluente",
+          "url": "https://www.alpha-pharma.com/products_06_tropical.php",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "Vitex · frasco e diluente",
+          "url": "https://www.alpha-pharma.com/products_02_hormone_vitex.php",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "Alpha-Pharma · catálogo por área",
+          "url": "https://www.alpha-pharma.com/products.php",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "Alpha-Pharma · apresentação institucional",
+          "url": "https://www.alpha-pharma.com/about_us.php",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "Alpha-Pharma · endereço em Mumbai",
+          "url": "https://www.alpha-pharma.com/contact_us.php",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "Alphabol · comprimidos em caixa",
+          "url": "https://www.alpha-pharma.com/products_02_hormone_Alphabol.php",
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "Alpha-Pharma · número de série e código de segurança",
+          "url": "https://www.alpha-pharma.com/anti_counterfeit.php",
+          "checked": "2026-12-17"
+        }
+      ],
+      "review_status": "catalog_attributed_identity_pending",
+      "indexable": false,
+      "seo": {
+        "title": "Alpha Pharma Healthcare | Linhas, apresentações e fontes",
+        "description": "Conheça a linha Micro Tablets e as fichas de oncologia e hormônios da Alpha Pharma Healthcare. Entenda as embalagens e os códigos de verificação.",
+        "keyword": "alpha pharma healthcare"
+      },
+      "related": [
+        {
+          "title": "Procedência: quais informações conferir",
+          "path": "/conteudos/como-verificar-procedencia-canais-oficiais/"
+        },
+        {
+          "title": "Como a redação confere as fontes",
+          "path": "/politica-editorial/"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "O que significa Micro Tablets no catálogo da Alpha Pharma?",
+          "answer": "É o nome que a Alpha-Pharma usa para uma linha de comprimidos. As fichas de Alphabol e Rexobol dessa linha descrevem um frasco pequeno. O termo identifica a linha e não orienta a quantidade a usar."
+        },
+        {
+          "question": "Onde fica a Alpha-Pharma Healthcare?",
+          "answer": "A página de contato informa um endereço em Mumbai, na Índia. Esse é o endereço de contato da empresa. A origem de fabricação de cada lote exige documentação própria."
+        },
+        {
+          "question": "Quais códigos a marca usa para verificar a embalagem?",
+          "answer": "A Alpha-Pharma descreve dois dados na caixa. O número de série fica visível e o código de segurança fica sob uma área raspável. Mantenha esses dados em sigilo. A LANDERLAN RIO não valida códigos ou lotes."
+        },
+        {
+          "question": "Alpha Pharma Healthcare e Alpha X Prime são a mesma marca?",
+          "answer": "São perfis distintos no diretório. As fontes da Alpha-Pharma Healthcare consultadas aqui não demonstram vínculo com a Alpha X Prime ou com a Alpha Laboratory."
+        }
+      ],
+      "knowledge": [
+        {
+          "title": "Alphabol em caixa ou em frasco?",
+          "text": "O catálogo tem duas fichas de Alphabol. Uma descreve comprimidos em caixa e a outra, da linha Micro Tablets, descreve um frasco pequeno. As duas citam metandienona. As referências 01 e 10 permitem comparar as embalagens."
+        },
+        {
+          "title": "Vitagon e Vitex têm nomes parecidos",
+          "text": "As duas fichas mencionam frasco e diluente. A diferença aparece na substância declarada. A ficha de Vitagon cita gonadotrofina coriônica humana (hCG) e a de Vitex cita somatropina."
+        }
+      ],
+      "category": "verificacao",
+      "commercial_authorization": "not_verified",
+      "regulatory_review": "pending_no_offers",
+      "verified_on": "2026-12-17",
+      "summary": "Micro Tablets, oncologia e hormônios. Compare as embalagens e entenda os dois códigos da caixa.",
+      "focus": "Medicamentos genéricos e apresentações",
+      "about": "A Alpha-Pharma Healthcare informa que atua com medicamentos genéricos e mantém um endereço de contato em Mumbai, na Índia. Nesta seleção, reunimos a linha Micro Tablets e exemplos das áreas de oncologia e hormônios descritos em alpha-pharma.com.",
+      "pending": "O site usa a grafia Alpha-Pharma Healthcare. A arte deste perfil traz ramos em volta do símbolo, ausentes no cabeçalho do site consultado. Ainda falta confirmar com a empresa se as duas versões do logotipo identificam o mesmo catálogo.",
+      "search": "Alpha Pharma Healthcare AlphaPharma Alpha-Pharma Alpha•Pharma Micro Tablets oncologia hormônios genéricos Mumbai",
+      "source_note": "As fichas e informações institucionais vêm de alpha-pharma.com."
     }
   ],
   "editorial_policy": {

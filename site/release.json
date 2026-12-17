@@ -1,16 +1,16 @@
 {
-  "release": "lander-rio-20261216-desafio",
-  "version": "lander-rio-20261216-desafio",
-  "prepared_on": "2026-12-16",
+  "release": "lander-rio-20261217-perfis",
+  "version": "lander-rio-20261217-perfis",
+  "prepared_on": "2026-12-17",
   "site_id": "1632727b-a57d-4edb-85f7-9fc99bc98842",
   "required_workout_endpoint_version": "1.1.0-contact-only-20261106",
-  "release_note": "Desafio dos 90 segundos no guia de descanso, atalho /90/ e ficha em PDF na página inicial. Mantém as 16 marcas, o formulário e o consentimento. O tempo da tentativa permanece no aparelho.",
+  "release_note": "Perfis de King Pharma e Alpha Pharma Healthcare com 12 fichas de apresentação, fontes, perguntas frequentes e busca por linha no diretório. Mantém as 16 marcas, a revisão de identidade e as duas funções comerciais.",
   "integrated_module": "enciclopedia-bodybuilding-v1-2026-11-09",
   "status": "release-candidate",
   "manifest": "manifest-local.json",
   "enciclopedia_release": "v23.9",
   "enciclopedia_status": "35 fichas com fontes. Revisão clínica independente pendente.",
-  "production_deploy_at_audit": "6b21f37be04910a46de27d6b",
+  "production_deploy_at_audit": "6b240e765cfccce13f9a458e",
   "integration_status": {
     "rox_local": "local-intent-classifier",
     "external_ai": "no-new-activation",
@@ -98,12 +98,12 @@
     "route": "/meu-treino/",
     "storage": "browser-local"
   },
-  "source_base_commit": "988dd518f8e382759d7a81e896e097c58b6189f2",
+  "source_base_commit": "16af5295a60046e70b51fe37c400279fd2b1d294",
   "source_reconciled": true,
   "historical_source_archive": {
     "file_count": 339,
     "sha256": "1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574"
   },
   "measurement_version": "web-20261214-v2",
-  "previous_version": "lander-rio-20261215-atendimento"
+  "previous_version": "lander-rio-20261216-desafio"
 }

@@ -189,7 +189,7 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
   remove('sessionStorage',ATTR);
   clearCampaign();
  }
- const data={page,release:'lander-rio-20261216-desafio',...attribution()};
+ const data={page,release:'lander-rio-20261217-perfis',...attribution()};
  if(event==='site_visit'){
   const channel=entryChannel();
   if(channel){

@@ -13,7 +13,7 @@ class Document(HTMLParser):
     def handle_starttag(self,tag,attrs):self.tags.append((tag,dict(attrs)))
 class Brands(unittest.TestCase):
     def test_every_gallery_card_reaches_its_own_brand(self):
-        expected={b['slug'] for b in DATA} | REVIEW_PROFILES.keys()
+        expected={b['slug'] for b in DATA}
         self.assertEqual(len(expected),16)
         for path in ['index.html','marcas/index.html']:
             links=[a for t,a in Document((SITE/path).read_text()).tags if t=='a' and 'data-brand' in a]
@@ -39,6 +39,31 @@ class Brands(unittest.TestCase):
                 self.assertIn('<h3>Catálogo em verificação</h3>',source)
                 self.assertIn('não indica parceria oficial',source)
                 self.assertNotRegex(source,r'wa\.me|data-wa\b|"@type"\s*:\s*"(?:Product|Offer|AggregateRating)"')
+    def test_review_profiles_include_sourced_cards_and_work_without_scripts(self):
+        from build_review_profiles import render
+        version=json.loads((SITE/'release.json').read_text())['version']
+        directory=(SITE/'marcas/index.html').read_text()
+        for slug,domain in [('king-pharma','kingpharma.com.mx'),('alpha-pharma','www.alpha-pharma.com')]:
+            with self.subTest(slug=slug):
+                b=next(b for b in DATA if b['slug']==slug)
+                page=(SITE/'marcas'/slug/'index.html').read_text()
+                self.assertFalse(b['indexable'])
+                self.assertEqual(render(page,b,version),page)
+                self.assertIn(b['summary'],directory)
+                self.assertIn('data-search="'+b['search']+'"',directory)
+                self.assertNotIn('Ver o que falta verificar',page)
+                self.assertEqual(page.count('class="ba-product-group"'),3)
+                self.assertEqual(page.count('class="ba-product"'),6)
+                self.assertEqual(page.count('<details><summary>'),4)
+                self.assertEqual([p['source'] for p in b['products']],list(range(1,7)))
+                tags=Document(page).tags
+                linked=[a['href'] for t,a in tags if t=='a' and a.get('class')=='ba-source-ref']
+                self.assertEqual(linked,[f'#fonte-{n}' for n in range(1,7)])
+                for n,source in enumerate(b['sources'],1):
+                    self.assertEqual(urlsplit(source['url']).hostname,domain)
+                    self.assertIn(f'<li id="fonte-{n}"><a href="{source["url"]}"',page)
+                self.assertEqual(len(set(s['url'] for s in b['sources'])),len(b['sources']))
+
     def test_indufar_lot_guidance_points_to_manufacturer(self):
         from build_universe import profile
 
@@ -85,7 +110,7 @@ class Brands(unittest.TestCase):
             for p in b['products']:
                 total+=1;self.assertGreaterEqual(p['source'],1);self.assertLessEqual(p['source'],len(b['sources']))
                 self.assertEqual(urlsplit(b['sources'][p['source']-1]['url']).scheme,'https')
-        self.assertEqual(total,62)
+        self.assertEqual(total,74)
     def test_unknown_catalogs_are_explicit_and_not_conflated(self):
         pending={b['slug'] for b in DATA if not b['products']}
         self.assertEqual(pending,{'zphc','alpha-x-prime','synedica'})

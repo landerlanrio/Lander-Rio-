@@ -8,16 +8,16 @@ test('updated article metadata names real resources and records the actual edit 
 
 test('release manifest and ancestry identify the reviewed candidate',()=>{
  const r=JSON.parse(fs.readFileSync(path.join(root,'release.json')));
- assert.equal(r.previous_version,'lander-rio-20261215-atendimento');
- assert.equal(r.version,'lander-rio-20261216-desafio');
+ assert.equal(r.previous_version,'lander-rio-20261216-desafio');
+ assert.equal(r.version,'lander-rio-20261217-perfis');
  assert.equal(r.release,r.version);
  assert.equal(r.manifest,'manifest-local.json');
  assert.equal(r.status,'release-candidate');
  assert.equal(r.source_reconciled,true);
  assert.equal(r.historical_source_archive.file_count,339);
  assert.equal(r.historical_source_archive.sha256,'1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574');
- assert.equal(r.production_deploy_at_audit,'6b21f37be04910a46de27d6b');
- assert.equal(r.source_base_commit,'988dd518f8e382759d7a81e896e097c58b6189f2');
+ assert.equal(r.production_deploy_at_audit,'6b240e765cfccce13f9a458e');
+ assert.equal(r.source_base_commit,'16af5295a60046e70b51fe37c400279fd2b1d294');
  const manifest=JSON.parse(fs.readFileSync(path.join(root,r.manifest)));
  assert.equal(manifest.version,r.version);
  assert.equal(manifest.source_base_commit,r.source_base_commit);

@@ -81,6 +81,8 @@ def write(path,html):
     p=S/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(html)
 def main():
     # Keep a historical generator from silently dropping manually reviewed pages.
+    if (S/'manifest-local.json').is_file():
+        raise SystemExit("Diretório revisado. Não recrie o site com este gerador histórico.")
     known = {b['slug'] for b in BRANDS}
     rendered = set(re.findall(r'data-brand="([^"]+)"', (S/'marcas/index.html').read_text()))
     if rendered - known:

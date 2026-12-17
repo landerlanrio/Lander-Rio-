@@ -173,7 +173,6 @@ class Universe(unittest.TestCase):
         self.assertIn('data-enhanced hidden',text)
     def test_brand_lists_match_the_visible_navigation(self):
         names={b['slug']:b['name'] for b in json.loads((R/'content/brands.json').read_text())['brands']}
-        names.update({'king-pharma':'King Pharma','alpha-pharma':'Alpha Pharma Healthcare'})
         self.assertEqual(len(names),16)
         for path in ('index.html','marcas/index.html'):
             with self.subTest(path=path):
@@ -191,9 +190,9 @@ class Universe(unittest.TestCase):
                     self.assertEqual(item['url'],'https://landerrio.com.br'+card['href'])
     def test_brands_are_unique_specific_and_sourced(self):
         brands=json.loads((R/'content/brands.json').read_text())['brands']
-        self.assertEqual(len({b['slug'] for b in brands}),14)
-        self.assertEqual(len({b['summary'] for b in brands}),14)
-        self.assertEqual(sum(len(b['faqs']) for b in brands),45)
+        self.assertEqual(len({b['slug'] for b in brands}),16)
+        self.assertEqual(len({b['summary'] for b in brands}),16)
+        self.assertEqual(sum(len(b['faqs']) for b in brands),53)
         for b in brands:
             if b['indexable']: self.assertTrue(b['sources'])
             self.assertGreaterEqual(len(b['knowledge']),1)

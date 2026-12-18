@@ -23,10 +23,18 @@ class RC10(unittest.TestCase):
   self.assertEqual(hashlib.sha256((S/'assets/ga4-config.js').read_bytes()).hexdigest(), production['ga4_config_sha256'])
   # Preserve the historical overlay chain and independently pin the reviewed bridge.
   self.assertEqual(expected_intent, 'c1040793c1b100753bf369afcfee864f94676d1a266499aeae5408566ce353e1')
-  # The reviewed change adds only the two fixed challenge actions to the allowlist.
+  # Preserve the historical digest after removing the retired actions.
+  # Only the version and contact_path block differ from that earlier bridge.
   intent = (S/'assets/ga4-intent.js').read_bytes()
-  self.assertEqual(hashlib.sha256(intent).hexdigest(), 'a1325567b61a9291ebebc597584a87e9a39e2ed955012338459443ed74ae2aa5')
-  prior = intent.replace(b",'start-rest-challenge','finish-rest-challenge'", b'')
+  self.assertEqual(hashlib.sha256(intent).hexdigest(), '4ad7cca1f4767b285ea1d72168ea6c6c27ced60d5c397a454e59bc714fa83039')
+  self.assertNotIn(b'rest-challenge', intent)
+  contact = (
+   b"  if(event==='whatsapp_open_click'||event==='commercial_request_saved'){\n"
+   b"   params.contact_path=['direct','after_utility'].includes(data.contact_path)?data.contact_path:'unknown';\n"
+   b"  }\n"
+  )
+  self.assertEqual(intent.count(contact), 1)
+  prior = intent.replace(contact, b'', 1).replace(b"measurement_version:'web-20261217-v3'", b"measurement_version:'intent-0.3.2'", 1)
   self.assertEqual(hashlib.sha256(prior).hexdigest(),
                    '86d71ec0197ede9fd7a609d5ae45ade493f2c0d9665d41c999a9126c9d76c357')
  def test_google_scripts_are_singletons_and_ordered(self):

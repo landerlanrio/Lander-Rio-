@@ -1,0 +1,12 @@
+#calculo-compras{scroll-margin-top:7rem}
+#calculo-compras [hidden]{display:none!important}
+#calculo-compras .lr-conta{border:1px solid #524739;border-radius:14px;background:#141413;color:#faf7ef;padding:clamp(16px,3vw,28px);margin-block:1.2rem 2rem}
+#calculo-compras .lr-valores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:16px;align-items:end}
+#calculo-compras label{display:flex;flex-direction:column;gap:6px;font-size:1rem;font-weight:500;line-height:1.45;color:#faf7ef;min-width:0}
+#calculo-compras :is(input,select,button){box-sizing:border-box;min-width:0;max-width:100%;width:100%;min-height:48px;padding:10px 12px;border-radius:7px;font:inherit;font-size:16px;line-height:1.35;background:#090a0b;color:#faf7ef;border:1px solid #938570}
+#calculo-compras [aria-invalid=true]{border:2px solid #ffa888}
+#calculo-compras :focus-visible{outline:3px solid #f6d391;outline-offset:3px}
+#calculo-compras .lr-total{margin:22px 0 14px;border-top:1px solid #524739;padding-top:16px;line-height:1.5;font-size:1rem;overflow-wrap:anywhere}
+#calculo-compras output{display:block;color:#f0cf91;font-size:clamp(1.3rem,3vw,1.7rem);font-weight:650}
+#calculo-compras button{background:none;cursor:pointer;color:#f0cf91;width:auto}
+#calculo-compras button:hover{background:#27231d}

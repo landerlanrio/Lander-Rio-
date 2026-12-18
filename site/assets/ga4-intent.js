@@ -6,7 +6,7 @@
  let searchReferrer='';
  const names=new Set(['cta_interaction','profile_selected','whatsapp_open_click','utility_started','utility_result_displayed','utility_registration_confirmed','commercial_request_saved','guide_share','rox_opened','hero_view','wholesale_selected','retail_selected']);
  const pages=new Set(['home','wholesale','retail','contact','business','delivery','faq','about','tools','training_sheet','training','nutrition','content','guide']);
- const values={profile:['geral','atacado','varejo','suporte'],placement:['hero','header','profile-card','optional-context','closing','mobile-sticky','fallback','whatsapp-web','content','rox','brand-directory'],action:['whatsapp','choose-profile','subject_changed','tool-training','tool-nutrition','tools-nav','tools-hero','open-diary','official-channel','review-faq','download-diario-de-treino-csv','download-lista-de-compras-semanal-csv','download-lista-de-compras-semanal-pdf','open-training-sheet','download-training-sheet','print-training-sheet','start-rest-challenge','finish-rest-challenge']};
+ const values={profile:['geral','atacado','varejo','suporte'],placement:['hero','header','profile-card','optional-context','closing','mobile-sticky','fallback','whatsapp-web','content','rox','brand-directory'],action:['whatsapp','choose-profile','subject_changed','tool-training','tool-nutrition','tools-nav','tools-hero','open-diary','official-channel','review-faq','download-diario-de-treino-csv','download-lista-de-compras-semanal-csv','download-lista-de-compras-semanal-pdf','open-training-sheet','download-training-sheet','print-training-sheet']};
  function permitted(){return config.enabled===true&&config.enhancedMeasurementReviewed===true&&location.hostname==='landerrio.com.br'&&window.LanderMeasurement?.isEnabled()===true;}
  function tag(){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};window.gtag.apply(window,arguments);}
  function cleanLocation(){return 'https://landerrio.com.br'+location.pathname;}
@@ -57,7 +57,10 @@
   let event=data.event;if(event==='site_visit'){if(pageSent)return false;pageSent=true;event='page_view';}
   // This upstream event requires backend_confirmed=true in measurement-v23-2.js.
   if(event==='utility_registration_confirmed')event='generate_lead';
-  const params={send_to:id,page_location:cleanLocation(),page_referrer:searchReferrer,page_title:'LANDERLAN RIO',page_type:data.page,measurement_version:'intent-0.3.2'};
+  const params={send_to:id,page_location:cleanLocation(),page_referrer:searchReferrer,page_title:'LANDERLAN RIO',page_type:data.page,measurement_version:'web-20261217-v3'};
+  if(event==='whatsapp_open_click'||event==='commercial_request_saved'){
+   params.contact_path=['direct','after_utility'].includes(data.contact_path)?data.contact_path:'unknown';
+  }
   for(const [key,options]of Object.entries(values))if(options.includes(data[key]))params[key]=data[key];
   if(event==='generate_lead')params.lead_type='utility_registration';
   if(config.debug===true)params.debug_mode=true;

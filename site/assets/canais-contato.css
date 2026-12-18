@@ -1,0 +1,27 @@
+/* Perfil e assunto ficam juntos, sem deslocar o e-mail para trás do aviso. */
+#conteudo .r2-channels #solicitacao form .fields .field:first-child { grid-column: auto }
+#conteudo #solicitacao .fields .field { min-width: 0 }
+#conteudo #solicitacao .fields .field :is(input,select) { min-width: 0 }
+#conteudo #solicitacao .request-status { overflow-wrap: anywhere }
+#conteudo .r2-channels :is(input,select,button,a,summary) { scroll-margin-block: 12px }
+#conteudo .r2-channels .r2-volume[hidden] { display: none }
+@media (max-width: 600px) {
+  #conteudo #solicitacao .fields {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    column-gap: 10px;
+  }
+  #conteudo #solicitacao .fields .field:nth-child(n+3) { grid-column: 1 / -1 }
+  #conteudo #solicitacao .field select {
+    background-position: right 7px center;
+    background-size: 15px;
+    padding-inline: 9px 27px;
+  }
+}
+@media (max-width: 600px) and (max-height: 660px) {
+  #conteudo .r2-channels #solicitacao { padding-top: 14px; gap: 14px }
+  #conteudo #solicitacao .fields { row-gap: 11px }
+  #conteudo #solicitacao .r2-intro-form p { margin-top: 6px }
+}
+@media (max-width: 319px) {
+  #conteudo #solicitacao .fields { grid-template-columns: 1fr }
+}

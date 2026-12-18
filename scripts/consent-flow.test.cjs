@@ -24,7 +24,7 @@ if(process.env.LR_PH_BROWSER_QA==='1'||(process.env.GITHUB_ACTIONS==='true'&&pro
     if(u.origin!==host)return route.abort();
     if(request.method()==='POST'&&u.pathname==='/api/commercial/lead'){
      leads.push(request.postDataJSON());
-     return route.fulfill({json:leads.length<2?{ok:true,saved:false}:{ok:true,saved:true,receipt:'LR-'+'A'.repeat(32)}});
+     return route.fulfill({status:leads.length<2?200:201,json:leads.length<2?{ok:true,saved:false}:{ok:true,saved:true,duplicate:false,receipt:'LR-'+'A'.repeat(32)}});
     }
     if(request.method()==='POST'&&['/api/nutrition/lead','/api/workout/lead'].includes(u.pathname)){
      leads.push(request.postDataJSON());

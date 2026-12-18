@@ -25,7 +25,7 @@ const recorded=new Set();
 let consent=null,session=null,events=[],preferenceTrigger=null;
 const get=(store,k)=>{try{return window[store].getItem(k)}catch{return null}};const set=(store,k,v)=>{try{window[store].setItem(k,v)}catch{}};const remove=(store,k)=>{try{window[store].removeItem(k)}catch{}};
 const validConsent=value=>['granted','denied'].includes(value)?value:null;
-const WEB_SESSION='lr_ph_session_v1', VERSION='web-20261214-v2';
+const WEB_SESSION='lr_ph_session_v1', VERSION='web-20261217-v3';
 const IDLE=30*60*1000, MAX_AGE=24*60*60*1000;
 let webSession=null;
 function clearContactReferences(){
@@ -96,7 +96,7 @@ function newSessionId(now){
  const hex=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
  return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
 }
-function sessionId(now){
+function sessionContext(now,event){
  // Re-read on every event so a restored document follows the active tab session.
  const stored=get('sessionStorage',WEB_SESSION);
  let state=webSession;
@@ -108,9 +108,18 @@ function sessionId(now){
  const active=valid&&Number.isSafeInteger(state.last)&&start<=state.last&&state.last<=now&&
   now-state.last<IDLE&&now-start<MAX_AGE;
  const id=active?state.id:newSessionId(now);
- webSession={id,last:now};
- set('sessionStorage',WEB_SESSION,JSON.stringify(webSession));
- return id;
+ // Retain only the existence of a permitted milestone in this session. A visit
+ // to the tools page, a guide or a support link is not a tool milestone.
+ let toolSeen=active && typeof state.toolSeen==='boolean' ? state.toolSeen : null;
+ if(!active && event==='site_visit' && (stored===null || valid))toolSeen=false;
+ if(toolMilestones.has(event))toolSeen=true;
+ webSession={id,last:now,toolSeen};
+ const encoded=JSON.stringify(webSession);
+ set('sessionStorage',WEB_SESSION,encoded);
+ // A page without reliable tab storage cannot exclude previous usage.
+ const reliable=get('sessionStorage',WEB_SESSION)===encoded;
+ const journey=toolSeen===true?'after_utility':reliable&&toolSeen===false?'direct':'unknown';
+ return {id,journey};
 }
 function send(payload){
  if(!hasConsent()||sensitive||location.hostname!==productionHost||!payload.api_key)return;
@@ -121,11 +130,8 @@ function send(payload){
   }).catch(()=>{});
  }catch{}
 }
-function transport(payload){
+function transport(payload,now,sid){
  if(location.hostname!==productionHost||!payload.api_key||!hasConsent()||sensitive)return;
- const now=Date.now();
- let sid;
- try{sid=sessionId(now);}catch{} // Retain the legacy event if secure randomness is unavailable.
  const context={$host:productionHost,measurement_version:VERSION};
  if(sid)context.$session_id=sid;
  payload.timestamp=new Date(now).toISOString();
@@ -176,12 +182,19 @@ function attribution(){
  set('sessionStorage',ATTR,JSON.stringify(a));return a;
 }
 function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))return false;
- if(event==='commercial_request_saved'&&p.backend_confirmed!==true)return false;
+ if(event==='commercial_request_saved'&&(p.backend_confirmed!==true||p.duplicate===true))return false;
  if(toolMilestones.has(event)&&!toolPage)return false;
  // Support links on training and diet pages are outside commercial measurement.
  if(educational&&(event==='whatsapp_open_click'||(event==='cta_interaction'&&p.action==='whatsapp')))return false;
  if(event==='utility_registration_confirmed'&&p.backend_confirmed!==true)return false;
- if(recorded.has(event))return false;
+ if(recorded.has(event)){
+  // A user can restart a tool in a long-lived tab after the session expires.
+  // Refresh the observed path without replaying a result, registration or visit.
+  if((event==='utility_started'||event==='utility_result_displayed')&&location.hostname===productionHost){
+   try{sessionContext(Date.now(),event);}catch{}
+  }
+  return false;
+ }
  if(event==='web_vital'&&(!['LCP','CLS','INP'].includes(p.metric)||!Number.isFinite(p.value)||p.value<0||p.value>600000||!['good','needs-improvement','poor'].includes(p.rating)))return false;
  // A new campaign on a guide must not leave a previous commercial tag in this tab.
  // Clear old tags once on arrival. The form only reads its own approved fields.
@@ -189,7 +202,7 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
   remove('sessionStorage',ATTR);
   clearCampaign();
  }
- const data={page,release:'lander-rio-20261217-perfis',...attribution()};
+ const data={page,release:'lander-rio-20261217-organico-v1',...attribution()};
  if(event==='site_visit'){
   const channel=entryChannel();
   if(channel){
@@ -202,14 +215,25 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
  }
  if(['geral','atacado','varejo','suporte'].includes(p.profile))data.profile=p.profile;
  if(['hero','header','profile-card','optional-context','closing','mobile-sticky','fallback','whatsapp-web','content','rox','brand-directory'].includes(p.placement))data.placement=p.placement;
- if(['whatsapp','choose-profile','subject_changed','tool-training','tool-nutrition','tools-nav','tools-hero','open-diary','official-channel','review-faq','download-diario-de-treino-csv','download-lista-de-compras-semanal-csv','download-lista-de-compras-semanal-pdf','open-training-sheet','download-training-sheet','print-training-sheet','start-rest-challenge','finish-rest-challenge'].includes(p.action))data.action=p.action;
+ if(['whatsapp','choose-profile','subject_changed','tool-training','tool-nutrition','tools-nav','tools-hero','open-diary','official-channel','review-faq','download-diario-de-treino-csv','download-lista-de-compras-semanal-csv','download-lista-de-compras-semanal-pdf','open-training-sheet','download-training-sheet','print-training-sheet'].includes(p.action))data.action=p.action;
  if(['offline','unknown','handoff','privacy','clinical'].includes(p.mode))data.rox_mode=p.mode;
  if(event==='web_vital'){data.metric=p.metric;data.value=Math.round(p.value*1000)/1000;data.rating=p.rating;data.device=window.innerWidth<=600?'mobile':window.innerWidth<=1024?'tablet':'desktop';}
+ const now=Date.now();
+ let context;
+ if(location.hostname===productionHost&&hasConsent()){
+  try{context=sessionContext(now,event);}catch{} // No fabricated session without secure randomness.
+ }
+ if(event==='whatsapp_open_click'||event==='commercial_request_saved'){
+  // Same non-identifying bucket for both destinations. Never trust caller input.
+  data.contact_path=context?.journey||'unknown';
+ }
  if(!educational&&event!=='web_vital')data.contact_reference=getContactReference();if(page==='guide')data.guide=guideId;const payload={api_key:window.LR_PUBLIC_ANALYTICS_TOKEN,event,properties:{distinct_id:identity(),...data,$process_person_profile:false,$geoip_disable:true,$ip:null}};
  // Retain only event names in memory so a renewed opt-in cannot recount this document.
  if(event==='site_visit'||toolMilestones.has(event))recorded.add(event);
  events.push({event,...data});if(events.length>100)events.shift();window.dispatchEvent(new CustomEvent('lander:measurement',{detail:{event,...data}}));
- transport(payload);
+ // A listener can revoke consent while handling the event.
+ if(!hasConsent()){clearMeasurementSession();events=[];return false;}
+ transport(payload,now,context?.id);
  return true;}
 function getContactReference(){if(!hasConsent()||sensitive||educational)return null;return 'LR-'+identity().replace(/[^a-z0-9]/gi,'').slice(0,12).toUpperCase();}
 function visit(){push('site_visit');}

@@ -23,7 +23,10 @@ def static_routes():
         path = "/" + page.relative_to(SITE).as_posix()
         yield path.removesuffix("index.html") if page.name == "index.html" else path, page
     for asset in ("release.json", "sitemap.xml", "robots.txt",
-                  "assets/commerce-v21.js", "assets/measurement-v23-2.js"):
+                  "assets/commerce-v21.js", "assets/measurement-v23-2.js",
+                  "assets/commerce-v23-1.js", "assets/commercial-request.js",
+                  "assets/ga4-intent.js", "assets/canais-contato.css",
+                  "assets/acesso-rio.css", "recursos/diario-de-treino-lander-rio.csv"):
         yield "/" + asset, SITE / asset
 
 

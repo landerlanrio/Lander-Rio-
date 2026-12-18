@@ -17,10 +17,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
 STATE = ROOT / '.lr-operacao'
 ID = '1632727b-a57d-4edb-85f7-9fc99bc98842'
-BASE = '6b240e765cfccce13f9a458e'
+BASE = '6b241659826672a074a43b24'
 NAME = 'lander-rio-oficial'
 HOST = 'https://landerrio.com.br'
-VERSION = 'lander-rio-20261217-perfis'
+VERSION = 'lander-rio-20261217-organico-v1'
 DASH = 'https://app.netlify.com/projects/' + NAME + '/deploys/'
 GAME = '466dbd38cde6c2dad5d0eafaffe110f0cf9a362c00e118cb83336fff1e98fea5'
 OFF = '<!-- LANDER RIO / Snake Rush desativado web2 -->'
@@ -106,7 +106,8 @@ def health():
 
 def pages(host):
     for page in ('/release.json','/manifest-local.json','/sitemap.xml','/assets/measurement-v23-2.js',
-                 '/assets/desafio-90.css','/assets/desafio-90.js','/assets/ga4-intent.js',
+                 '/assets/commercial-request.js','/assets/commerce-v23-1.js','/assets/canais-contato.css',
+                 '/assets/ga4-intent.js','/conteudos/como-ler-ficha-treino/','/conteudos/rir-o-que-significa/',
                  '/conteudos/descanso-entre-series-hipertrofia/','/meu-treino/sw.js','/','/atacado/','/varejo/','/contato/','/conteudos/',
                  '/meu-treino/','/ferramentas/','/treino/','/dieta/','/ferramentas/ficha-de-treino-pdf/','/marcas/indufar/','/marcas/king-pharma/','/marcas/alpha-pharma/','/marcas/'):
         data = get(host+page)

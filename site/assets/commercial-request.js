@@ -42,6 +42,7 @@ function newRequestId(){
  return Array.from(bytes,(n,i)=>([4,6,8,10].includes(i)?'-':'')+n.toString(16).padStart(2,'0')).join('');
 }
 const fieldErrors = new Map([
+ ['invalid_intent', ['profile', 'Escolha varejo ou atacado para o retorno por e-mail.']],
  ['invalid_email', ['email', 'Preencha o endereço completo, como nome@exemplo.com.']],
  ['invalid_name', ['name', 'Revise o nome ou deixe esse campo em branco. Use até 80 caracteres e evite os sinais < e >.']],
  ['privacy_required', ['privacy_ack', 'Confirme a leitura da política de privacidade para enviar sua solicitação.']]
@@ -49,7 +50,21 @@ const fieldErrors = new Map([
 for(const form of document.querySelectorAll('[data-commercial-request]')){
  const fields=form.querySelector('fieldset'),button=form.querySelector('button[type=submit]'),status=form.querySelector('[role=status]');let pending=false,complete=false,payload=null;
  const assistance=form.querySelector('[data-request-help]');
- const storageKey='lr_commercial_request_id_'+form.dataset.profile;let id;try{id=sessionStorage.getItem(storageKey)}catch{}if(!requestIdFormat.test(id||''))id=newRequestId();if(!id)continue;try{sessionStorage.setItem(storageKey,id)}catch{}
+ // Use the selected channel profile, not the landing page, to recover a request.
+ // Keep the exact payload and request ID fixed while a receipt is uncertain.
+ let storageKey,id;
+ function selectRequest(profile){
+   const nextKey='lr_commercial_request_id_'+profile;
+   if(nextKey===storageKey&&id)return true;
+   let stored;
+   try{stored=sessionStorage.getItem(nextKey)}catch{}
+   id=requestIdFormat.test(stored||'')?stored:newRequestId();
+   if(!id)return false;
+   storageKey=nextKey;
+   try{sessionStorage.setItem(storageKey,id)}catch{}
+   return true;
+ }
+ if(!selectRequest(form.dataset.profile))continue;
  let retryAt=0,removedCampaign=false,needsReview=false;
  function clearRevokedAttribution(){
   if(payload&&!consented()){
@@ -68,15 +83,28 @@ for(const form of document.querySelectorAll('[data-commercial-request]')){
  form.addEventListener('invalid',event=>{
    event.target.setAttribute('aria-invalid','true');
    if(form.querySelector(':invalid:not(fieldset)')===event.target){
-     status.textContent=fieldErrors.get(event.target.name==='email'?'invalid_email':'privacy_required')[1];
+     const error=event.target.name==='email'?'invalid_email':event.target.name==='profile'?'invalid_intent':'privacy_required';
+     status.textContent=fieldErrors.get(error)[1];
    }
  },true);
  status.id='lr-contact-status';
- for(const field of form.querySelectorAll('input[required],#request-name'))field.setAttribute('aria-describedby',status.id);
+ for(const field of form.querySelectorAll('input[required],select[required],#request-name'))field.setAttribute('aria-describedby',status.id);
  form.addEventListener('submit',async event=>{event.preventDefault();if(pending||complete||needsReview||Date.now()<retryAt)return;if(!payload&&!form.reportValidity())return;
- if(!payload){const f=new FormData(form);payload={request_id:id,profile:form.dataset.profile,intent:f.get('intent'),name:String(f.get('name')||'').trim(),email:String(f.get('email')||'').trim(),origin:origin(),privacy_ack:f.get('privacy_ack')==='on',website:f.get('website')||''};}
+ if(!payload){
+   const f=new FormData(form);
+   const profile=f.get('profile')??form.dataset.profile;
+   if(!['varejo','atacado'].includes(profile)){
+     status.textContent=fieldErrors.get('invalid_intent')[1];
+     return;
+   }
+   if(!selectRequest(profile)){
+     status.textContent='Não foi possível preparar a solicitação. Use o WhatsApp ou tente novamente.';
+     return;
+   }
+   payload={request_id:id,profile,intent:f.get('intent'),name:String(f.get('name')||'').trim(),email:String(f.get('email')||'').trim(),origin:origin(),privacy_ack:f.get('privacy_ack')==='on',website:f.get('website')||''};
+ }
  clearRevokedAttribution();
- let conflict=false;
+ let conflict=false,created=false;
  if(assistance)assistance.hidden=true;
  pending=true;fields.disabled=true;button.disabled=true;form.setAttribute('aria-busy','true');status.textContent='Enviando… Aguarde o protocolo.';
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
@@ -93,13 +121,15 @@ for(const form of document.querySelectorAll('[data-commercial-request]')){
   fields.disabled=false;
   const issue=fieldErrors.get(result.error);
   status.textContent=issue ? issue[1] : 'Confira os campos e a confirmação de privacidade antes de enviar.';
-  if(issue){
+  if(issue&&form.elements.namedItem(issue[0])){
    const field=form.elements.namedItem(issue[0]);
    field.setAttribute('aria-invalid','true');
    field.focus();
   }
  }else if(response.status===409){
   conflict=true;
+  // Retain the disputed profile and its recovery link until an explicit edit.
+  form.dataset.requestConflict='true';
   payload=null;
   if(removedCampaign){
    needsReview=true;
@@ -111,12 +141,19 @@ for(const form of document.querySelectorAll('[data-commercial-request]')){
    button.textContent='Conferir dados e tentar novamente';
   }
  }else throw new Error('unconfirmed');
- }else{complete=true;status.textContent='Solicitação recebida. Protocolo '+result.receipt+'. Este código confirma o registro do pedido de contato. A resposta da equipe é uma etapa separada.';button.textContent='Solicitação recebida';try{sessionStorage.removeItem(storageKey)}catch{}}
+ }else{
+  complete=true;
+  created=response.status===201&&result.duplicate===false;
+  status.textContent='Solicitação recebida. Protocolo '+result.receipt+'. Este código confirma o registro do pedido de contato. A resposta da equipe é uma etapa separada.';
+  button.textContent='Solicitação recebida';
+  try{if(sessionStorage.getItem(storageKey)===id)sessionStorage.removeItem(storageKey)}catch{}
+ }
  }catch{status.textContent='Recebimento ainda não confirmado. Tente novamente com a mesma solicitação. Mantivemos os dados para evitar duplicidade.';button.textContent='Tentar novamente';}
  finally{
   clearTimeout(timer);pending=false;form.setAttribute('aria-busy','false');
   const remaining=retryAt-Date.now();
   button.disabled=complete||needsReview||remaining>0;
+  if(!payload&&!needsReview&&!conflict)form.dispatchEvent(new Event('lander:request-editable'));
   // A manual contact option must never submit or forward the form fields.
   if(assistance)assistance.hidden=complete||!(payload||conflict||remaining>0);
   if(remaining>0){
@@ -131,7 +168,7 @@ for(const form of document.querySelectorAll('[data-commercial-request]')){
    },remaining);
   }
  }
- if(complete||payload||needsReview){
+ if(complete||payload||needsReview||conflict){
    status.tabIndex=-1;
    status.focus({preventScroll:true});
    (assistance&&!assistance.hidden?assistance:status).scrollIntoView({block:'nearest',behavior:'instant'});
@@ -148,6 +185,8 @@ for(const form of document.querySelectorAll('[data-commercial-request]')){
      });
      form.insertAdjacentElement('afterend',copy);
    }
+   // A recovered receipt never counts as a new registration.
+   if(!created)return;
    // The receipt is already committed and displayed. Telemetry is best effort.
    try {
      window.LanderMeasurement?.push('commercial_request_saved', {

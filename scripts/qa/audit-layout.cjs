@@ -7,7 +7,10 @@ const path = require('node:path');
 const origin = 'http://127.0.0.1:3100';
 const guide = '/conteudos/descanso-entre-series-hipertrofia/';
 const sheet = '/ferramentas/ficha-de-treino-pdf/';
-const routes = ['/', '/varejo/', '/atacado/', '/treino/', '/dieta/', '/enciclopedia/', '/contato/', guide, sheet];
+const routes = ['/', '/varejo/', '/atacado/', '/treino/', '/dieta/', '/enciclopedia/', '/contato/', guide, sheet,
+  '/conteudos/', '/conteudos/como-ler-ficha-treino/', '/conteudos/diario-de-treino-como-registrar/',
+  '/conteudos/rir-o-que-significa/', '/conteudos/planejar-compras-refeicoes-semana/', '/ferramentas/',
+  '/perguntas-frequentes/', '/sobre/', '/politica-editorial/', '/equipe/'];
 const widths = [320, 375, 390, 430, 768, 1024, 1440, 1920, 2560];
 
 async function run() {
@@ -31,19 +34,19 @@ async function run() {
     // Verify the actual home link without enabling analytics or following an external URL.
     await page.setViewportSize({width: 390, height: 844});
     await page.goto(origin + '/');
-    const entry = page.locator('a.lr-jump[href="' + guide + '#desafio-90"]');
+    const entry = page.locator('a.lr-jump[href="' + guide + '"]');
     await entry.evaluate(a=>a.scrollIntoView({block:'center',behavior:'instant'}));
     await entry.click({ timeout: 8000 });
-    await page.waitForURL(origin + guide + '#desafio-90');
-    assert.equal(await page.locator('#desafio-90').count(), 1);
+    await page.waitForURL(origin + guide);
+    assert.equal(await page.locator('#desafio-90,[data-clock]').count(), 0);
     const manual = await browser.newContext({javaScriptEnabled: false, viewport: {width:320,height:640}});
     try {
       await manual.route('**/*', r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
       const offline = await manual.newPage();
-      await offline.goto(origin + guide + '#desafio-90');
-      assert.equal(await offline.locator('#desafio-90 [data-manual]').isVisible(), true);
-      assert.equal(await offline.locator('#desafio-90 [data-clock]').isVisible(), false);
-      assert.equal(await offline.locator('#desafio-90 a[href="' + sheet + '"]').isVisible(), true);
+      await offline.goto(origin + guide);
+      assert.equal(await offline.locator('article.ba-prose h2').first().isVisible(), true);
+      assert.equal(await offline.locator('[data-clock]').isVisible(), false);
+      assert.equal(await offline.locator('.guia-acoes a[href="' + sheet + '"]').isVisible(), true);
     } finally { await manual.close(); }
     for (const route of routes) {
       for (const width of widths) {
@@ -64,22 +67,15 @@ async function run() {
           });
         }
         if (route === guide) {
-          const clock = page.locator('#desafio-90 [data-clock]');
-          const status = page.locator('#desafio-90 [data-result]');
-          const share = page.locator('#desafio-90 [data-share]');
-          assert.equal(await share.isVisible(), false);
-          await clock.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
-          await clock.click({timeout:8000});
-          assert.equal(await clock.textContent(), 'Parar');
-          await clock.click({timeout:8000});
-          assert.match(await status.textContent(), /\d+,\d s/);
-          assert.equal(await share.isVisible(), true);
-          assert.equal(await page.locator('#desafio-90 a[href="' + sheet + '"]').count(), 1);
+          const links = page.locator('.guia-acoes');
+          assert.equal(await page.locator('#desafio-90,[data-clock],[data-game]').count(), 0);
+          assert.equal(await links.locator('a[href="' + sheet + '"]').count(), 1);
+          assert.equal(await links.locator('a[href="/meu-treino/"]').count(), 1);
+          assert.equal(await links.locator('a[href="/"]').count(), 1);
+          await links.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
           if ([320,390,1440].includes(width))
-            await page.locator('#desafio-90').screenshot({path:path.join(output, 'desafio-' + width + '.png')});
-          await clock.click({timeout:8000});
-          assert.equal(await share.isVisible(), false);
-          row.challenge = 'start-stop-retry';
+            await links.screenshot({path:path.join(output, 'guia-' + width + '.png')});
+          row.guide = 'article-pdf-diary-home';
           row.overflow = Math.max(row.overflow, await page.evaluate(() => document.documentElement.scrollWidth - innerWidth));
         }
         row.pageErrors = [...errors];

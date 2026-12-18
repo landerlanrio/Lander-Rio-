@@ -1,16 +1,16 @@
 {
-  "release": "lander-rio-20261217-perfis",
-  "version": "lander-rio-20261217-perfis",
+  "release": "lander-rio-20261217-organico-v1",
+  "version": "lander-rio-20261217-organico-v1",
   "prepared_on": "2026-12-17",
   "site_id": "1632727b-a57d-4edb-85f7-9fc99bc98842",
   "required_workout_endpoint_version": "1.1.0-contact-only-20261106",
-  "release_note": "Perfis de King Pharma e Alpha Pharma Healthcare com 12 fichas de apresentação, fontes, perguntas frequentes e busca por linha no diretório. Mantém as 16 marcas, a revisão de identidade e as duas funções comerciais.",
+  "release_note": "Varejo e atacado com continuidade entre canais, leitura do percurso sob consentimento, guias de treino e de compras, calculadora de estoque e navegação direta para o guia de descanso.",
   "integrated_module": "enciclopedia-bodybuilding-v1-2026-11-09",
   "status": "release-candidate",
   "manifest": "manifest-local.json",
   "enciclopedia_release": "v23.9",
   "enciclopedia_status": "35 fichas com fontes. Revisão clínica independente pendente.",
-  "production_deploy_at_audit": "6b240e765cfccce13f9a458e",
+  "production_deploy_at_audit": "6b241659826672a074a43b24",
   "integration_status": {
     "rox_local": "local-intent-classifier",
     "external_ai": "no-new-activation",
@@ -61,13 +61,13 @@
     "/marcas/king-pharma/",
     "/marcas/alpha-pharma/"
   ],
-  "previous_release": "lander-rio-20261214-canais-v2",
-  "validation_scope": "Base local comparada com o SHA-256 do manifesto registrado em docs/PUBLICACAO-20261214-CANAIS.md. Conferência do ambiente ativo pendente.",
+  "previous_release": "lander-rio-20261217-perfis",
+  "validation_scope": "Candidata local. Base estática conferida por hashes. Serviços externos simulados nos testes. Sem publicação, homologação remota ou alteração das funções.",
   "source_commits": {
     "pr48": "6f0c1e06f78d7de43650c4ccbce8a54aef691611",
     "pr49": "3089373a11460b4fc7a2cfefb13c3a01ebf2d042",
     "merge_base": "9aeb53cb361a41ad7161e2c36a4ebd68a78a639a",
-    "main_at_check": "2d41d4c7ad8ba8106baac39c923d3722428d88a8"
+    "main_at_check": "db6849e4bf528d40d2048fb2f0bc91e9bc885afd"
   },
   "diary": {
     "url": "/meu-treino/",
@@ -98,12 +98,13 @@
     "route": "/meu-treino/",
     "storage": "browser-local"
   },
-  "source_base_commit": "16af5295a60046e70b51fe37c400279fd2b1d294",
+  "source_base_commit": "db6849e4bf528d40d2048fb2f0bc91e9bc885afd",
   "source_reconciled": true,
   "historical_source_archive": {
     "file_count": 339,
     "sha256": "1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574"
   },
-  "measurement_version": "web-20261214-v2",
-  "previous_version": "lander-rio-20261216-desafio"
+  "measurement_version": "web-20261217-v3",
+  "previous_version": "lander-rio-20261217-perfis",
+  "editorial_revision": "guias-e-ferramentas-20261217"
 }

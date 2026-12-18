@@ -53,7 +53,8 @@ function load({state='granted', hostname=host, pathname='/', guide, tab=storage(
     sandbox.dispatchEvent({type:'storage',key});
   }
   const ga=()=>Array.from(sandbox.dataLayer||[]).filter(a=>a[0]==='event').map(a=>a[1]);
-  return {tab,local,clock,posts,consent,run,ga,scripts,api:sandbox.LanderMeasurement};
+  const gaParams=name=>(sandbox.dataLayer||[]).filter(a=>a[0]==='event'&&a[1]===name).map(a=>a[2]);
+  return {tab,local,clock,posts,consent,run,ga,gaParams,scripts,api:sandbox.LanderMeasurement};
 }
 const names=x=>x.posts.map(p=>p.event);
 const sid=p=>p.properties.$session_id;
@@ -225,10 +226,10 @@ test('web: an older engine without Object.hasOwn can use reviewed routes',()=>{
   assert.deepEqual(names(load({legacy:true,pathname:'/marcas/'})),[]);
 });
 
-test('rest challenge: consent gates both fixed actions and omits the result',()=>{
+test('rest guide: consent gates both resource links and omits arbitrary data',()=>{
   for(const state of [null, 'denied', 'granted']){
     const x=load({state,pathname:'/conteudos/descanso-entre-series-hipertrofia/',guide:'seo-15'});
-    const actions=['start-rest-challenge','finish-rest-challenge'];
+    const actions=['open-training-sheet','open-diary'];
     for(const action of actions)x.api.push('cta_interaction',{action,placement:'content',elapsed:'SENTINEL_TIME'});
     assert.deepEqual(x.posts.filter(p=>p.event==='cta_interaction').map(p=>p.properties.action),state==='granted'?actions:[]);
     assert.deepEqual(x.ga(),state==='granted'?['page_view','cta_interaction','cta_interaction']:[]);
@@ -236,4 +237,76 @@ test('rest challenge: consent gates both fixed actions and omits the result',()=
     x.consent('denied');
     assert.equal(x.api.push('cta_interaction',{action:actions[0]}),false);
   }
+});
+
+function verifyContact(x,journey){
+  for(const name of ['whatsapp_open_click','commercial_request_saved']){
+    const prior=x.gaParams(name).length;
+    const fields={contact_path:'sentinel',receipt:'sentinel',email:'sentinel',backend_confirmed:true,profile:'atacado'};
+    assert.ok(x.api.push(name,fields));
+    const ga=x.gaParams(name).at(-1), ph=x.posts.at(-1);
+    assert.equal(x.gaParams(name).length,prior+1);
+    assert.equal(ph.event,name);
+    for(const payload of [ga,ph.properties]){
+      assert.equal(payload.contact_path,journey);
+      assert.equal(payload.measurement_version,'web-20261217-v3');
+      assert.equal(payload.profile,'atacado');
+      assert.doesNotMatch(JSON.stringify(payload),/sentinel|receipt|backend_confirmed/);
+    }
+    assert.doesNotMatch(JSON.stringify(ga),/distinct_id|session_id|contact_reference/);
+  }
+}
+test('contact path • only an observed tool milestone counts, in order, within the same tab',()=>{
+  const a=load({pathname:'/ferramentas/'});
+  assert.equal(a.api.push('utility_started'),false);
+  const guide=load({tab:a.tab,guide:'seo-15',pathname:'/conteudos/descanso-entre-series-hipertrofia/'});
+  guide.api.push('cta_interaction',{action:'open-training-sheet'});
+  const visit=load({tab:a.tab,pathname:'/treino/'});
+  assert.equal(visit.api.push('whatsapp_open_click'),false);
+  const contact=load({tab:a.tab,pathname:'/atacado/'});
+  verifyContact(contact,'direct');
+  assert.ok(visit.api.push('utility_started'));
+  assert.equal(visit.posts.at(-1).properties.contact_path,undefined);
+  verifyContact(contact,'after_utility');
+  verifyContact(load({tab:a.tab,pathname:'/varejo/'}),'after_utility');
+  verifyContact(load({pathname:'/varejo/'}),'direct');
+  verifyContact(load({tab:a.tab,now:initial+1800000}),'direct');
+});
+test('contact path • no unsupported inferences with blocked, corrupt, legacy or stale session state',()=>{
+  const tab=storage();tab.setItem(sessionKey,'{');
+  verifyContact(load({tab}),'unknown');
+  const old=JSON.parse(tab.getItem(sessionKey));delete old.toolSeen;tab.setItem(sessionKey,JSON.stringify(old));
+  verifyContact(load({tab}),'unknown');
+  const unavailable=()=>{throw Error('unavailable')};
+  verifyContact(load({tab:{getItem:unavailable,setItem:unavailable,removeItem:unavailable}}),'unknown');
+  const x=load(); x.clock.now+=1800000;verifyContact(x,'unknown');
+});
+test('contact path • consent resets context and a duplicate receipt is not a second request',()=>{
+  const visit=load({pathname:'/dieta/'});
+  assert.equal(visit.api.push('utility_registration_confirmed'),false);
+  assert.ok(visit.api.push('utility_result_displayed'));
+  const x=load({tab:visit.tab,pathname:'/contato/'});
+  verifyContact(x,'after_utility');
+  const n=x.posts.length;
+  assert.equal(x.api.push('commercial_request_saved',{backend_confirmed:true,duplicate:true}),false);
+  x.consent('denied');
+  assert.equal(x.tab.getItem(sessionKey),null);
+  assert.equal(x.api.push('whatsapp_open_click'),false);
+  assert.equal(x.posts.length,n);
+  x.consent('granted');
+  verifyContact(x,'unknown');
+});
+test('contact path • a new action in a long-lived tool tab updates context without replaying events',()=>{
+ for(const action of ['utility_started','utility_result_displayed']){
+  const tool=load({pathname:'/treino/'});
+  assert.ok(tool.api.push(action));
+  const old=sid(tool.posts.at(-1));
+  tool.clock.now+=31*60*1000;
+  assert.equal(tool.api.push(action),false);
+  assert.equal(tool.gaParams(action).length,1);
+  assert.equal(names(tool).filter(n=>n===action).length,1);
+  const x=load({tab:tool.tab,pathname:'/atacado/',now:tool.clock.now+10});
+  assert.notEqual(sid(x.posts[0]),old);
+  verifyContact(x,'after_utility');
+ }
 });

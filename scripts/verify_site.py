@@ -36,7 +36,7 @@ def verify_manifest():
     local = SITE/'manifest-local.json'
     if local.exists():
         snapshot = json.loads(local.read_text())
-        if snapshot['version'] != 'lander-rio-20261217-organico-v1':
+        if snapshot['version'] != 'lander-rio-20261218-seo-home-v1':
             fail('bad-local-version', local.name)
         records = snapshot['files']
         manifest_files = {local.name}
@@ -220,7 +220,7 @@ def main():
     if (SITE/'manifest-website-identidade-20261210.json').is_file():
         expected_version = 'website-identidade-20261210'
     if (SITE/'manifest-local.json').exists():
-        expected_version = 'lander-rio-20261217-organico-v1'
+        expected_version = 'lander-rio-20261218-seo-home-v1'
         if release.get('manifest') != 'manifest-local.json':
             fail('manifest-reference', 'release.json')
     if release.get('version') != expected_version:fail('unexpected-version',str(release.get('version')))
@@ -236,7 +236,7 @@ def main():
             fail('unexpected-performance-app', performance_manifest.name)
     elif 'performance_app' in release:
         fail('missing-performance-manifest', performance_manifest.name)
-    if html_count != (111 if performance_manifest.is_file() and (SITE/'manifest-prumo-reconcile-20261207.json').exists() else 107 if performance_manifest.is_file() else 106 if (SITE/'manifest-digital-flagship-2026-rc14.3.json').is_file() else 88 if expected_version in ('digital-flagship-2026-rc10','digital-flagship-2026-rc11','digital-flagship-2026-rc12','digital-flagship-2026-rc13','digital-flagship-2026-rc14','digital-flagship-2026-rc14.1') else 87 if expected_version == 'digital-flagship-2026-rc9' else 85 if expected_version == 'digital-flagship-2026-rc8' else 84 if expected_version == 'digital-flagship-2026-rc6.3' else 81):fail('unexpected-pages',str(html_count))
+    if html_count != (112 if (SITE/'manifest-local.json').exists() else 111 if performance_manifest.is_file() and (SITE/'manifest-prumo-reconcile-20261207.json').exists() else 107 if performance_manifest.is_file() else 106 if (SITE/'manifest-digital-flagship-2026-rc14.3.json').is_file() else 88 if expected_version in ('digital-flagship-2026-rc10','digital-flagship-2026-rc11','digital-flagship-2026-rc12','digital-flagship-2026-rc13','digital-flagship-2026-rc14','digital-flagship-2026-rc14.1') else 87 if expected_version == 'digital-flagship-2026-rc9' else 85 if expected_version == 'digital-flagship-2026-rc8' else 84 if expected_version == 'digital-flagship-2026-rc6.3' else 81):fail('unexpected-pages',str(html_count))
     print(json.dumps({'status':'PASS' if not ISSUES else 'FAIL',
          'version':release.get('version'),'manifest_verified_sha256':manifest_count,
          'html_pages':html_count,'html_local_references_checked':references,

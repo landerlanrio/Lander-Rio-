@@ -202,7 +202,7 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
   remove('sessionStorage',ATTR);
   clearCampaign();
  }
- const data={page,release:'lander-rio-20261217-organico-v1',...attribution()};
+ const data={page,release:'lander-rio-20261218-seo-home-v1',...attribution()};
  if(event==='site_visit'){
   const channel=entryChannel();
   if(channel){

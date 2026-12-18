@@ -1,0 +1,11 @@
+#braco-de-momento {
+  margin: 1.25rem 0;
+  border-block: 1px solid var(--line);
+  padding: 1.2rem 0;
+  break-inside: avoid;
+  font: 500 1rem/1.5 var(--rio-text);
+}
+#braco-de-momento .alavancas { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 15rem),1fr)); gap: 1rem }
+#braco-de-momento svg { width: 100%; max-width: 22rem; margin-inline: auto; display: block; background: var(--carvao,#1b1b1c); color: var(--rio-white); font-weight: 600 }
+#braco-de-momento figcaption { margin-top: .85rem }
+@media print { #braco-de-momento svg { background: white; color: black; --rio-gold: black } }

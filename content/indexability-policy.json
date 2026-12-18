@@ -1,8 +1,8 @@
 {
   "origin": "https://landerrio.com.br",
-  "baseline_commit": "35d9b60eee5def1c7408da7fa266f5df97d3e146",
-  "reviewed_on": "2026-12-15",
-  "policy_note": "Revisão manual da base web2 e master-rc2. Elegibilidade técnica. Mantidas as retenções editoriais e as páginas privadas.",
+  "baseline_commit": "7075885bd80fbd62eaf93f221c03a6e27978e7bb",
+  "reviewed_on": "2026-12-18",
+  "policy_note": "Base da main de 17/12. Inclusão do guia de calistenia na candidata local. Mantidos os bloqueios editoriais e de privacidade.",
   "pages": [
     {
       "path": "404.html",
@@ -65,6 +65,12 @@
     {
       "path": "conteudos/atacado-rio-como-avaliar-fornecedor/index.html",
       "canonical": "https://landerrio.com.br/conteudos/atacado-rio-como-avaliar-fornecedor/",
+      "indexable": true,
+      "reason": "published_public_content"
+    },
+    {
+      "path": "conteudos/calistenia-rio-de-janeiro/index.html",
+      "canonical": "https://landerrio.com.br/conteudos/calistenia-rio-de-janeiro/",
       "indexable": true,
       "reason": "published_public_content"
     },

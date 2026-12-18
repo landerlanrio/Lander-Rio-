@@ -1,23 +1,23 @@
 {
-  "release": "lander-rio-20261217-organico-v1",
-  "version": "lander-rio-20261217-organico-v1",
-  "prepared_on": "2026-12-17",
+  "release": "lander-rio-20261218-seo-home-v1",
+  "version": "lander-rio-20261218-seo-home-v1",
+  "prepared_on": "2026-12-18",
   "site_id": "1632727b-a57d-4edb-85f7-9fc99bc98842",
   "required_workout_endpoint_version": "1.1.0-contact-only-20261106",
-  "release_note": "Varejo e atacado com continuidade entre canais, leitura do percurso sob consentimento, guias de treino e de compras, calculadora de estoque e navegação direta para o guia de descanso.",
+  "release_note": "Foto de treino na abertura da galeria, sem alterar os canais. Busca local, guia de calistenia no Rio e revisão de treino, alimentação e cadernos. Calculadoras de tempo, força estimada e proteína por quilo.",
   "integrated_module": "enciclopedia-bodybuilding-v1-2026-11-09",
   "status": "release-candidate",
   "manifest": "manifest-local.json",
   "enciclopedia_release": "v23.9",
   "enciclopedia_status": "35 fichas com fontes. Revisão clínica independente pendente.",
-  "production_deploy_at_audit": "6b241659826672a074a43b24",
+  "production_deploy_at_audit": "6b249162c7cd8338ac0655b2",
   "integration_status": {
     "rox_local": "local-intent-classifier",
     "external_ai": "no-new-activation",
     "crm_write": "Operação privada separada. Sem sincronização automática no site.",
     "commercial_capture": "Recebimento pela função comercial v3. O formulário não gera venda ou inscrição em marketing."
   },
-  "visual_provenance": "Abertura com a imagem “Atleta diante do Pão de Açúcar” do acervo do usuário convertida para WebP. Galeria com duas imagens da versão anterior. O diretório preserva os 14 logotipos anteriores e inclui os WebP originais de King Pharma e Alpha Pharma Healthcare fornecidos pela LANDERLAN RIO. A inclusão de marcas não comprova vínculo oficial com fabricantes.",
+  "visual_provenance": "Foto de treino em preto e branco fornecida pelo usuário, convertida para AVIF e WebP de 840 e 1320 px. Recorte móvel e contraste da estampa ajustados no CSS. Galeria com duas imagens da versão anterior. O diretório preserva os 14 logotipos anteriores e inclui os WebP originais de King Pharma e Alpha Pharma Healthcare fornecidos pela LANDERLAN RIO. A inclusão de marcas não comprova vínculo oficial com fabricantes.",
   "indexability_held_routes": [
     "/enciclopedia/substancias/anastrozol/",
     "/enciclopedia/substancias/boldenona/",
@@ -88,7 +88,8 @@
   },
   "integrated_candidates": [
     "landerlan-origem-20261212-canais",
-    "landerlan-gold-seo-20261212"
+    "landerlan-gold-seo-20261212",
+    "lander-rio-20261218-seo-rio-v1"
   ],
   "performance_app": {
     "version": "performance-app-20261210",
@@ -98,13 +99,14 @@
     "route": "/meu-treino/",
     "storage": "browser-local"
   },
-  "source_base_commit": "db6849e4bf528d40d2048fb2f0bc91e9bc885afd",
+  "source_base_commit": "7075885bd80fbd62eaf93f221c03a6e27978e7bb",
   "source_reconciled": true,
   "historical_source_archive": {
     "file_count": 339,
     "sha256": "1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574"
   },
   "measurement_version": "web-20261217-v3",
-  "previous_version": "lander-rio-20261217-perfis",
-  "editorial_revision": "guias-e-ferramentas-20261217"
+  "previous_version": "lander-rio-20261217-organico-v1",
+  "editorial_revision": "seo-home-20261218",
+  "visual_revision": "treino-02"
 }

@@ -24,6 +24,8 @@ node --test --test-concurrency=3 scripts/*.test.cjs scripts/test_seo_metadata.cj
 node scripts/qa/audit-canais.cjs >"$out/atalhos.log" 2>&1
 python3 -B tests/guia_descanso.py >"$out/guia-descanso.log" 2>&1
 python3 -B tests/guias_organicos.py >"$out/guias-organicos.log" 2>&1
+python3 -B tests/busca_rio.py >"$out/busca-rio.log" 2>&1
+python3 -B tests/seo_rio.py >"$out/seo-rio.log" 2>&1
 python3 -B tests/journeys.py >"$out/percurso.log" 2>&1
 python3 -B tests/entradas.py "$out/entradas" >"$out/entradas.log" 2>&1
 python3 -B tests/channels.py >"$out/canais.log" 2>&1

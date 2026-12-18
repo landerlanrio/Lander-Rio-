@@ -1,0 +1,21 @@
+/* Duas colunas para manter a leitura por linha até em telas estreitas. */
+.comparar-medidas {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  font-size: 1rem;
+  line-height: 1.55;
+  text-align: left;
+}
+.comparar-medidas :is(th,td) {
+  border-bottom: 1px solid var(--line, #635f54);
+  padding: .8rem .45rem;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.comparar-medidas thead th {color: var(--gold)}
+.comparar-medidas strong {display:block; margin-bottom:.3rem}
+.comparar-medidas a {text-decoration:underline; text-underline-offset:.18em}
+@media print {.comparar-medidas thead th {color:#222}.comparar-medidas tr {break-inside:avoid}}

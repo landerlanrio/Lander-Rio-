@@ -1,0 +1,36 @@
+#rm-dados {
+  margin: 1.2rem 0;
+  padding: clamp(.85rem, 3vw, 1.4rem);
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--carvao, #1b1b1c);
+  font: 500 1rem/1.5 var(--rio-text);
+}
+#rm-dados legend { padding: 0 .4em; color: var(--rio-gold); font-weight: 700 }
+#rm-dados .rm-linha { display: flex; flex-wrap: wrap; gap: .8rem }
+#rm-dados label { flex: 1 1 12rem; min-width: 0 }
+#rm-dados :is(input,button) {
+  font: inherit;
+  color: var(--rio-white);
+  border: 1px solid #a6a39b;
+  border-radius: .22rem;
+  background: var(--rio-ink);
+  min-height: 46px;
+  padding: .6em .85em;
+}
+#rm-dados input { display: block; width: 100%; margin-top: .35rem }
+#rm-dados input::placeholder { color: #beb8af; opacity: 1 }
+#rm-dados input[aria-invalid] { border-color: #ffb8a5; box-shadow: 0 0 0 1px #ffb8a5 }
+#rm-dados :focus-visible { outline: 3px solid var(--rio-gold); outline-offset: 3px }
+#rm-dados .rm-acoes { margin-top: 1rem }
+#rm-dados button { font-weight: 700; cursor: pointer }
+#rm-dados #rm-calcular { background: var(--rio-gold); color: var(--rio-ink); border-color: var(--rio-gold) }
+#rm-dados button:hover { text-decoration: underline; text-underline-offset: .2em }
+#rm-resultado { display: block; font-size: 1.08rem; font-weight: 700; color: var(--rio-gold) }
+#rm-resultado:not(:empty) { margin-top: 1rem }
+#rm-dados:has([aria-invalid]) #rm-resultado { color: #ffb8a5 }
+#rm-dados small { display: block; margin-top: 1rem; color: var(--muted); font-size: .93rem }
+#calculadora-1rm .rm-exemplo { padding-left: 1em; border-left: 3px solid var(--accent) }
+#calculadora-1rm p + p, #pratica p + p { margin-top: .85em }
+@media (max-width: 390px) { #rm-dados button { flex: 1 1 auto } }
+@media print { #rm-dados { display: none } }

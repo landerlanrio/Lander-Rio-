@@ -46,8 +46,14 @@ const host='https://landerrio.com.br';
   await page.goto(host+'/contato/',{referer:'https://l.instagram.com/?id=sentinel'});
   const wa=page.locator('a[data-wa]:visible').first();
   await wa.evaluate(a=>a.addEventListener('click',e=>e.preventDefault(),{once:true}));
-  const sent=page.waitForRequest(r=>r.url().includes('posthog')&&r.postDataJSON().event==='whatsapp_open_click');
-  await wa.click();await sent;
+  // A requisição pode ser emitida antes de a rota local registrar o evento.
+  // Aguarde a resposta simulada da rota para verificar a contagem.
+  const sent=page.waitForResponse(res=>{
+   const r=res.request();
+   return new URL(r.url()).hostname==='us.i.posthog.com'&&r.method()==='POST'&&r.postDataJSON().event==='whatsapp_open_click';
+  });
+  await wa.click();
+  assert.equal((await sent).status(),200);
   assert.equal(events.filter(e=>e.event==='whatsapp_open_click').length,1);
   assert.deepEqual(events.filter(e=>e.event==='site_visit').map(e=>e.properties.entry_channel),[undefined,'google','instagram']);
   assert.doesNotMatch(JSON.stringify(events),/sentinel|link_in_bio|search[?]/);

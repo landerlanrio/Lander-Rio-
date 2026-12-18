@@ -33,7 +33,7 @@ def inspect_metadata(current, url):
     web = types['CollectionPage' if url == HUB else 'WebPage']
     assert types['BreadcrumbList']['itemListElement'][-1]['item'] == web['url'] == ORIGIN + url
     assert web['name'] == title and web['description'] == description
-    assert web['dateModified'] == '2026-12-17'
+    assert web['dateModified'] == '2026-12-18'
     assert current.locator('meta[property="og:description"]').get_attribute('content') == description
     assert current.locator('meta[name="twitter:description"]').get_attribute('content') == description
     if url in [RIR, FICHA, DIARIO]:

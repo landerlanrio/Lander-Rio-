@@ -44,7 +44,11 @@ class Flagship(unittest.TestCase):
             u=urlsplit(a['href']);self.assertEqual(u.scheme,'https');self.assertEqual(u.netloc,'wa.me');self.assertEqual(u.path,'/5521920043538');self.assertIn('text',parse_qs(u.query));self.assertIn('noopener',a.get('rel',''))
     def test_original_routes_preserved(self):
         pages={p.relative_to(SITE).as_posix() for p in SITE.rglob('*.html')}
-        additions={'marcas/king-pharma/index.html','marcas/alpha-pharma/index.html'}
+        additions = {
+            'marcas/king-pharma/index.html',
+            'marcas/alpha-pharma/index.html',
+            'conteudos/calistenia-rio-de-janeiro/index.html',
+        }
         self.assertTrue(additions.issubset(pages))
         self.assertEqual(len(pages-additions),109)
         for x in ('treino','dieta','atacado','varejo','conteudos','enciclopedia','marcas','ferramentas','sobre','contato'):

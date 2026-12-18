@@ -47,7 +47,7 @@ class Universe(unittest.TestCase):
     def test_indexable_sitemap_matches_robots_and_canonical(self):
         ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
         urls=[e.text for e in ET.parse(S/'sitemap.xml').findall('.//s:loc',ns)]
-        expected_count = 61
+        expected_count = 62
         self.assertEqual(len(urls), expected_count); self.assertEqual(len(urls),len(set(urls)))
         for url in urls:
             p=S/urlsplit(url).path.lstrip('/')
@@ -143,14 +143,39 @@ class Universe(unittest.TestCase):
         old,new=extract(before),extract(after)
         self.assertIn('/assets/flagship-hero-mobile-rc2.avif', old)
         self.assertIn('/assets/flagship-hero-mobile-rc2.avif', new)
-        # The live opening is now the Rio photo. Pin both widths and keep the original gallery.
-        images = {'origem.webp': 'f1fcc66c83affb5d8946410e197104e8238eea357d7366967bb7ff299502477c',
-                  'origem-768.webp': '99886014e1ab8310fcfbe24597ea197e9b583686b1ef458d6ae38de2412a5187'}
+        # The previous hero stays available in the archive. Test all four new variants.
+        for filename, digest in {'origem.webp': 'f1fcc66c83affb5d8946410e197104e8238eea357d7366967bb7ff299502477c',
+                  'origem-768.webp': '99886014e1ab8310fcfbe24597ea197e9b583686b1ef458d6ae38de2412a5187'}.items():
+            self.assertEqual(hashlib.sha256((S/'assets/maison'/filename).read_bytes()).hexdigest(), digest)
+        images = {
+            "treino-1320.avif": "ece4de8e8efea2bc64ce93ebc6f05567b0b1ceca7febc09da7c7a9c2222a72c8",
+            "treino-1320.webp": "67fcd9b1fd558cd05f59a7bfdef39cb6e064d2f069490a1dc988f58704c5a88f",
+            "treino-840.avif": "dad457ff81b117a74a12c481f64521f2264576f11a720598b2bfb9434ab91aee",
+            "treino-840.webp": "30e5911216686a7738d69f88c7a5347346dbbcee4500170ca313fc5aa5495c49"
+}
         picture = re.search(r'<picture.*?</picture>', new, re.S)[0]
         for filename, digest in images.items():
             self.assertIn('/assets/maison/' + filename, picture)
             self.assertEqual(hashlib.sha256((S/'assets/maison'/filename).read_bytes()).hexdigest(), digest)
         self.assertIn('fetchpriority="high"', picture)
+        sources = [(t,a) for t,a in Doc(picture).tags if t in ('img','source')]
+        self.assertEqual([t for t,_ in sources], ['source','img'])
+        source, img = [a for t,a in sources]
+        preload, = [a for t,a in Doc(after).tags if t=='link' and a.get('as')=='image' and a.get('rel')=='preload']
+        self.assertEqual(preload['imagesrcset'],source['srcset'])
+        self.assertEqual(source['type'],preload['type'])
+        self.assertEqual(source['type'],'image/avif')
+        self.assertEqual(preload['imagesizes'],source['sizes'])
+        self.assertEqual(source['sizes'],img['sizes'])
+        self.assertEqual((img['width'],img['height']),('1320','1056'))
+        self.assertEqual(img['fetchpriority'],'high')
+        self.assertNotEqual(img.get('loading'), 'lazy')
+        self.assertIn('Good Vito',img['alt'])
+        self.assertEqual(preload['href'],'/assets/maison/treino-1320.avif')
+        self.assertEqual(img['src'],'/assets/maison/treino-1320.webp')
+        self.assertEqual(img['srcset'],source['srcset'].replace('.avif','.webp'))
+        self.assertIn('id="mais-cenas"',new)
+        self.assertNotIn('maison/origem.webp',after)
         headline = re.search(r'<h1.*?>(.*?)</h1>', new, re.S)[1]
         self.assertEqual(re.sub(r'<[^>]+>', '', headline).strip(), 'A força tem origem.')
         hero_links=[a for t,a in Doc(new).tags if t=='a' and a.get('data-placement')=='hero']

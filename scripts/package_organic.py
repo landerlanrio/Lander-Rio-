@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent.parent
-NAME = "LANDERLAN-RIO-SEO-Home-20261218.zip"
+NAME = "LANDERLAN-RIO-Site-20261220.zip"
 
 
 def build(out):

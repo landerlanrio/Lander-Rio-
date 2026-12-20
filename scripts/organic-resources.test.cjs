@@ -8,8 +8,8 @@ test('updated article metadata names real resources and records the actual edit 
 
 test('release manifest and ancestry identify the reviewed candidate',()=>{
  const r=JSON.parse(fs.readFileSync(path.join(root,'release.json')));
- assert.equal(r.previous_version,'lander-rio-20261217-organico-v1');
- assert.equal(r.version,'lander-rio-20261218-seo-home-v1');
+ assert.equal(r.previous_version,'lander-rio-20261218-busca-atendimento-v3');
+ assert.equal(r.version,'lander-rio-20261220-canais-medicao-v1');
  assert.equal(r.release,r.version);
  assert.equal(r.measurement_version,'web-20261217-v3');
  assert.equal(r.manifest,'manifest-local.json');
@@ -17,9 +17,38 @@ test('release manifest and ancestry identify the reviewed candidate',()=>{
  assert.equal(r.source_reconciled,true);
  assert.equal(r.historical_source_archive.file_count,339);
  assert.equal(r.historical_source_archive.sha256,'1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574');
- assert.equal(r.production_deploy_at_audit,'6b249162c7cd8338ac0655b2');
- assert.equal(r.source_base_commit,'7075885bd80fbd62eaf93f221c03a6e27978e7bb');
+ assert.equal(r.production_deploy_at_audit,'6b24e8077421c411f83a0156');
+ assert.equal(r.source_base_commit,'ab39522a79d4bc5b90868d34e4d9b95772e3c3ca');
  const manifest=JSON.parse(fs.readFileSync(path.join(root,r.manifest)));
  assert.equal(manifest.version,r.version);
  assert.equal(manifest.source_base_commit,r.source_base_commit);
+});
+
+test('channel links and the saved workout do not point to retired accounts',()=>{
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest-local.json'),'utf8'));
+ for(const f of Object.keys(manifest.files).filter(n=>/\.(?:html|js)$/.test(n))){
+  const s=fs.readFileSync(path.join(root,f),'utf8');
+  assert.doesNotMatch(s,/landerriobrasil|instagram\.com\/lander(?:lan)?\.rio/i,f);
+ }
+ const summary=fs.readFileSync(path.join(root,'meu-treino/summary.js'));
+ assert.match(summary.toString(),/text\('LANDERLAN RIO'/);
+ const prefix=require('node:crypto').createHash('sha256').update(summary).digest('hex').slice(0,16);
+ assert.ok(fs.readFileSync(path.join(root,'meu-treino/sw.js'),'utf8').includes(prefix));
+});
+
+test('HTML release metadata, cached assets and visit events agree',()=>{
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest-local.json'),'utf8'));
+ const script='assets/measurement-v23-2.js';
+ assert.ok(fs.readFileSync(path.join(root,script),'utf8').includes("release:'"+manifest.version+"'"));
+ let tagged=0;
+ for(const f of Object.keys(manifest.files).filter(n=>n.endsWith('.html'))){
+  const html=fs.readFileSync(path.join(root,f),'utf8');
+  if(!html.includes('/'+script))continue;
+  tagged++;
+  assert.ok(html.includes('name="lander-release" content="'+manifest.version+'"'),f);
+  for(const asset of [script,'assets/ga4-intent.js']){
+   assert.ok(html.includes('/'+asset+'?v='+manifest.files[asset].slice(0,12)),f);
+  }
+ }
+ assert.equal(tagged,55);
 });

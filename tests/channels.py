@@ -106,7 +106,8 @@ def run(browser, width, height, profile, code, dup, optin=True, first_error=True
         msg=p.inner_text('#message-preview')
         assert other in msg and 'entrega' in msg and 'Cidade de teste' in msg and '10 a 29' not in msg, msg
         assert other in p.inner_text('[data-wa-label]') and other in p.inner_text('[data-wa-heading]')
-        for s in ('[data-wa][data-placement=hero]','[data-placement=closing]','[data-placement=optional-context]','[data-placement=mobile-sticky]','[data-wa-web]'):
+        placement = 'mobile-sticky' if width <= 760 else 'floating'
+        for s in ('[data-wa][data-placement=hero]','[data-placement=closing]','[data-placement=optional-context]',f'[data-placement={placement}]','[data-wa-web]'):
             assert text(s)==msg,s
             assert p.locator(s).first.get_attribute('data-profile')==other
             # Exercise the tracking handler but cancel link navigation at the source.
@@ -158,7 +159,7 @@ def run(browser, width, height, profile, code, dup, optin=True, first_error=True
             clicks=[x.get('properties',x) for x in dest if x['event']=='whatsapp_open_click']
             assert len(clicks)==(5 if optin else 0)
             if clicks:
-                assert {x['placement'] for x in clicks}=={'hero','closing','optional-context','mobile-sticky','whatsapp-web'}
+                assert {x['placement'] for x in clicks}=={'hero','closing','optional-context',placement,'whatsapp-web'}
             for item in saved+clicks:
                 params=item.get('properties',item)
                 assert params.get('profile')==other and params.get('contact_path')=='direct'

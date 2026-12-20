@@ -1,7 +1,7 @@
 /* Escopo de registro restrito a /meu-treino/. Troca de versão somente após fechar a versão anterior. */
 'use strict';
 const prefix='lr-meutreino-static-';
-const cacheName=prefix+'c6b8a9c86216c30f';
+const cacheName=prefix+'96805f02d7793e15';
 const here=self.registration.scope;
 const files=['./','app.css','app.js','motion-model.js','motion.js','motion.css','stats.js','stats.css','session.js','session.css',
  'summary.js','summary.css','icone-192.png','icone-180.png','icone-512.png','app.webmanifest',

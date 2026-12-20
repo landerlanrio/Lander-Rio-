@@ -297,25 +297,15 @@ class DeltaTest(unittest.TestCase):
     def reviewed_publication(self):
         self.paths = sorted(ix.PATHS)
         self.mount()
-        reviewed = ix.REVIEW_GUIDES | ix.REVIEW_TOOLS
-        changed = reviewed | ix.REVIEW_OTHER
+        changed = ix.REVIEW_GUIDES | ix.REVIEW_TOOLS | ix.REVIEW_OTHER
         for p in changed:
             self.files[p] = html(p, 'Texto revisado')
         pages, _ = ix.snapshot(self.get, {})
         signature = ix.digest('\n'.join(
-            p + ' ' + pages['pages'][p]['content'] for p in sorted(reviewed)).encode())
+            p + ' ' + pages['pages'][p]['content'] for p in sorted(changed)).encode())
         mock = patch.object(ix, 'REVIEW_DIGEST', signature)
         mock.start()
         self.addCleanup(mock.stop)
-        self.version = ix.REVIEW_VERSION
-
-        def published(path):
-            raw, tags = self.get(path)
-            if path == '/manifest-local.json':
-                raw = json.dumps(dict(json.loads(raw), version=self.version)).encode()
-            return raw, tags
-
-        self.download.side_effect = published
         # Radar ainda não estava no estado anterior. A referência vem de REVIEWED_CONTENT.
         previous = {p: {'file': ix.digest(html(p)), 'content': ix.fingerprint(html(p), '', ix.SITE + p)}
                     for p in self.paths if p not in (ix.RADAR, ix.CALISTHENICS)}
@@ -344,18 +334,25 @@ class DeltaTest(unittest.TestCase):
         self.assertEqual(self.notify.call_count, 3)
         self.assertEqual(set(json.loads(self.state.read_bytes())['pages']), ix.PATHS)
 
-    def test_review_requires_exact_release_paths_and_fingerprints(self):
+    def test_review_requires_exact_paths_and_all_fingerprints(self):
         self.reviewed_publication()
         before = self.state.read_bytes()
-        self.version = 'outra'
-        with self.assertRaisesRegex(ValueError, 'Lote amplo'):
-            ix.run(self.state, submit=True)
-        self.version = ix.REVIEW_VERSION
         for p, value in [('/treino/', 'Revisão inesperada'), ('/dieta/', 'Treino'),
+                         ('/', 'Outra mudança na home'), ('/ferramentas/', 'Ferramentas diferentes'),
                          ('/enciclopedia/', 'Alteração extra')]:
             with self.subTest(p=p), patch.dict(self.files, {p: html(p, value)}), self.assertRaisesRegex(ValueError, 'Lote amplo'):
                 ix.run(self.state, submit=True)
         self.notify.assert_not_called()
+        self.assertEqual(before, self.state.read_bytes())
+
+    def test_live_review_requires_the_exact_22_content_signatures(self):
+        self.reviewed_publication()
+        ix.run(self.state, submit=True)
+        before = self.state.read_bytes()
+        for p in ix.REVIEW_GUIDES | ix.REVIEW_TOOLS | ix.REVIEW_OTHER:
+            with self.subTest(p=p), patch.dict(self.files, {p: html(p, 'Edição posterior')}), self.assertRaisesRegex(ValueError, 'Lote amplo'):
+                ix.run(self.state, submit=True)
+        self.assertEqual(self.notify.call_count, 1)
         self.assertEqual(before, self.state.read_bytes())
 
     def test_reviewed_release_uncertain_reply_keeps_pending(self):

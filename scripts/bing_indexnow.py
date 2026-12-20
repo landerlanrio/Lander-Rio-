@@ -154,9 +154,9 @@ def matches_manifest(path, raw, expected):
     return digest(raw.replace(RADAR_FORM_SERVED, RADAR_FORM_SOURCE, 1)) == expected
 
 
-# Conferência editorial de 20/12. A lista e os textos dos dois grupos
-# coincidem em ab39522 e 1a47945. Só vale para a publicação indicada.
-REVIEW_VERSION = 'lander-rio-20261218-busca-atendimento-v3'
+# Conferência editorial de 20/12. A execução 50678691541 registrou os
+# 22 caminhos e as assinaturas do conteúdo depois de verificar o manifesto.
+# A revisão vale somente para estes textos publicados, inclusive os 4 adiados.
 REVIEW_GUIDES = frozenset({
     '/conteudos/', '/conteudos/academia-lotada-organizar-treino/',
     '/conteudos/acompanhar-progresso-treino/', '/conteudos/alimento-cru-cozido-registro/',
@@ -173,20 +173,20 @@ REVIEW_TOOLS = frozenset({
     '/ferramentas/ficha-de-treino-pdf/', RADAR, '/treino/',
 })
 REVIEW_OTHER = frozenset({'/', '/dieta/', '/ferramentas/', '/ferramentas/custo-da-proteina/'})
-REVIEW_DIGEST = 'cd6a815d4d28f4d9b182511b5b974fca20ba066a73b5ba0b51da29b700854ac8'
+REVIEW_DIGEST = 'ea7601c2a82e41e9942ca339795b42084c2f5e4f847a0840707d88b3df834d20'
 
 
-def reviewed_stage(version, current, old, changed):
+def reviewed_stage(current, old, changed):
     """Apenas uma etapa conferida por execução. Preservar o histórico das demais."""
     paths = {url.removeprefix(SITE) for url in changed}
-    reviewed = REVIEW_GUIDES | REVIEW_TOOLS
+    reviewed = REVIEW_GUIDES | REVIEW_TOOLS | REVIEW_OTHER
     error = 'Lote amplo, revisar manualmente'
-    check(version == REVIEW_VERSION and len(current) == 33 and len(paths) < len(current), error)
-    check(paths in (reviewed | REVIEW_OTHER, REVIEW_TOOLS | REVIEW_OTHER), error)
+    check(set(current) == PATHS and len(current) == 33 and len(paths) < len(current), error)
+    check(paths in (reviewed, REVIEW_TOOLS | REVIEW_OTHER), error)
     check(reviewed <= current.keys(), error)
     content = '\n'.join(p + ' ' + current[p]['content'] for p in sorted(reviewed))
     check(digest(content.encode()) == REVIEW_DIGEST, error)
-    selected = REVIEW_GUIDES if paths == reviewed | REVIEW_OTHER else REVIEW_TOOLS
+    selected = REVIEW_GUIDES if paths == reviewed else REVIEW_TOOLS
     deferred = paths - selected
     # Nunca registrar como notificado o que ainda não saiu. Sem histórico,
     # o Radar usará a referência editorial da primeira admissão no próximo ciclo.
@@ -238,7 +238,7 @@ def snapshot(fetch, old):
         for url in changed:
             path = url.removeprefix(SITE)
             print('Revisar', path, current[path]['content'])
-        changed = reviewed_stage(json.loads(manifest).get('version'), current, old, changed)
+        changed = reviewed_stage(current, old, changed)
     check(len(changed) <= MAX_BATCH and len(changed) < len(current), 'Lote amplo, revisar manualmente')
     return {'schema': 1, 'pages': current}, changed
 

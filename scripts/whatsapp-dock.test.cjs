@@ -18,6 +18,10 @@ const html = `<!doctype html><html lang="pt-BR"><meta name="viewport" content="w
 <style>
 body{margin:0;height:3200px;overflow-anchor:none}
 #lr-privacy{position:fixed;bottom:0;left:0;right:0;height:130px;background:white;z-index:100}
+#lr-privacy p{margin:3px 6px;font:14px/17px sans-serif}
+#lr-privacy a{display:inline;min-height:0}
+#lr-privacy .privacy-actions{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 6px}
+#lr-privacy button{justify-content:center;min-width:0;font:14px/17px sans-serif}
 .lr-equipe-dock{position:fixed;bottom:calc(14px + var(--equipe-offset,0px));right:14px;background:lime}
 .lr-equipe-dock:not([hidden]){display:flex}
 a,button{display:inline-flex;min-height:48px;align-items:center}
@@ -70,7 +74,11 @@ for (const engine of ['chromium','firefox','webkit']) {
         await hidden();
         await page.evaluate(()=>scrollTo(0,1500-innerHeight));
         await shown();
-        await page.locator('[data-choice="granted"]').click();
+        assert.equal(await page.locator('[data-choice]').evaluateAll(nodes=>nodes.length===2 && nodes.every(n=>{
+          const r=n.getBoundingClientRect();
+          return r.top>=0 && r.bottom<=innerHeight && r.left>=0 && r.right<=innerWidth && r.height>=44;
+        })),true);
+        await page.locator('[data-choice="granted"]').click({timeout:4000});
         await hidden();
         await page.evaluate(()=>scrollTo(0,1200-innerHeight));
         await shown();

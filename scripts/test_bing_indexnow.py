@@ -17,6 +17,27 @@ def html(path, content='Treino'):
             f'{content}<script>v1</script><footer>Rodapé</footer></main>').encode()
 
 
+class ManifestTransformationTest(unittest.TestCase):
+    def setUp(self):
+        self.served = ix.RADAR_FORM_SERVED + b'<input name="website"></form>Editorial'
+        self.source = self.served.replace(ix.RADAR_FORM_SERVED, ix.RADAR_FORM_SOURCE)
+        self.expected = ix.digest(self.source)
+
+    def test_exact_original_always_matches(self):
+        self.assertTrue(ix.matches_manifest('/', self.source, self.expected))
+
+    def test_exact_netlify_processing_only_on_radar(self):
+        self.assertTrue(ix.matches_manifest(ix.RADAR, self.served, self.expected))
+        self.assertFalse(ix.matches_manifest('/dieta/', self.served, self.expected))
+
+    def test_changed_or_duplicate_content_fails(self):
+        for data in (self.served.replace(b'Editorial', b'Alterado'),
+                     self.served.replace(b'name="website"', b'name="other"'),
+                     self.served + ix.RADAR_FORM_SERVED):
+            with self.subTest(data=data):
+                self.assertFalse(ix.matches_manifest(ix.RADAR, data, self.expected))
+
+
 class DeltaTest(unittest.TestCase):
     def setUp(self):
         # Não misturar recibos fictícios dos testes com o log operacional.
@@ -51,6 +72,42 @@ class DeltaTest(unittest.TestCase):
                       for p, raw in self.files.items()}
             return json.dumps({'files': hashes}).encode(), ''
         return self.files[path], self.headers.get(path, '')
+
+    def test_radar_snapshot_requires_reviewed_form_and_matching_bytes(self):
+        self.paths.append(ix.RADAR)
+        self.mount()
+        self.files[ix.RADAR] = html(ix.RADAR).replace(
+            b'<main>', b'<main>' + ix.RADAR_FORM_SOURCE + b'</form>')
+        expected, _ = ix.snapshot(self.get, {})
+
+        def processed(path):
+            raw, tags = self.get(path)
+            return raw.replace(ix.RADAR_FORM_SOURCE, ix.RADAR_FORM_SERVED), tags
+
+        state, changes = ix.snapshot(processed, {})
+        self.assertEqual((state, changes), (expected, []))
+        self.assertEqual(ix.snapshot(processed, state['pages']), (expected, []))
+
+        def corrupted(path):
+            raw, tags = processed(path)
+            return (raw + b' ' if path == ix.RADAR else raw), tags
+
+        with self.assertRaisesRegex(ValueError, 'Divergência no manifesto'):
+            ix.snapshot(corrupted, {})
+        self.notify.assert_not_called()
+
+    def test_calistenia_new_route_is_not_a_change_until_edited(self):
+        self.assertIn(ix.CALISTHENICS, ix.REVIEWED_CONTENT)
+        self.paths.append(ix.CALISTHENICS)
+        self.mount()
+        signature = ix.fingerprint(self.files[ix.CALISTHENICS], '', ix.SITE + ix.CALISTHENICS)
+        with patch.dict(ix.REVIEWED_CONTENT, {ix.CALISTHENICS: signature}):
+            ix.run(self.state, submit=True)
+            self.notify.assert_not_called()
+        self.files[ix.CALISTHENICS] = html(ix.CALISTHENICS, 'Atualização editorial')
+        ix.run(self.state, submit=True)
+        ix.run(self.state, submit=True)
+        self.notify.assert_called_once_with([ix.SITE + ix.CALISTHENICS])
 
     def test_noise_and_private_paths(self):
         self.paths += ['/meu-treino/', '/marcas/', '/conteudos/peptideos-o-que-sao/',

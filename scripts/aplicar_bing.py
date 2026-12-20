@@ -14,11 +14,19 @@ PH = "assets/measurement-v23-2.js"
 GA = "assets/ga4-intent.js"
 MF = "manifest-local.json"
 BASE = {
+    "lander-rio-20261218-seo-home-v1": "c0781aa273783bfb3927c8a2ece4a430b0ce5493eeec1a971c26e14cde4b0bea",
+    "lander-rio-20261218-busca-atendimento-v3": "66130b98be609b1414a5f69caaf866816274ea1d744f921e5f3ba681697039b2",
+    "lander-rio-20261220-canais-medicao-v1": "14a1ee4e382a75578a02cb503173390f2e23b6318c3219dae152bf4145620868",
     "lander-rio-20261215-atendimento": "6cc0caba5270a9827c876958c1e537cfb4a961f6a7b55544b13569593d1d8bf0",
     "lander-rio-20261214-canais-v2": "dabf4edfe8f77f4356d36051d26bf27fce491ef64a82dea5cdd5f6aacc7e4cd6",
     "lander-rio-20261215-marcas": "b458667473fa979555466bcda297ddcc9d72e8aa9d3656401fc6f4f51d3b08b5",
 }
 GA_BASE = "a0b1d8d3a6dac715b5a0d00d4577a551aaff544841ab10797f3909fb1f1c8fa7"
+GA_BASE_BY_VERSION = {
+    "lander-rio-20261218-seo-home-v1": "86889b94ccc0afa04e72a087b3ad1a467ffab1ffe792db18e75bad45fddecdfc",
+    "lander-rio-20261218-busca-atendimento-v3": "4409ca43d3884e5e88e5c1f74f239d6494f254208cd17f2da32f48e4e373b4ae",
+    "lander-rio-20261220-canais-medicao-v1": "4409ca43d3884e5e88e5c1f74f239d6494f254208cd17f2da32f48e4e373b4ae",
+}
 ORIGINS = b"'https://www.bing.com','https://bing.com'"
 MARK = b"  if(ref.username||ref.password)return;"
 RULES = {
@@ -59,7 +67,7 @@ def plan(site):
         if data != original[name]:
             updates[name] = data
             files[name] = sha(data)
-    for name, base in [(PH, BASE[meta["version"]]), (GA, GA_BASE)]:
+    for name, base in [(PH, BASE[meta["version"]]), (GA, GA_BASE_BY_VERSION.get(meta["version"], GA_BASE))]:
         source = read(name)
         for before, after in reversed(RULES[name]):
             source = source.replace(after, before)

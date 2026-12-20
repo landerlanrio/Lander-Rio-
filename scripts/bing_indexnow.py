@@ -15,8 +15,9 @@ SITE = 'https://' + HOST
 KEY = 'ee04838a99164bf181054ba5d9b8210a'  # Token público hospedado no site
 MAX_BATCH = 10
 RADAR = '/radar-performance/'
+CALISTHENICS = '/conteudos/calistenia-rio-de-janeiro/'
 # Novos temas entram após revisão editorial. Nunca incluir marcas ou áreas pessoais.
-PATHS = {'/', '/dieta/', '/treino/', '/ferramentas/', '/conteudos/', RADAR,
+PATHS = {'/', '/dieta/', '/treino/', '/ferramentas/', '/conteudos/', RADAR, CALISTHENICS,
          '/enciclopedia/', '/enciclopedia/metodologia/', '/enciclopedia/cadernos/'}
 for section, slugs in {
     'ferramentas': 'custo-da-proteina ficha-de-treino-pdf',
@@ -34,6 +35,8 @@ for section, slugs in {
 # Conteúdo já publicado na admissão do Radar (16af5295). Sem histórico,
 # a mera ampliação da lista não deve simular uma edição deste artigo.
 REVIEWED_CONTENT = {
+    # Guia público de 18/12. A inclusão do conteúdo atual não é uma alteração.
+    CALISTHENICS: '05ae23aae3f19343ec30c0be1a23cfc02831a6cb937a6341275f25472fe3f6e5',
     RADAR: '8bf728c7439fc5d736442d245525b197f07463742864f284519b78e3d57dd24a',
 }
 
@@ -132,13 +135,32 @@ def fingerprint(raw, headers, url):
     return digest('\n'.join(parts).encode())
 
 
+# Netlify strips these two source-only attributes from this exact editorial form.
+# Reconstruct only the manifest input; a changed body still fails the exact hash.
+RADAR_FORM_SERVED = (
+    b"<form action='/radar-performance/recebido/' class='radar-form' "
+    b"id='radar-form' method='post' name='radar_interest_v15'>"
+)
+RADAR_FORM_SOURCE = RADAR_FORM_SERVED[:-1] + (
+    b" data-netlify='true' netlify-honeypot='website'>"
+)
+
+
+def matches_manifest(path, raw, expected):
+    if digest(raw) == expected:
+        return True
+    if path != RADAR or raw.count(RADAR_FORM_SERVED) != 1:
+        return False
+    return digest(raw.replace(RADAR_FORM_SERVED, RADAR_FORM_SOURCE, 1)) == expected
+
+
 def snapshot(fetch, old):
     manifest = fetch('/manifest-local.json')[0]
     files = json.loads(manifest)['files']
 
     def verified(path, filename):
         raw, tags = fetch(path)
-        check(digest(raw) == files[filename], 'Divergência no manifesto ' + path)
+        check(matches_manifest(path, raw, files[filename]), 'Divergência no manifesto ' + path)
         return raw, tags
 
     keyfile = KEY + '.txt'
@@ -161,7 +183,7 @@ def snapshot(fetch, old):
             continue
         raw, tags = verified(path, filename)
         content = fingerprint(raw, tags, url)
-        current[path] = {'file': digest(raw), 'content': content}
+        current[path] = {'file': files[filename], 'content': content}
         baseline = previous['content'] if previous else REVIEWED_CONTENT.get(path)
         if old and content != baseline:
             changed.append(url)

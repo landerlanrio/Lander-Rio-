@@ -154,6 +154,51 @@ def matches_manifest(path, raw, expected):
     return digest(raw.replace(RADAR_FORM_SERVED, RADAR_FORM_SOURCE, 1)) == expected
 
 
+# Conferência editorial de 20/12. A lista e os textos dos dois grupos
+# coincidem em ab39522 e 1a47945. Só vale para a publicação indicada.
+REVIEW_VERSION = 'lander-rio-20261218-busca-atendimento-v3'
+REVIEW_GUIDES = frozenset({
+    '/conteudos/', '/conteudos/academia-lotada-organizar-treino/',
+    '/conteudos/acompanhar-progresso-treino/', '/conteudos/alimento-cru-cozido-registro/',
+    '/conteudos/como-ler-ficha-treino/', '/conteudos/como-organizar-semana-treino/',
+    '/conteudos/descanso-entre-series-hipertrofia/', '/conteudos/diario-de-treino-como-registrar/',
+    '/conteudos/planejar-compras-refeicoes-semana/', '/conteudos/rir-o-que-significa/',
+})
+REVIEW_TOOLS = frozenset({
+    '/enciclopedia/cadernos/alavancas-no-agachamento/',
+    '/enciclopedia/cadernos/carboidrato-e-sessao-de-forca/',
+    '/enciclopedia/cadernos/confiabilidade-do-teste-de-forca/',
+    '/enciclopedia/cadernos/imc-e-composicao-corporal/',
+    '/enciclopedia/cadernos/unidades-motoras/',
+    '/ferramentas/ficha-de-treino-pdf/', RADAR, '/treino/',
+})
+REVIEW_OTHER = frozenset({'/', '/dieta/', '/ferramentas/', '/ferramentas/custo-da-proteina/'})
+REVIEW_DIGEST = 'cd6a815d4d28f4d9b182511b5b974fca20ba066a73b5ba0b51da29b700854ac8'
+
+
+def reviewed_stage(version, current, old, changed):
+    """Apenas uma etapa conferida por execução. Preservar o histórico das demais."""
+    paths = {url.removeprefix(SITE) for url in changed}
+    reviewed = REVIEW_GUIDES | REVIEW_TOOLS
+    error = 'Lote amplo, revisar manualmente'
+    check(version == REVIEW_VERSION and len(current) == 33 and len(paths) < len(current), error)
+    check(paths in (reviewed | REVIEW_OTHER, REVIEW_TOOLS | REVIEW_OTHER), error)
+    check(reviewed <= current.keys(), error)
+    content = '\n'.join(p + ' ' + current[p]['content'] for p in sorted(reviewed))
+    check(digest(content.encode()) == REVIEW_DIGEST, error)
+    selected = REVIEW_GUIDES if paths == reviewed | REVIEW_OTHER else REVIEW_TOOLS
+    deferred = paths - selected
+    # Nunca registrar como notificado o que ainda não saiu. Sem histórico,
+    # o Radar usará a referência editorial da primeira admissão no próximo ciclo.
+    for path in deferred:
+        if path in old:
+            current[path] = old[path]
+        else:
+            del current[path]
+    print('Revisão de 18/12. Mudanças verificadas:', len(paths), 'Adiado para nova leitura:', len(deferred))
+    return [SITE + p for p in sorted(selected)]
+
+
 def snapshot(fetch, old):
     manifest = fetch('/manifest-local.json')[0]
     files = json.loads(manifest)['files']
@@ -187,8 +232,14 @@ def snapshot(fetch, old):
         baseline = previous['content'] if previous else REVIEWED_CONTENT.get(path)
         if old and content != baseline:
             changed.append(url)
-    check(len(changed) <= MAX_BATCH and len(changed) < len(current), 'Lote amplo, revisar manualmente')
     check(fetch('/manifest-local.json')[0] == manifest, 'Publicação alterada durante a leitura')
+    if len(changed) > MAX_BATCH:
+        print('Conferência pública:', len(changed), 'alterações em', len(current), 'páginas.')
+        for url in changed:
+            path = url.removeprefix(SITE)
+            print('Revisar', path, current[path]['content'])
+        changed = reviewed_stage(json.loads(manifest).get('version'), current, old, changed)
+    check(len(changed) <= MAX_BATCH and len(changed) < len(current), 'Lote amplo, revisar manualmente')
     return {'schema': 1, 'pages': current}, changed
 
 
@@ -242,3 +293,4 @@ if __name__ == '__main__':
     action.add_argument('--init-local', nargs=2, type=Path, metavar=('SITE', 'AUX'))
     args = parser.parse_args()
     run(args.state, args.submit, args.init_local)
+

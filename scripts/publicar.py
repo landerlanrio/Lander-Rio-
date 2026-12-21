@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -115,6 +116,7 @@ def health():
 def pages(host):
     for page in ('/calculadoras/','/calculadoras/style.css','/calculadoras/math.js','/calculadoras/app.js','/assets/lander-news/section.js','/assets/lander-news/module.css','/release.json','/manifest-local.json','/sitemap.xml','/assets/measurement-v23-2.js',
                  '/assets/commercial-request.js','/assets/commerce-v23-1.js','/assets/canais-contato.css',
+                 '/assets/equipe.js','/assets/equipe.css','/dieta/app-v21.js','/meu-treino/app.js',
                  '/assets/ga4-intent.js','/conteudos/como-ler-ficha-treino/','/conteudos/rir-o-que-significa/',
                  '/conteudos/descanso-entre-series-hipertrofia/','/meu-treino/sw.js','/meu-treino/summary.js','/autenticidade/','/conteudos/calistenia-rio-de-janeiro/','/','/atacado/','/varejo/','/contato/','/conteudos/',
                  '/meu-treino/','/ferramentas/','/treino/','/dieta/','/ferramentas/ficha-de-treino-pdf/','/marcas/indufar/','/marcas/king-pharma/','/marcas/alpha-pharma/','/marcas/'):
@@ -129,11 +131,21 @@ def pages(host):
                 data = data[:hit.start()] + data[hit.end():]
         check(data == path.read_bytes(), 'Conteúdo remoto diferente em '+page)
 
-def deploy(prod=False):
+def record(lock, **info):
+    tmp = lock.with_suffix('.tmp')
+    with tmp.open('x') as file:
+        json.dump(info, file)
+        file.flush()
+        os.fsync(file.fileno())
+    tmp.replace(lock)
+
+def deploy(prod=False, lock=None):
     r = cli('deploy','--prod' if prod else '--draft','--site',ID,
             '--dir','site','--functions','netlify/functions','--no-build','--json','--message',VERSION)
     key = r['deploy_id']
     check(r['site_id']==ID and re.fullmatch('[0-9a-f]{24}',key) and key!=BASE, 'Resposta de deploy inesperada.')
+    if lock is not None:
+        record(lock, **read(lock), received=key, verified=False)
     print('Painel', DASH+key)
     d = api('getDeploy',deploy_id=key)
     context = 'production' if prod else 'deploy-preview'
@@ -141,6 +153,11 @@ def deploy(prod=False):
           d['context']==context and bool(d.get('published_at'))==prod, 'Verifique o estado e o contexto do deploy.')
     fns = {f.get('n') or f.get('name'):f.get('d') or f.get('digest') for f in d.get('available_functions',[])}
     check(set(fns)==FUNCTIONS and all(fns.values()), 'Inventário das funções incompleto.')
+    if prod:
+        schedules = d.get('function_schedules')
+        check(isinstance(schedules,list) and len(schedules)==1 and isinstance(schedules[0],dict)
+              and schedules[0].get('name')=='lander-news-refresh' and schedules[0].get('cron')=='17 * * * *',
+              'Agenda de atualização não confirmada no recibo. Conferir o painel sem reenviar.')
     host = HOST if prod else 'https://'+key+'--'+NAME+'.netlify.app'
     if not prod:
         check(d['deploy_ssl_url'].rstrip('/')==host,'Origem de prévia inesperada.')
@@ -160,11 +177,17 @@ def check_news():
         raise Stop('A publicação já foi tentada. Resposta da rota de notícias inválida. Não reenviar.')
     from urllib.parse import urlsplit
     hosts={'www.esportelandia.com.br', 'www.olimpiadatododia.com.br', 'webrun.com.br', 'www.fitnessbrasil.com.br', 'fitnessvolt.com', 'correrporprazer.com'}
+    now = time.time_ns() // 1000000
     check(isinstance(status,dict) and status.get('language')=='pt-BR' and status.get('version')==2
+          and type(status.get('checkedAt')) is int and now-172800000<=status['checkedAt']<=now+60000
+          and all(type(status.get(field)) is bool for field in ('stale','partial'))
           and isinstance(status.get('items'),list) and 0<len(status['items'])<=30 and all(
-              isinstance(row,dict) and row.get('title') and row.get('description') and
+              isinstance(row,dict) and all(isinstance(row.get(k),str) and row[k].strip()
+              for k in ('title','description','link')) and
               urlsplit(row.get('link','')).netloc in hosts and urlsplit(row['link']).scheme=='https'
               for row in status['items']),'Publicação tentada. Verifique a edição em português antes de qualquer nova ação.')
+    return dict(checkedAt=status['checkedAt'], stale=status['stale'] or now-status['checkedAt']>7200000,
+                partial=status['partial'], count=len(status['items']))
 
 def verificar_dependencias():
     check((ROOT/'node_modules/saxes/saxes.js').is_file(),'Dependências ausentes. Rode npm ci --ignore-scripts primeiro.')
@@ -186,13 +209,16 @@ def publish(prod):
     with lock.open('x') as fp:
         json.dump(dict(base=BASE,manifest=digest),fp)
     print('Uma tentativa de publicação. Em caso de dúvida confira a base em',DASH+BASE,flush=True)
-    key, live = deploy(True)
+    key, live = deploy(True,lock)
     check(set(live)==FUNCTIONS,'Funções incompletas.')
     current(key)
     health()
-    check_news()
-    lock.write_text(json.dumps(dict(base=BASE,manifest=digest,production=key)))
-    print('Produção verificada.',key)
+    news=check_news()
+    current(key)
+    record(lock,base=BASE,manifest=digest,production=key,verified=True,news=news)
+    print('Versão e rotas confirmadas.',key)
+    if news['partial'] or news['stale']:
+        print('Atenção. Edição parcial ou antiga. Conferir próxima renovação do News sem reenviar.')
 
 def main():
     args=argparse.ArgumentParser()

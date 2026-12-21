@@ -26,3 +26,7 @@ A publicação explícita usa `python3 -B scripts/publicar.py --publicar`. O pad
 Após publicar, conferir o recibo de produção, os quatro módulos, o armazenamento comercial, a leitura pública do News em português e sua renovação no minuto 17. Conferir a versão dos eventos reais com consentimento. Manter exclusões de medição e noindex das calculadoras. Não criar contatos fictícios. Não repetir um envio se a tentativa anterior tiver resultado incerto.
 
 Se o serviço regredir, conferir o ID ativo antes de restaurar a publicação anterior no projeto correto. Manter os registros recebidos depois do envio. A restauração do site não substitui a do banco ou dos objetos. Validar as rotas principais e registrar a recuperação.
+
+## Leitura do recibo local
+
+Uma tentativa abre um registro em `.lr-operacao/` fora do site. O campo `base` aponta para a versão anterior. Após a resposta da CLI, `received` registra o novo ID antes da conferência no domínio. Um registro sem `verified: true` exige conferência no painel, mesmo que a conexão caia antes de devolver o ID. Não repetir a publicação. A rotina confere o horário de renovação no recibo e compara os arquivos de navegação, dieta e diário. Uma edição parcial ou antiga gera alerta no terminal e no registro. A aprovação das rotas não confirma a próxima renovação automática.

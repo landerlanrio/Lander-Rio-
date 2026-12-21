@@ -44,6 +44,8 @@ class Local(unittest.TestCase):
             key=data['deploy_id']
             live=key=='2'*24
             return dict(id=key,site_id=p.ID,state='ready',context='production' if live else 'deploy-preview',
+                        function_schedules=[] if self.fail=='schedule' else [
+                            dict(name='lander-news-refresh', cron='18 * * * *' if self.fail=='cron' else '17 * * * *')],
                         published_at='ok' if live else None,deploy_ssl_url='https://'+key+'--'+p.NAME+'.netlify.app',
                         available_functions=[] if self.fail=='functions' else [dict(n=n,d='1'*64) for n in p.FUNCTIONS])
         if op=='listSiteSnippets':
@@ -59,11 +61,15 @@ class Local(unittest.TestCase):
         raise AssertionError(op)
     def web(self,url):
         if url.endswith('/api/lander-news'):
-            return json.dumps(dict(language='pt-BR',version=2,items=[] if self.fail=='news' else [dict(title='Simulação',description='Aviso de teste.',link='https://fitnessvolt.com/teste/')]))
+            now=p.time.time_ns()//1000000
+            when={'expired':now-172800001,'future':now+180000,'date':'ontem','old':now-10800000}.get(self.fail,now)
+            return json.dumps(dict(language='pt-BR',version=2,checkedAt=when,
+                    stale=self.fail=='stale',partial=self.fail=='partial',
+                    items=[] if self.fail=='news' else [dict(title='Simulação',description='Aviso de teste.',link='https://fitnessvolt.com/teste/')]))
         if url.endswith('/api/commercial/health'):
             return json.dumps(dict(environment='production',storage_ready=self.fail!='health',crm_sync_enabled=False,outbound_enabled=False))
         path = url.split('/',3)[3]
-        if self.fail=='bad' and path=='sitemap.xml':
+        if self.fail==path or self.fail=='bad' and path=='sitemap.xml':
             return b'bad'
         return (p.SITE/(path+'index.html' if not path or path.endswith('/') else path)).read_bytes()
     def test_no_prod(self):
@@ -82,7 +88,8 @@ class Local(unittest.TestCase):
                 p.publish(True)
             self.assertNotIn('prod',self.calls)
     def test_post_release_stops_on_bad_remote(self):
-        for kind in ['bad','functions','news']:
+        for kind in ['bad','functions','news','schedule','cron','expired','future','date',
+                     'assets/equipe.js','assets/equipe.css','dieta/app-v21.js','meu-treino/app.js']:
             self.calls=[]
             self.active=p.BASE
             self.fail=kind
@@ -90,7 +97,22 @@ class Local(unittest.TestCase):
             self.addCleanup(self.stub_dummy_dir.cleanup)
             with patch.object(p,'STATE',Path(self.stub_dummy_dir.name)):
                 with self.assertRaises(p.Stop):p.publish(True)
+                receipt=p.read(next(p.STATE.glob('*.json')))
+                self.assertEqual(receipt['received'],'2'*24)
+                self.assertFalse(receipt['verified'])
                 self.assertEqual(self.calls,['prod'])
+                with self.assertRaises(p.Stop):p.publish(True)
+                self.assertEqual(self.calls,['prod'])
+    def test_news_warning_is_not_a_retry(self):
+        for kind in ['partial','stale','old']:
+            self.active=p.BASE
+            self.calls=[]
+            self.fail=kind
+            with tempfile.TemporaryDirectory() as tmp, patch.object(p,'STATE',Path(tmp)):
+                p.publish(True)
+                receipt=p.read(next(p.STATE.glob('*.json')))
+                self.assertTrue(receipt['verified'])
+                self.assertTrue(receipt['news']['partial' if kind=='partial' else 'stale'])
                 with self.assertRaises(p.Stop):p.publish(True)
                 self.assertEqual(self.calls,['prod'])
     def test_sem_dependencias_nao_inicia(self):

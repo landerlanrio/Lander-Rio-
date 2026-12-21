@@ -1,16 +1,16 @@
 {
-  "release": "lander-rio-20261218-seo-home-v1",
-  "version": "lander-rio-20261218-seo-home-v1",
-  "prepared_on": "2026-12-18",
+  "release": "lander-rio-20261221-supremacy-v1",
+  "version": "lander-rio-20261221-supremacy-v1",
+  "prepared_on": "2026-12-21",
   "site_id": "1632727b-a57d-4edb-85f7-9fc99bc98842",
   "required_workout_endpoint_version": "1.1.0-contact-only-20261106",
-  "release_note": "Foto de treino na abertura da galeria, sem alterar os canais. Busca local, guia de calistenia no Rio e revisão de treino, alimentação e cadernos. Calculadoras de tempo, força estimada e proteína por quilo.",
+  "release_note": "Correções na lista de compras, no histórico do diário, na identificação da versão, na medição consentida, nas notícias e na navegação. Calculadoras com exclusão do índice preservada.",
   "integrated_module": "enciclopedia-bodybuilding-v1-2026-11-09",
-  "status": "release-candidate",
+  "status": "manual-release",
   "manifest": "manifest-local.json",
   "enciclopedia_release": "v23.9",
   "enciclopedia_status": "35 fichas com fontes. Revisão clínica independente pendente.",
-  "production_deploy_at_audit": "6b249162c7cd8338ac0655b2",
+  "production_deploy_at_audit": "6b283f3fb5c4bd252aa973e9",
   "integration_status": {
     "rox_local": "local-intent-classifier",
     "external_ai": "no-new-activation",
@@ -61,8 +61,8 @@
     "/marcas/king-pharma/",
     "/marcas/alpha-pharma/"
   ],
-  "previous_release": "lander-rio-20261217-perfis",
-  "validation_scope": "Candidata local. Base estática conferida por hashes. Serviços externos simulados nos testes. Sem publicação, homologação remota ou alteração das funções.",
+  "previous_release": "lander-rio-20261220-news-pt-calculadoras-rc2",
+  "validation_scope": "Testes em cópia isolada e sem envios a clientes. Estado da publicação indicado pelo identificador ativo da hospedagem.",
   "source_commits": {
     "pr48": "6f0c1e06f78d7de43650c4ccbce8a54aef691611",
     "pr49": "3089373a11460b4fc7a2cfefb13c3a01ebf2d042",
@@ -74,7 +74,7 @@
     "catalog_size": 87,
     "indexed": false,
     "data": "browser-local",
-    "cache": "c6b8a9c86216c30f"
+    "cache": "26ef4c26a575cab0"
   },
   "home_motion": {
     "amount": 43,
@@ -99,14 +99,14 @@
     "route": "/meu-treino/",
     "storage": "browser-local"
   },
-  "source_base_commit": "7075885bd80fbd62eaf93f221c03a6e27978e7bb",
+  "source_base_commit": "ab39522a79d4bc5b90868d34e4d9b95772e3c3ca",
   "source_reconciled": true,
   "historical_source_archive": {
     "file_count": 339,
     "sha256": "1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574"
   },
   "measurement_version": "web-20261217-v3",
-  "previous_version": "lander-rio-20261217-organico-v1",
-  "editorial_revision": "seo-home-20261218",
-  "visual_revision": "treino-02"
+  "previous_version": "lander-rio-20261220-news-pt-calculadoras-rc2",
+  "editorial_revision": "indufar-tg-70862-20261218",
+  "visual_revision": "home03-frete-indufar"
 }

@@ -177,7 +177,7 @@ class Universe(unittest.TestCase):
         self.assertIn('id="mais-cenas"',new)
         self.assertNotIn('maison/origem.webp',after)
         headline = re.search(r'<h1.*?>(.*?)</h1>', new, re.S)[1]
-        self.assertEqual(re.sub(r'<[^>]+>', '', headline).strip(), 'A força tem origem.')
+        self.assertEqual(re.sub(r'<[^>]+>', '', headline).strip(), 'Você escolhe o objetivo. A gente entrega.')
         hero_links=[a for t,a in Doc(new).tags if t=='a' and a.get('data-placement')=='hero']
         self.assertEqual(len(hero_links), 3)
         *routes, primary = hero_links
@@ -222,7 +222,17 @@ class Universe(unittest.TestCase):
             if b['indexable']: self.assertTrue(b['sources'])
             self.assertGreaterEqual(len(b['knowledge']),1)
             page=(S/'marcas'/b['slug']/'index.html').read_text()
-            for faq in b['faqs']: self.assertIn(faq['question'],page)
+            if b['slug'] == 'indufar':
+                # A página publicada em 18/12 foi revisada fora do gerador.
+                questions = re.findall(r'<summary>([^<>]+)</summary>', page)
+                self.assertEqual(questions, ['A Indufar mudou a fórmula?',
+                    'O código da caixa substitui a leitura do frasco?',
+                    'Qual aplicativo devo usar, AuthNow ou ScanVoyage Next?',
+                    'A embalagem antiga é falsa?', 'Como consultar a Indufar sobre um lote?'])
+                self.assertIn('https://www.indufar.com.py/blog/76', page)
+                self.assertIn('70862', page)
+            else:
+                for faq in b['faqs']: self.assertIn(faq['question'],page)
             self.assertNotRegex(page,r'https://wa.me|"@type"\s*:\s*"Offer"')
     def test_preview_harness_is_not_in_release(self):
         self.assertFalse((S/'__qa').exists())

@@ -44,10 +44,20 @@ function readInputs(focusError){
 }
 function makeEl(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
 function calculate(rows){return rows.map(row=>({...row,totalProtein:row.net/row.serving*row.protein,cost25:row.price*25/(row.net/row.serving*row.protein),food25:25*row.serving/row.protein}));}
+// Compare package prices against the full-precision cost, before formatting BRL.
+function breakEven(){
+ const [a,b]=current;
+ const first=a.cost25>b.cost25;
+ const [target,reference]=first?[a,b]:[b,a];
+ const price=reference.price*target.totalProtein/reference.totalProtein;
+ const amount=price<0.01?"menos de R$ 0,01":"cerca de "+money.format(price);
+ const other=first?"segunda":"primeira";
+ return "Para igualar o custo por 25 g da "+other+" opção, a "+(first?"primeira":"segunda")+" embalagem teria de custar "+amount+".";
+}
 function summary(){
  if(!current)return"";
  const head=origin==="example"?"EXEMPLO FICTÍCIO — calculadora educativa":"DADOS INFORMADOS — calculadora educativa";
- return["LANDERLAN PRUMO · Proteína na vida real",head,"",...current.map(r=>r.name+": "+money.format(r.cost25)+" por 25 g de proteína declarada; "+fmt.format(r.food25)+" g do produto/alimento. Base: "+bases[r.basis]+"."),"","25 g é unidade de comparação, não recomendação por refeição.","Método: preço × 25 ÷ [(peso líquido ÷ porção) × proteína da porção].","Compara custo informado. Não mede qualidade nutricional, segurança ou absorção. Frete e preparo não incluídos.","Ferramenta: https://landerrio.com.br/ferramentas/custo-da-proteina/"].join("\n");
+ return["LANDERLAN PRUMO · Proteína na vida real",head,"",...current.map(r=>r.name+": "+money.format(r.cost25)+" por 25 g de proteína declarada; "+fmt.format(r.food25)+" g do produto/alimento. Base: "+bases[r.basis]+"."),"","Preço de empate. "+breakEven(),"","25 g é unidade de comparação, não recomendação por refeição.","Método: preço × 25 ÷ [(peso líquido ÷ porção) × proteína da porção].","Compara custo informado. Não mede qualidade nutricional, segurança ou absorção. Frete e preparo não incluídos.","Ferramenta: https://landerrio.com.br/ferramentas/custo-da-proteina/"].join("\n");
 }
 function render(rows){
  current=calculate(rows);
@@ -64,6 +74,7 @@ function render(rows){
  });
  const low=current.find(r=>r.cost25===min),high=current.find(r=>r.cost25===max);
  $("insight").textContent=close?"Os custos são equivalentes na precisão de centavos exibida.":low.name+" custa "+(max-min<0.005?"menos de R$ 0,01":money.format(max-min))+" a menos por 25 g de proteína: "+pct.format((max-min)/max*100)+"% menos que "+high.name+", pelos dados informados.";
+ $("break-even").textContent=breakEven();
  $("result-origin").textContent=origin==="example"?"Resultado de exemplo fictício":"Resultado dos valores informados";
  $("summary-preview").value=summary();$("results").hidden=false;$("action-status").textContent="";
 }
@@ -178,7 +189,22 @@ $("erase").addEventListener("click",()=>{
  let removed=true;try{localStorage.removeItem(KEY);removed=!localStorage.getItem(KEY);}catch(e){removed=false;}
  ["a","b"].forEach(prefix=>fields.forEach(k=>$(prefix+"-"+k).value=k==="basis"?"label":""));
  removed=removeHistory()&&removed;origin="entered";current=null;clearErrors();$("results").hidden=true;$("summary-preview").value="";$("results-grid").replaceChildren();$("form-status").textContent="";$("action-status").textContent="";$("saved-banner").hidden=true;
+ $("insight").textContent="";$("break-even").textContent="";
  $("erase-status").textContent=removed?"Campos, comparação e histórico apagados deste navegador.":"Campos limpos. O navegador bloqueou o acesso ao armazenamento; não foi possível confirmar a exclusão. Apague os dados do site nas configurações do navegador.";
+});
+$("copy-link").addEventListener("click",async()=>{
+ const link=document.querySelector('link[rel="canonical"]').href;
+ const status=$("action-status");
+ try{
+  await navigator.clipboard.writeText(link);
+  status.textContent="Link da calculadora copiado, sem os seus dados.";
+ }catch(e){
+  const input=makeEl("input");
+  input.type="text";input.readOnly=true;input.value=link;
+  input.setAttribute("aria-label","Link da calculadora sem os seus dados");
+  status.replaceChildren("Copie o link selecionado abaixo.",input);
+  input.focus();input.select();
+ }
 });
 $("copy").addEventListener("click",async()=>{
  if(!current)return;const text=summary();$("summary-preview").value=text;

@@ -10,7 +10,7 @@ const pii = /\b\d{3}\.\d{3}\.\d{3}[-.]?\d{2}\b|\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b|\
 const regulated = /\b(tirzepatid[ae]|retatrutid[ae]|semaglutid[ae]|tirzena|tirzec|lipoless|ozempic|mounjaro|wegovy|retagen|anabolizantes?|esteroides?|trembolona|nandrolona|oxandrolona|testosterona|hgh|hcg|ghk.?cu|peptideos?|medicamento(?:s)? controlado(?:s)?|remedio(?:s)? controlado(?:s)?|caneta(?:s)? emagrecedora(?:s)?|glp.?1)\b/i;
 const medical = /\b(diagnostico|prescricao|posologia|dose medica|dor no peito|falta de ar|tratamento clinico)\b/i;
 const b2b = /\b(atacado|revenda|revender|revendedor(?:es)?|lojista(?:s)?|distribuidor(?:es)?|b2b)\b/i;
-const b2c = /\b(varejo|consumidor final|comprar para mim|b2c)\b/i;
+const b2c = /\b(varejo|consumidor final|comprar p(?:ara|ra) mim|b2c)\b|^(?:(?:quero )?comprar? )?(?:(?:para|pra) uso(?: proprio| pessoal)?|uso (?:proprio|pessoal)|compra individual)[.!? ]*$/i;
 const business = /\b(pedido(?:s)?|minha compra|comprar|compra|produto(?:s)?|catalogo|cotacao|orcamento|preco(?:s)?|valor(?:es)?|estoque|frete|envio|entrega|rastreio|reclamacao|troca|devolucao|pagamento|parcelamento|desconto|parceria|parceiro(?:s)?|representante|atendente|atendimento humano|falar com a equipe|falar com (?:um |uma )?(?:humano|pessoa)|suporte humano|whatsapp)\b/i;
 const external = /\b(iphone|ipad|cinema|netflix|passagem|restaurante|hotel|viagem|uber|carro|dolar|bitcoin|playstation|notebook)\b/i;
 const brand = /\b(landerlan rio|lander|lander rio|de voces|da empresa|da marca|meu pedido|minha compra)\b/i;
@@ -22,7 +22,7 @@ const topics = Object.freeze([
  {id:'estoque',label:'Disponibilidade',re:/\b(estoque|disponibilidade|disponivel)\b/i},
  {id:'humano',label:'Atendimento humano',re:/\b(atendente|falar com|equipe|whatsapp|humano)\b/i}
 ]);
-const SEGMENT_LABEL = Object.freeze({atacado:'atacado e revenda',varejo:'varejo',geral:'atendimento geral'});
+const SEGMENT_LABEL = Object.freeze({atacado:'Atacado',varejo:'Varejo',geral:'atendimento geral'});
 const result = (mode, topic, reply, extra={}) => Object.freeze({mode,topic,reply,...extra});
 
 // Safety gates are evaluated before any scoring or commercial action.

@@ -1,0 +1,18 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Verificações da edição em português</title><pre id="results"></pre>
+<script>
+let n=0
+async function run(url){
+ let f=document.createElement('iframe');f.style='width:100%;height:890px;display:block;border:0';f.src=url;document.body.append(f)
+ await new Promise(done=>f.onload=done)
+ const p=f.contentDocument.querySelector('pre')
+ for(let i=0;i<240;i++){
+  if(p.dataset.estado||p.textContent.includes('Fim')||p.textContent.includes('historyLog')||p.textContent.includes('measurements'))break
+  await new Promise(done=>setTimeout(done,125))
+ }
+ let r;try{r=JSON.parse(p.innerText)}catch{r=p.innerText}
+ f.remove()
+ return r
+}
+const items=['atualizar.html','calc-check.html','verificar-interface.html?largura=390','verificar-interface.html?largura=1280','verificar-interface.html?largura=320','hub-test.html','grade-real.html'];
+(async()=>{let result={};for(const path of items){result[path]=await run(path);document.getElementById('results').textContent=JSON.stringify(result,null,2)}document.title='Testes concluídos'})()
+</script>

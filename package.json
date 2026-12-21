@@ -1,1 +1,17 @@
-{"name":"lander-rio-rc13","private":true,"scripts":{"dev":"python3 scripts/browser_qa_server.py"}}
+{
+  "name": "lander-rio-news-calculadoras",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.15",
+    "franc-min": "6.2.0",
+    "saxes": "6.0.0"
+  },
+  "scripts": {
+    "dev": "python3 scripts/browser_qa_server.py",
+    "test": "node --test tests/basico.cjs tests/news.test.mjs tests/automacao.test.mjs"
+  }
+}

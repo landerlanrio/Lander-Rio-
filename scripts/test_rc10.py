@@ -26,6 +26,10 @@ class RC10(unittest.TestCase):
   # Preserve the historical digest after removing the retired actions.
   # Only the version and contact_path block differ from that earlier bridge.
   intent = (S/'assets/ga4-intent.js').read_bytes()
+  self.assertEqual(hashlib.sha256(intent).hexdigest(), '10dae35b085a7b90c9662e52cf9c1efc86077120f9d47314d5e1bcfe502e2596')
+  # A versão ativa adicionou somente a posição do botão flutuante à lista.
+  self.assertEqual(intent.count(b"'mobile-sticky','floating','fallback'"), 1)
+  intent = intent.replace(b"'mobile-sticky','floating','fallback'", b"'mobile-sticky','fallback'", 1)
   self.assertEqual(hashlib.sha256(intent).hexdigest(), '4ad7cca1f4767b285ea1d72168ea6c6c27ced60d5c397a454e59bc714fa83039')
   self.assertNotIn(b'rest-challenge', intent)
   contact = (
@@ -46,7 +50,9 @@ class RC10(unittest.TestCase):
    for n in ['measurement-v23-2','ga4-config','ga4-intent']:self.assertEqual(s.count('/assets/'+n+'.js'),1,str(p))
    self.assertLess(s.index('/assets/measurement-v23-2.js'),s.index('/assets/ga4-config.js'))
    self.assertLess(s.index('/assets/ga4-config.js'),s.index('/assets/ga4-intent.js'))
-  self.assertEqual(len(tracked),54)
+  self.assertIn(S/'conteudos/calistenia-rio-de-janeiro/index.html', tracked)
+  self.assertEqual(len(tracked),55)
+  self.assertEqual(len(set(tracked)),55)
  def test_private_preview_strips_collection_and_stays_noindex(self):
   with tempfile.TemporaryDirectory() as d:
    build(Path(d))

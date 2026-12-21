@@ -14,7 +14,8 @@ const guideSlugs={
  'seo-03':'rir-o-que-significa','seo-04':'academia-lotada-organizar-treino',
  'seo-05':'planejar-compras-refeicoes-semana','seo-06':'alimento-cru-cozido-registro',
  'seo-07':'como-ler-ficha-treino','seo-08':'acompanhar-progresso-treino',
- 'seo-15':'descanso-entre-series-hipertrofia'
+ 'seo-15':'descanso-entre-series-hipertrofia',
+ 'seo-16':'calistenia-rio-de-janeiro'
 };
 const path=location.pathname,guideId=document.body.dataset.guide;
 const guidePath=Object.prototype.hasOwnProperty.call(guideSlugs,guideId)?'/conteudos/'+guideSlugs[guideId]+'/':null;
@@ -202,7 +203,7 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
   remove('sessionStorage',ATTR);
   clearCampaign();
  }
- const data={page,release:'lander-rio-20261218-seo-home-v1',...attribution()};
+ const data={page,release:'lander-rio-20261221-supremacy-v1',...attribution()};
  if(event==='site_visit'){
   const channel=entryChannel();
   if(channel){
@@ -214,7 +215,7 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
   }
  }
  if(['geral','atacado','varejo','suporte'].includes(p.profile))data.profile=p.profile;
- if(['hero','header','profile-card','optional-context','closing','mobile-sticky','fallback','whatsapp-web','content','rox','brand-directory'].includes(p.placement))data.placement=p.placement;
+ if(['hero','header','profile-card','optional-context','closing','mobile-sticky','floating','fallback','whatsapp-web','content','rox','brand-directory'].includes(p.placement))data.placement=p.placement;
  if(['whatsapp','choose-profile','subject_changed','tool-training','tool-nutrition','tools-nav','tools-hero','open-diary','official-channel','review-faq','download-diario-de-treino-csv','download-lista-de-compras-semanal-csv','download-lista-de-compras-semanal-pdf','open-training-sheet','download-training-sheet','print-training-sheet'].includes(p.action))data.action=p.action;
  if(['offline','unknown','handoff','privacy','clinical'].includes(p.mode))data.rox_mode=p.mode;
  if(event==='web_vital'){data.metric=p.metric;data.value=Math.round(p.value*1000)/1000;data.rating=p.rating;data.device=window.innerWidth<=600?'mobile':window.innerWidth<=1024?'tablet':'desktop';}

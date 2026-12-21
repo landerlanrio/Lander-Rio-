@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><pre id="out">Largura / excesso página / excesso cartão / excesso título / link</pre><script>
+(async()=>{for(const w of [320,360,390,420,731,768,980,1024,1280,1440]){
+ const f=document.createElement('iframe');f.height=800;f.width=w;f.style.border='none';const ready=new Promise(r=>f.onload=r);f.src='/ferramentas/';document.body.append(f);await ready;
+ const d=f.contentDocument;await d.fonts.ready;const a=d.querySelector('.lr-calcs'),b=a.firstElementChild,over=e=>e.scrollWidth-e.clientWidth;
+ document.querySelector('pre').textContent+='\n'+[w,over(d.documentElement),over(a),over(b),a.getAttribute('href')].join(' / ');f.remove()}
+ document.querySelector('pre').textContent+='\nFim'})()</script>

@@ -273,3 +273,9 @@
 
 /recursos/lista-de-compras-semanal-landerlan-rio.pdf
   X-Robots-Tag: noindex
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/calculadoras/*
+  Cache-Control: public, max-age=0, must-revalidate

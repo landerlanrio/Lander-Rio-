@@ -17,8 +17,8 @@ class Local(unittest.TestCase):
         self.game = 'codigo de teste'
         self.row = dict(id=3,site_id=p.ID,title='Snake Rush',general=self.game,general_position='footer',goal='')
         self.stub = patch.multiple(p,ROOT=root,SITE=root/'site',STATE=Path(self.dir.name)/'.lr-operacao',
-                                   VERSION=p.read(root/'site/release.json')['version'],GAME=p.gamehash(self.game),
-                                   cli=self.cli,get=self.web)
+                                   VERSION=p.read(root/'site/release.json')['version'],
+                                   cli=self.cli,get=self.web,verificar_dependencias=lambda:None)
         self.stub.start()
         self.addCleanup(self.stub.stop)
     def cli(self,cmd,*args):
@@ -37,6 +37,8 @@ class Local(unittest.TestCase):
         op,_,raw=args
         data=json.loads(raw)
         if op=='getSite':
+            if self.fail=='parallel' and getattr(self,'reads',0)>0:self.active='9'*24
+            self.reads=getattr(self,'reads',0)+1
             return dict(id=p.ID,name=p.NAME,ssl_url=p.HOST,published_deploy=dict(id=self.active,state='ready'))
         if op=='getDeploy':
             key=data['deploy_id']
@@ -56,6 +58,8 @@ class Local(unittest.TestCase):
             return self.row.copy()
         raise AssertionError(op)
     def web(self,url):
+        if url.endswith('/api/lander-news'):
+            return json.dumps(dict(language='pt-BR',version=2,items=[] if self.fail=='news' else [dict(title='Simulação',description='Aviso de teste.',link='https://fitnessvolt.com/teste/')]))
         if url.endswith('/api/commercial/health'):
             return json.dumps(dict(environment='production',storage_ready=self.fail!='health',crm_sync_enabled=False,outbound_enabled=False))
         path = url.split('/',3)[3]
@@ -63,29 +67,36 @@ class Local(unittest.TestCase):
             return b'bad'
         return (p.SITE/(path+'index.html' if not path or path.endswith('/') else path)).read_bytes()
     def test_no_prod(self):
-        p.publish(False)
-        self.assertEqual(self.calls,['preview'])
+        with self.assertRaises(p.Stop): p.publish(False)
+        self.assertEqual(self.calls,[])
     def test_one_prod(self):
         p.publish(True)
         with self.assertRaises(p.Stop):
             p.publish(True)
-        self.assertEqual(self.calls,['preview','prod'])
+        self.assertEqual(self.calls,['prod'])
     def test_failures(self):
-        for f in ['bad','functions','parallel','health']:
+        for f in ['parallel','health']:
             self.active=p.BASE
             self.fail=f
             with self.assertRaises(p.Stop):
                 p.publish(True)
             self.assertNotIn('prod',self.calls)
-    def test_snippet(self):
-        p.snippet(False)
-        self.assertEqual(self.row['general'],p.OFF)
-        p.snippet(True)
-        self.assertEqual(self.row['general'],self.game)
-        self.row['general']+=' extra'
-        with self.assertRaises(p.Stop):
-            p.snippet(False)
-        self.assertEqual(self.calls,['snippet','snippet'])
+    def test_post_release_stops_on_bad_remote(self):
+        for kind in ['bad','functions','news']:
+            self.calls=[]
+            self.active=p.BASE
+            self.fail=kind
+            self.stub_dummy_dir=tempfile.TemporaryDirectory()
+            self.addCleanup(self.stub_dummy_dir.cleanup)
+            with patch.object(p,'STATE',Path(self.stub_dummy_dir.name)):
+                with self.assertRaises(p.Stop):p.publish(True)
+                self.assertEqual(self.calls,['prod'])
+                with self.assertRaises(p.Stop):p.publish(True)
+                self.assertEqual(self.calls,['prod'])
+    def test_sem_dependencias_nao_inicia(self):
+        with patch.object(p,'verificar_dependencias',side_effect=p.Stop('Sem módulo de teste')):
+            with self.assertRaises(p.Stop):p.publish(True)
+        self.assertEqual(self.calls,[])
     def test_changed_backend(self):
         with patch.dict(p.SERVER,{'netlify.toml':'0'*64}):
             with self.assertRaises(p.Stop):

@@ -128,6 +128,10 @@ async function restoreData(file){
   previous=persisted;
   if(file.size>6*1024*1024)throw Error('Arquivo grande');
   restored=reconstruct(JSON.parse(await file.text()));
+  // Preserve legacy records on this device. Reject inverted dates before replacing the journal.
+  if(restored.history.some(entry=>entry.ended<entry.started)){
+   return toast('O arquivo contém treino com término anterior ao início. O diário atual foi preservado.');
+  }
  }catch{return toast('Arquivo incompatível. Escolha o JSON exportado pelo diário. Seus dados continuam intactos.')}
  ask('Restaurar diário?', 'A cópia contém '+restored.history.length+(restored.history.length===1?' treino e ':' treinos e ')+restored.meals.length+(restored.meals.length===1?' refeição.':' refeições.')+' A restauração substitui todo o diário, inclusive a sessão em andamento.', 'Restaurar cópia',()=>{
   try{
@@ -160,7 +164,9 @@ function start(replay=null){
 LR.finish=()=>{
  if(!state.active||!state.active.exercises.some(e=>e.logs.some(l=>l.done)))return;
  const a=state.active;
- const completed={id:a.id,day:a.day,started:a.started,ended:Date.now(),name:a.name,exercises:a.exercises.map(e=>({...e,logs:e.logs.map(l=>l.done?l:{kg:'',reps:'',done:false})}))};
+ const ended=Date.now();
+ if(ended<a.started)return toast('Confira a data e a hora do aparelho. A sessão ficou aberta porque o relógio voltou.');
+ const completed={id:a.id,day:a.day,started:a.started,ended,name:a.name,exercises:a.exercises.map(e=>({...e,logs:e.logs.map(l=>l.done?l:{kg:'',reps:'',done:false})}))};
  state.history.unshift(completed);
  const before=state.selected;
  state.active=null;if(!a.replay)state.selected=a.day%plan().length;

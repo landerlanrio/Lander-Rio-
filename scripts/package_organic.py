@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent.parent
-NAME = "LANDERLAN-RIO-SEO-Home-20261218.zip"
+NAME = "LANDERLAN-RIO-Site-20261221.zip"
 
 
 def build(out):
@@ -22,9 +22,14 @@ def build(out):
     files.extend(['site/manifest-local.json', 'netlify.toml', 'scripts/verify_site.py',
                   'scripts/smoke_http.py', 'scripts/publicar.py', 'scripts/test_publicar.py',
                   'PUBLICACAO.md'])
-    files.extend(f'netlify/functions/commercial-{name}.mjs' for name in ('health', 'lead'))
+    files.extend(['package.json', 'package-lock.json', '.nvmrc', 'news/edition.mjs', 'news/rss.mjs'])
+    files.extend(f'netlify/functions/{name}.mjs' for name in
+                 ('commercial-health', 'commercial-lead', 'lander-news', 'lander-news-refresh'))
     files.extend(f'commercial-capture/{name}.mjs' for name in
                  ('core', 'edge-bridge', 'production-edge', 'staging-edge', 'supabase-store'))
+    for check in ('verify_site.py','publicar.py'):
+        subprocess.run([sys.executable, 'scripts/'+check, *(['--local'] if check == 'publicar.py' else [])],
+                       cwd=ROOT, check=True)
     with TemporaryDirectory(dir=out) as tmp:
         archive = Path(tmp) / NAME
         with ZipFile(archive, 'x', compression=ZIP_DEFLATED, compresslevel=9) as z:

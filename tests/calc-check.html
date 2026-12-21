@@ -1,0 +1,79 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Conferência local de regressão</title>
+<style>body{background:#111;color:#eee;font:16px/1.5 monospace}iframe{position:fixed;inset:90px auto auto 0;border:0;z-index:-1;opacity:.12;height:3800px}pre{white-space:pre-wrap;word-break:break-word}</style>
+<h1>Testes de regressão</h1><pre id="summary">Carregando</pre><div id="frames"></div><script>
+const results=[];
+const log = document.querySelector('#summary');
+function load(path){return new Promise(res=>{const frame=document.createElement('iframe');frame.width='390';frame.onload=()=>res(frame);frame.src=path;document.querySelector('#frames').append(frame)})}
+async function run(url){
+ const frame=await load(url), w=frame.contentWindow, doc=frame.contentDocument;
+ const q=(sel,root=doc)=>root.querySelector(sel), all=(sel,root=doc)=>Array.from(root.querySelectorAll(sel));
+ const click=sel=>q(sel).click();
+ const set=(id,v)=>{let el=q('#'+id);el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))};
+ const fill=(obj)=>Object.entries(obj).forEach(([id,v])=>set(id,v));
+ const test=[],record=(name,ok)=>test.push({name,ok:!!ok});
+ const current=()=>q('.sheet:not([hidden])'), go=i=>all('.tab')[i].click(),submit=()=>q('.primary',current()).click(), exp=()=>q('.example',current()).click();
+ const output=()=>q('.results',current()).textContent;
+ const hasErr=()=>!!q('[aria-invalid="true"]',current())&&!output();
+ const mark=(phase)=>log.textContent='Conferindo '+url+' '+phase;
+ mark('formulários');
+ await doc.fonts.ready;
+ exp();set('total','500');submit();record('impede mistura de exemplos em exames',!output()||output().includes('exemplo'));
+ exp();set('albuminU','g/L');record('troca de unidade sem reinterpretar o valor',q('#albumin').value!=='4,5');
+ click('#testosterona .clear'); submit();record('erro acessível junto ao campo',hasErr() && q('[aria-invalid]').getAttribute('aria-describedby')?.includes('error')&&doc.activeElement===q('[aria-invalid]'));
+ exp();record('exemplo limpa erro antigo',!q('[aria-invalid]') && output().includes('12,23'));
+ click('#testosterona .clear');fill({totalU:'nmol/L',albuminU:'g/L',total:'10',albumin:'43',shbg:'40'});submit();
+ record('exemplo ISSAM em unidades alternativas',output().includes('0,174')&&output().includes('4,075'));
+ set('total','1.000'); submit();record('rejeita milhar ambíguo',hasErr());
+ go(1);fill({raw:'288,4'});submit();record('conversão com vírgula',output().includes('10 nmol/L'));click('#conversao .swap');set('raw','10');submit();record('conversão inversa',output().includes('288,4 ng/dL'));
+ set('raw','0');submit();record('zero na conversão',output().includes('0 ng/dL'));set('raw','');record('retira resultado antigo',!output());set('raw','1e3');submit();record('rejeita notação exponencial',hasErr());set('raw','1');set('to','nmol/L');submit();record('unidades iguais',hasErr());
+ go(2);exp(); set('weight','90');submit();record('impede mistura de exemplos em déficit',!output()||output().includes('exemplo'));
+ click('#deficit .clear');fill({weight:'60',tdee:'2550',current:'29',target:'12',weeks:'5'});submit();record('déficit igual ao gasto é bloqueado',!output()&&!!q('[role=alert]:not([hidden])',current()));
+ click('#deficit .clear');fill({weight:'57',tdee:'1650',current:'59,3',target:'58,2',weeks:'1'});submit();record('limite decimal',!output()&&hasErr());
+ click('#deficit .clear');fill({weight:'60',tdee:'2550',current:'29',target:'12',weeks:'5'});
+ set('target','30');submit();record('meta incompatível destaca o campo',hasErr()&&doc.activeElement===q('#target'));
+ exp();record('mesma porcentagem no anel e no texto',q('.fine',current()).textContent.includes(q('.ring strong',current()).textContent));
+ go(3);fill({duration:8,name1:'Curva A',half1:4,initial1:0,count1:1,qty1:'0,02'});submit();const y=all('.chart text').slice(0,5).map(x=>x.textContent);
+ record('rótulos sem repetição no eixo vertical',new Set(y).size===5);
+ record('uma curva e registro único',output().includes('0,005 mg'));click('#ciclo .more');fill({half2:2,initial2:0,count2:2,interval2:4,qty2:8,name2:'Série B'});submit();record('curvas com traços distintos',new Set(all('.chart path[stroke-linejoin]').map(p=>p.getAttribute('stroke-dasharray'))).size===2);record('duas curvas',output().includes('2,5 mg')&&output().includes('0,005 mg'));set('day',0);record('cursor no dia zero',output().includes('8 mg')&&output().includes('0,02 mg'));set('duration',3);submit();record('última ocorrência fora do prazo',hasErr());set('duration',8);submit();
+ go(4);fill({mass:'5',volume:'1',amount:'2000',capacity:'0.3'});submit();record('capacidade excedida',!output()&&!!q('[role=alert]:not([hidden])',current()));set('capacity','0.5');submit();record('volume válido após correção',output().includes('0,4 mL')&&!q('[aria-invalid]',current()));set('amount','5001');submit();record('conteúdo excedido',!output()&&!!q('[role=alert]:not([hidden])',current()));
+ set('amount','222');submit();record('escala fracionária sem arredondar',output().includes('Não arredonde'));
+ go(0);exp();go(1);exp();go(2);exp();await doc.fonts.ready;
+ const widths=[320,360,375,390,412,430,585,600,740,768,820,1024,1100,1280,1440];
+ const issues={scroll:[],targets:[],label:[],missing:[],contrast:[]},count={grids:0,targets:0},min={h:1000,w:1000,border:1000};
+ const failures=new Set();
+ const lum=(s)=>s.match(/[0-9.]+/g).slice(0,3).map(c=>Number(c)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4).reduce((n,c,i)=>n+c*[.2126,.7152,.0722][i],0);
+ const ratio=(a,b)=>(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+ const tests2=[320,390,768,1024,1440];
+ const bratio=ratio(lum(w.getComputedStyle(q('#shbg').parentElement).borderColor),lum('rgb(23,23,23)'));
+ record('borda dos campos contra painel ≥ 3',bratio>=3);
+ for(const scale of [100,200]){
+ doc.documentElement.style.fontSize=scale+'%';await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+ for(const width of scale===100?widths:tests2){
+   frame.width=width;mark(width+' px a '+scale+'%');
+   for(let i=0;i<5;i++){
+     go(i);const panel=current();
+     const desc=[width,scale,i]; count.grids++;
+     const delta=doc.documentElement.scrollWidth-doc.documentElement.clientWidth;
+     if(delta>1)issues.scroll.push([...desc,delta]);
+     const visible=all('#choices button, .sheet:not([hidden]) button,.sheet:not([hidden]) input,.sheet:not([hidden]) select,.sheet:not([hidden]) summary').filter(el=>el.getBoundingClientRect().height>0);
+     for(const el of visible){
+       const r=el.getBoundingClientRect();count.targets++;min.h=Math.min(min.h,r.height);min.w=Math.min(min.w,r.width);
+       if(r.height<43.99||r.width<43.99){issues.targets.push([...desc,el.id||el.className,Math.floor(r.width),Math.floor(r.height)]);failures.add(el.className||el.tagName)}
+       if(!el.textContent.trim()&&!el.getAttribute('aria-label')&&!el.labels?.length)issues.missing.push([...desc,el.id||el.className])
+     }
+     const clipped=all('.tab b, .tab small,.sheet:not([hidden]) .label-line,.sheet:not([hidden]) .num,.sheet:not([hidden]) button').filter(e=>e.clientWidth>0 && e.scrollWidth>e.clientWidth+2);
+     if(clipped.length)issues.label.push([...desc,clipped.map(e=>e.textContent.slice(0,14))]);
+   }
+ }
+ }
+ const totalResources=w.performance.getEntriesByType('resource').filter(e=>e.initiatorType==='fetch'||e.initiatorType==='xmlhttprequest'||e.initiatorType==='beacon'||new URL(e.name).origin!==w.location.origin);
+ record('sem envio de valores durante os testes',totalResources.length===0);
+ record('sem IDs duplicados',new Set(all('[id]').map(x=>x.id)).size===all('[id]').length);
+ const clearAll=q('#clear-all');if(clearAll){clearAll.click();q('#cancel-clear')?.click();}record('cancelar preserva dados',!!clearAll&&q('#mass').value==='5');if(clearAll){clearAll.click();if(q('#confirm-clear'))q('#confirm-clear').click()}
+ record('limpa as cinco ferramentas',!!clearAll&&all('.sheet form input').every(i=>!i.value)&&!q('.result-body'));
+ frame.remove();
+ const detail={url,passed:test.filter(r=>r.ok).length,tests:test.length,failed:test.filter(r=>!r.ok).map(r=>r.name),measurements:count,minHeight:min.h,minWidth:min.w,border:bratio,traffic:totalResources.length,layout:Object.fromEntries(Object.entries(issues).map(([k,v])=>[k,v.length])),sample:{scroll:issues.scroll.slice(0,10),small:[...failures],label:issues.label.slice(0,12)},categories:issues.scroll.filter(e=>e[1]==100).length};
+ results.push(detail);return detail
+}
+(async()=>{try{for(const file of ['/calculadoras/index.html'])await run(file);log.textContent=JSON.stringify(results,null,2);document.title='Concluído';}catch(e){log.textContent=JSON.stringify(results)+' '+e+' '+e.stack;document.title='Erro'}})()
+</script></html>

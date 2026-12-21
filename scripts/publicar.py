@@ -61,7 +61,7 @@ def local():
     meta, release = read(mf), read(SITE / 'release.json')
     check(meta['version'] == release['version'] == release['release'] == VERSION
           and release['site_id'] == ID, 'Versão ou projeto inesperado.')
-    check(sha(mf.read_bytes())=='87fd6559c47bf0248696a0d53a1688cfba572d33dd4078451bb0d93e426649a1', 'O manifesto não corresponde à versão conferida.')
+    check(sha(mf.read_bytes())=='c3354cf6956967b7c73cb9675501f07f33c2fe51ba8c430ae2d5cc76161c172d', 'O manifesto não corresponde à versão conferida.')
     expected = {'site/'+n: h for n,h in meta['files'].items()}
     expected.update(SERVER)
     # The checkout also includes SQL, tests and operator tools outside the publish directory.

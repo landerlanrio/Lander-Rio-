@@ -258,3 +258,9 @@ body #conteudo .document-head .lr-frete a.btn[data-wa] {max-width:100%;padding:1
 @media(max-width:370px) {
  body #conteudo .document-head .lr-canais-zap a.btn[data-wa],body #conteudo .document-head .lr-frete a.btn[data-wa] {font-size:14px;gap:6px;padding-inline:5px}
 }
+
+/* O contêiner invisível do ROX fechado não deve bloquear ações por baixo. */
+.hero-in-view .v25-rox-root:not([data-open="true"]),
+.flagship-2026:not(.rox-ready) .v25-rox-root:not([data-open="true"]) {
+  pointer-events: none;
+}

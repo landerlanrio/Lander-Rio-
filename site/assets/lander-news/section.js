@@ -42,7 +42,7 @@ function updateBooks(){
   const on=kept.has(a.link)
   b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Remover das salvas — ':'Salvar — ')+a.title)
  })
- $('saved').setAttribute('aria-pressed',onlySaved);$('saved').setAttribute('aria-label',onlySaved?'Voltar às notícias':'Ver notícias salvas ('+kept.size+')')
+ $('saved').setAttribute('aria-pressed',onlySaved);$('saved').setAttribute('aria-label',onlySaved?'Salvas'+(kept.size?' ('+kept.size+')':'')+' — voltar às notícias':'Ver notícias salvas ('+kept.size+')')
  $('saved').querySelector('span').textContent='Salvas'+(kept.size?' ('+kept.size+')':'')
  $('volatile').hidden=!volatile||(!onlySaved&&!kept.size)
 }

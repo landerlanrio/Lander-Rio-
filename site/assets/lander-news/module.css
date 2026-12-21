@@ -24,3 +24,6 @@ html{scrollbar-gutter:stable}
 #conteudo a.lr-calcs>span>span{display:block;max-width:38ch}
 #conteudo a.lr-calcs strong{font-size:clamp(34px,5vw,68px)}
 @media(max-width:730px){#conteudo a.lr-calcs>span{max-width:100%}#conteudo .lfx-tools>a.lr-calcs{margin-bottom:32px}}
+
+/* Conteúdo dinâmico e ferramentas precisam da geometria real desde o início. */
+main#conteudo > section:is(#lander-news,#ferramentas) { content-visibility: visible; }

@@ -2,7 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {getDeployStore} from '@netlify/blobs'
 import {SOURCES,parse,curate,linked,translated,portuguese,translate,fetchFeed} from '../news/rss.mjs'
-import {KEY,runJob,endpoint} from '../news/edition.mjs'
+import {KEY,runJob,endpoint,collect,pub} from '../news/edition.mjs'
+import {articleCover,coverURL,attachCovers,uniqueCovers} from '../news/covers.mjs'
 import {config as schedule} from '../netlify/functions/lander-news-refresh.mjs'
 import {config as publicRoute} from '../netlify/functions/lander-news.mjs'
 const now=Date.parse('2026-12-20T19:00:00Z'),source=SOURCES.find(s=>s.key==='fit')
@@ -72,10 +73,76 @@ test('Columbus é a cidade e o título de outra competição é preservado',asyn
  assert.equal(translated('The athletes compete in Mr. Olympia','Os atletas competem no Mr. Olympia'),true)
 })
 test('Falha por fonte sem dados pessoais e sem perder a próxima janela por segundos',async()=>{
- const {collect}=await import('../news/edition.mjs')
  const now=Date.parse('2026-12-20T22:17:10Z')
  const result=await collect({clock:()=>now,request:async()=>new Response('privado',{status:503})})
  assert.deepEqual(result.diagnostics.web,{status:'failed',reason:'HTTP 503'})
  assert.equal(result.next.web,Date.parse('2026-12-20T23:17:00Z'))
  assert.ok(!JSON.stringify(result).includes('privado'))
+})
+
+const imageBase='https://www.fitnessbrasil.com.br/wp-content/uploads/2026/12/'
+const photo=imageBase+'Treino-Li\u0301der.jpeg'
+const article=(url=page,img=photo)=>'<head><link rel="canonical" href="'+url+'"><meta property="og:type" content="article"><meta content="'+img+'" property="og:image"></head>'
+test('Seleciona a capa da página canônica e preserva o nome em Unicode decomposto',()=>{
+ assert.equal(articleCover(article(),page,source),imageBase+'Treino-Li%CC%81der.jpeg')
+ assert.equal(articleCover(article(page+'outra/'),page,source),'')
+ assert.equal(articleCover(article().replace('article','website'),page,source),'')
+ assert.equal(articleCover(article().replace('</head>','<meta property="og:image:width" content="128"></head>'),page,source),'')
+ assert.equal(articleCover('<img src="'+photo+'">',page,source),'')
+ for(const url of [imageBase+'logo-do-site.jpg',imageBase+'placeholder.png',imageBase+'foto.svg',imageBase+'foto.jpg?x=1',photo.replace('https:','http:'),photo.replace(source.host,'outra.invalid')])assert.equal(coverURL(url,source),'')
+})
+
+test('Fitness Volt usa a miniatura do item RSS, sem tomar a imagem do canal ou da notícia vizinha',()=>{
+ const volt=SOURCES.find(s=>s.key==='volt')
+ const cover='https://fitnessvolt.com/wp-content/uploads/2026/12/Competicao.jpg'
+ const item=one('Strong athletes prepare for the competition','https://fitnessvolt.com/strength-contest/')
+ const xml=doc('<media:thumbnail url="'+cover+'"/>'+item.replace('</item>','<media:thumbnail url="'+cover+'"/></item>')+item.replace('contest/','contest-2/'),'en-US')
+ const rows=parse(xml,volt,now).items
+ assert.equal(rows[0].cover,cover)
+ assert.equal(rows[1].cover,undefined)
+ assert.equal(uniqueCovers([{cover},{cover}]).some(i=>i.cover),false)
+})
+
+test('Esportelândia aceita apenas o destaque prioritário do próprio acervo',()=>{
+ const bb=SOURCES.find(s=>s.key==='bb')
+ const link='https://www.esportelandia.com.br/fisiculturismo/atleta/'
+ const image='https://www.esportelandia.com.br/thumbor/abcd1234abcd1234abcd1234=/1200x675/smart/filters:format(webp)/https%3A%2F%2Fmedia.esportelandia.com.br%2Fmain%2F2026%2F12%2Fatleta.jpg'
+ const html='<link rel="canonical" href="'+link+'"><body><figure class="post-thumbnail"><img fetchpriority="high" src="'+image+'"></figure>'
+ assert.equal(articleCover(html,link,bb),image)
+ assert.equal(articleCover(html.replace('high','low'),link,bb),'')
+ assert.equal(articleCover(html.replace('media.esportelandia.com.br','outra.invalid'),link,bb),'')
+ assert.equal(articleCover(html.replace('post-thumbnail','related'),link,bb),'')
+})
+
+test('A capa do mesmo artigo persiste por dois ciclos sem nova consulta à página',async()=>{
+ let reads=0,options
+ const request=async(url,opts)=>{
+  if(url===source.url)return new Response(doc(one()))
+  if(url!==page)return new Response(null,{status:503})
+  reads++;options=opts
+  return new Response(article(),{headers:{'Content-Type':'text/html; charset=UTF-8'}})
+ }
+ const first=await collect({request,clock:()=>now})
+ const next=await collect({previous:first,request,clock:()=>now+3600000})
+ assert.equal(reads,1)
+ assert.equal(options.redirect,'error')
+ assert.equal(options.credentials,'omit')
+ assert.equal(options.method,'GET')
+ assert.equal(pub(next,now+3600000).items[0].cover,new URL(photo).href)
+ next.items[0].cover=imageBase+'default.png'
+ const publicItem=pub(next,now+3600000).items[0]
+ assert.equal(publicItem.link,page)
+ assert.equal('cover' in publicItem,false)
+})
+
+test('Falha de capa, resposta não HTML, página grande e fim do prazo não descartam a notícia',async()=>{
+ const item={source:source.key,link:page}
+ for(const request of [async()=>{throw Error('offline')},async()=>new Response(article()),async()=>new Response(' '.repeat(65536)+article(),{headers:{'Content-Type':'text/html'}})]){
+  const items=[{...item}]
+  await attachCovers(items,[],SOURCES,request,200)
+  assert.deepEqual(items,[item])
+ }
+ let reads=0
+ await attachCovers([item],[],SOURCES,async()=>{reads++},0)
+ assert.equal(reads,0)
 })

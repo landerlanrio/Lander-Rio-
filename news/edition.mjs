@@ -1,11 +1,13 @@
 import {getDeployStore} from '@netlify/blobs'
 import {SOURCES,HOUR,DAY,fetchFeed,curate,translate} from './rss.mjs'
+import {attachCovers,coverURL,uniqueCovers} from './covers.mjs'
 export const KEY='edicao-v1.json'
 export const openStore=()=>getDeployStore({name:'lander-news-pt',consistency:'strong'})
 const LIMIT=4000
 const info=state=>({version:2,language:'pt-BR',checkedAt:state.checkedAt,attemptedAt:state.attemptedAt,items:state.items,feeds:state.feeds||[],partial:!!state.partial})
 const signature=a=>JSON.stringify([a.link,a.title,a.description])
 export async function collect({previous={},clock=Date.now,request=fetch,translator=translate}={}){
+ const started=performance.now()
  const now=clock(),budget=(previous.budget||[]).filter(a=>now-a.time<DAY)
  let used=budget.reduce((a,b)=>a+b.size,0),planned=0
  const rejected=(previous.rejected||[]).filter(a=>a.expires>now)
@@ -38,7 +40,10 @@ export async function collect({previous={},clock=Date.now,request=fetch,translat
     else {partial=true;accepted.push(...retry(s,true))}
     continue
    }
-   const reused=retry(s).filter(i=>feed.items.some(a=>a.link===i.link&&signature(a)===i.fingerprint))
+   const reused=retry(s).flatMap(i=>{
+    const match=feed.items.find(a=>a.link===i.link&&signature(a)===i.fingerprint)
+    return !match?[]:[match.cover?{...i,cover:match.cover}:i]
+   })
    const tasks=[]
    for(const a of feed.items){
     if(!a.author||!a.description||reused.some(x=>x.link===a.link)||rejected.some(x=>x.signature===signature(a)))continue
@@ -65,6 +70,9 @@ export async function collect({previous={},clock=Date.now,request=fetch,translat
  }
  if(planned)budget.push({time:now,size:planned})
  const items=curate(accepted,now)
+ await attachCovers(items,previous.items||[],SOURCES,request,22000-(performance.now()-started))
+ uniqueCovers(items)
+ diagnostics.covers={available:items.filter(a=>a.cover).length,total:items.length}
  return {items,feeds,next,rejected:rejected.slice(-30),budget,lastOk,partial,checkedAt:successes&&items.length?now:previous.checkedAt||0,attemptedAt:now,diagnostics}
 }
 export function pub(state,now=Date.now()){
@@ -78,7 +86,10 @@ export function pub(state,now=Date.now()){
  const validated=items.filter(a=>a&&typeof a==='object'&&Number.isSafeInteger(a.published)&&
    typeof a.link==='string'&&typeof a.source==='string'&&typeof a.title==='string'&&a.title.length>=14&&
    typeof a.description==='string'&&a.description.length>12&&typeof a.author==='string'&&a.author.length<=65&&!/[<>\u0000-\u001f]/.test(a.author))
- payload.items=curate(validated.map(({link,title,description,source,published,author})=>({link,title,description,source,published,author})),now)
+ payload.items=uniqueCovers(curate(validated.map(({link,title,description,source,published,author,cover})=>{
+  const image=coverURL(cover,SOURCES.find(s=>s.key===source))
+  return {link,title,description,source,published,author,...(image?{cover:image}:{})}
+ }),now))
  return payload.items.length?payload:null
 }
 // A conditional write makes simultaneous invocations share a single collection.

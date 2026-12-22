@@ -1,6 +1,6 @@
-# LANDERLAN RIO • Versão de 21/12/2026
+# LANDERLAN RIO • Candidata de 22/12/2026
 
-A versão `lander-rio-20261221-supremacy-v1` reúne a base manual de 20/12, o LANDER NEWS, as cinco calculadoras e as correções de compatibilidade. O repositório é fonte de código. A publicação na Netlify é manual e independente. O estado publicado é determinado pelo recibo da plataforma.
+A candidata lander-news-foco-20261222-01 preserva as capas e mantém o foco de Tab e Shift+Tab nos controles da matéria. A revisão `lander-news-capas-20261221-01` usa as imagens dos veículos e troca os destaques a cada oito segundos, com pausa e respeito à preferência por movimento reduzido. A versão base `lander-rio-20261221-supremacy-v1` reúne a base manual de 20/12, o LANDER NEWS, as cinco calculadoras e as correções de compatibilidade. O repositório é fonte de código. A publicação na Netlify é manual e independente. O estado publicado é determinado pelo recibo da plataforma.
 
 ## Conferência sem publicação
 
@@ -19,7 +19,7 @@ Os testes do publicador simulam a CLI e o serviço HTTP. Seus identificadores n�
 
 ## Operação
 
-Confirmar a aprovação da versão, saldo da equipe e versão atual no projeto lander-rio-oficial. Usar a CLI da Netlify autenticada. A base permitida é o upload de 20/12, ID 6b283f3fb5c4bd252aa973e9. Mudança de base requer conciliação antes de prosseguir.
+Confirmar a aprovação da versão, saldo da equipe e versão atual no projeto lander-rio-oficial. Usar a CLI da Netlify autenticada. A base permitida é o upload de 21/12 às 20h53, ID 6b29bbe75c206ffe76b0c777. Mudança de base requer conciliação antes de prosseguir.
 
 A publicação explícita usa `python3 -B scripts/publicar.py --publicar`. O padrão é somente conferência local. A pasta estática sozinha omite as quatro funções. Não enviar o ZIP de código ao módulo de hospedagem de sites estáticos. Não colocar chaves ou dados de clientes no projeto.
 

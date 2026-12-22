@@ -1,5 +1,6 @@
 import {SaxesParser} from 'saxes'
 import {franc} from 'franc-min'
+import {coverURL} from './covers.mjs'
 
 export const SOURCES=[
  ['otd','Olimpíada Todo Dia','www.olimpiadatododia.com.br','/atletismo/feed/','Atletismo','Brasil'],
@@ -45,8 +46,9 @@ export function parse(xml,source,now){
  const p=new SaxesParser(),stack=[],rows=[],seen=new Set()
  let entry=null,raw='',lang='',ttl=60
  p.on('doctype',()=>{throw Error('DOCTYPE')})
- p.on('opentag',({name})=>{stack.push(name);if(stack.length>18)throw Error('depth')
+ p.on('opentag',({name,attributes})=>{stack.push(name);if(stack.length>18)throw Error('depth')
   if(stack.join('/')==='rss/channel/item')entry={}
+  if(entry&&stack.length===4&&name==='media:thumbnail'&&source.key==='volt')entry.cover=coverURL(attributes.url,source)
   raw=''
  })
  for(const type of ['text','cdata'])p.on(type,c=>{if(raw.length<12000)raw+=c.slice(0,12000-raw.length)})
@@ -60,7 +62,7 @@ export function parse(xml,source,now){
    if(link&&!seen.has(link)&&Number.isFinite(published)&&published<=now&&now-published<=14*DAY&&title.length>=14&&title.length<=175&&
     !invalid.test(title+text+author)&&!restricted.test(title+' '+text)&&!/[\p{L}]{40,}/u.test(title)&&rows.length<24){
     seen.add(link)
-    rows.push({link,title,published,description:text,author,source:source.key})
+    rows.push({link,title,published,description:text,author,source:source.key,...(entry.cover?{cover:entry.cover}:{})})
    }
    entry=null
   }

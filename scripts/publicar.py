@@ -18,19 +18,21 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
 STATE = ROOT / '.lr-operacao'
 ID = '1632727b-a57d-4edb-85f7-9fc99bc98842'
-BASE = '6b283f3fb5c4bd252aa973e9'
+BASE = '6b29bbe75c206ffe76b0c777'
 NAME = 'lander-rio-oficial'
 HOST = 'https://landerrio.com.br'
 VERSION = 'lander-rio-20261221-supremacy-v1'
+REVISION = 'lander-news-foco-20261222-01'
 DASH = 'https://app.netlify.com/projects/' + NAME + '/deploys/'
 GAME = '466dbd38cde6c2dad5d0eafaffe110f0cf9a362c00e118cb83336fff1e98fea5'
 OFF = '<!-- LANDER RIO / Snake Rush desativado web2 -->'
 FUNCTIONS = {'commercial-health','commercial-lead','lander-news','lander-news-refresh'}
 SERVER = {
-    'news/edition.mjs': '0b19b8867abc31ffa2eb47549aa79f600843cae4d76b7e8ac41b8f0c01492c16',
+    'news/covers.mjs': '4f556db6595ab2acd56b2a5d3fe8ce282a7182fe0658d52162c779de77419a73',
+    'news/edition.mjs': '4193fb8d253ad73f774273808f17f2a7a0e50786334440b1ed2f67e5ba109acb',
     'netlify/functions/lander-news-refresh.mjs': 'bda5003cedc31642f2c7f85baad4aec6a755e31d725f5f93601c0b34eabb35c1',
     'netlify/functions/lander-news.mjs': '502658caa7632f37ed8c67e19c614d65a51837882b5570a1c9cf7458294d6a51',
-    'news/rss.mjs': '265237b95543719e530b1be635ad113abc98cddb1b271b90dec7eecedbf9f9ce',
+    'news/rss.mjs': 'dd0d3ea7905ad5d419f81ebba97b9402b16ab716c302dde3875b722d436019df',
     'package.json': 'c1241ebe5bd06bb7c9b33724b2adea5bef9a2694ea8b31fb030f22f20e871a3b',
     'package-lock.json': '0569984b5919d19a4897696adc0580e623e78725631cf5f04faca5b7a7ff9708',
 
@@ -41,7 +43,7 @@ SERVER = {
     'commercial-capture/production-edge.mjs': 'bdcd49c93656940ab5f59135d8bd89444625415e3bc9ea3e87a89ef9300bf364',
     'commercial-capture/staging-edge.mjs': '95b2b4eec93120ad31e87e22ac626217b04f17506aa230a3c7dbe9b858b54f2f',
     'commercial-capture/supabase-store.mjs': '30e3742fe3edb0fabf1bee5068d7ac51ab55f8c3cdb2eae1d427fd5c4f89595d',
-    'netlify.toml': '69bf90c0f8e2175d49ee08aef4bec57cbd25acd9940de9727c006640448e40cb'
+    'netlify.toml': '926fe121eca8957a71f7bbaac9ed76b5df45808892c1a435d826342b75a0d9d5'
 }
 
 class Stop(Exception):
@@ -62,7 +64,7 @@ def local():
     meta, release = read(mf), read(SITE / 'release.json')
     check(meta['version'] == release['version'] == release['release'] == VERSION
           and release['site_id'] == ID, 'Versão ou projeto inesperado.')
-    check(sha(mf.read_bytes())=='27d96ad42320bc9f853855141a80d613f1a3d87af98b38c823c4209e95938904', 'O manifesto não corresponde à versão conferida.')
+    check(sha(mf.read_bytes())=='b1b588bae8f4c044a774f1db87c0be13c89a4dbc9ddfbe39a40ef1924f03ba3b', 'O manifesto não corresponde à versão conferida.')
     expected = {'site/'+n: h for n,h in meta['files'].items()}
     expected.update(SERVER)
     # The checkout also includes SQL, tests and operator tools outside the publish directory.
@@ -141,7 +143,7 @@ def record(lock, **info):
 
 def deploy(prod=False, lock=None):
     r = cli('deploy','--prod' if prod else '--draft','--site',ID,
-            '--dir','site','--functions','netlify/functions','--no-build','--json','--message',VERSION)
+            '--dir','site','--functions','netlify/functions','--no-build','--json','--message',REVISION)
     key = r['deploy_id']
     check(r['site_id']==ID and re.fullmatch('[0-9a-f]{24}',key) and key!=BASE, 'Resposta de deploy inesperada.')
     if lock is not None:
@@ -196,7 +198,7 @@ def verificar_dependencias():
 
 def publish(prod):
     digest = local()
-    lock = STATE / ('publicacao-'+VERSION+'.json')
+    lock = STATE / ('publicacao-'+REVISION+'.json')
     check(not lock.exists(), 'Tentativa anterior registrada. Confira o painel antes de nova ação.')
     current(BASE)
     health()

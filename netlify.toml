@@ -11,3 +11,14 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# Apenas capas nos diretórios editoriais dos veículos do LANDER NEWS.
+[images]
+  remote_images = [
+    'https://www\.olimpiadatododia\.com\.br/wp-content/uploads/[0-9]{4}/[0-9]{2}/[^/?#]+\.(jpg|jpeg|png|webp|avif)',
+    'https://correrporprazer\.com/wp-content/uploads/[0-9]{4}/[0-9]{2}/[^/?#]+\.(jpg|jpeg|png|webp|avif)',
+    'https://fitnessvolt\.com/wp-content/uploads/[0-9]{4}/[0-9]{2}/[^/?#]+\.(jpg|jpeg|png|webp|avif)',
+    'https://www\.esportelandia\.com\.br/thumbor/[^/]+/\d+x\d+/smart/filters:format\(webp\)/https%3A%2F%2Fmedia\.esportelandia\.com\.br%2Fmain%2F[^/?#]+\.(jpg|jpeg|png|webp|avif)',
+    'https://webrun\.com\.br/wp-content/uploads/[0-9]{4}/[0-9]{2}/[^/?#]+\.(jpg|jpeg|png|webp|avif)',
+    'https://www\.fitnessbrasil\.com\.br/wp-content/uploads/[0-9]{4}/[0-9]{2}/[^/?#]+\.(jpg|jpeg|png|webp|avif)',
+  ]

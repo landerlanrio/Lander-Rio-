@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent.parent
-NAME = "LANDERLAN-RIO-Site-20261221.zip"
+NAME = "LANDERLAN-RIO-News-Capas-20261221.zip"
 
 
 def build(out):
@@ -28,7 +28,7 @@ def build(out):
     files.extend('scripts/browser-qa/' + n for n in (
         'AXE-LICENSE','axe.min.js','diamond-runner.js','diamond-visual.html',
         'diamond.html','index.html','probe.js','routes.json','runner.js','visual.html'))
-    files.extend(['package.json', 'package-lock.json', '.nvmrc', 'news/edition.mjs', 'news/rss.mjs'])
+    files.extend(['package.json', 'package-lock.json', '.nvmrc', 'news/edition.mjs', 'news/covers.mjs', 'news/rss.mjs'])
     files.extend(f'netlify/functions/{name}.mjs' for name in
                  ('commercial-health', 'commercial-lead', 'lander-news', 'lander-news-refresh'))
     files.extend(f'commercial-capture/{name}.mjs' for name in

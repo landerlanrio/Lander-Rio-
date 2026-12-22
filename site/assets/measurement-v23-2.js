@@ -23,10 +23,11 @@ const page=Object.prototype.hasOwnProperty.call(pages,path)?pages[path]:(guidePa
 const educational=toolPage||page==='training_sheet';
 const toolMilestones=new Set(['utility_started','utility_result_displayed','utility_registration_confirmed']);
 const recorded=new Set();
+let subscriber=null,offline=[];
 let consent=null,session=null,events=[],preferenceTrigger=null;
 const get=(store,k)=>{try{return window[store].getItem(k)}catch{return null}};const set=(store,k,v)=>{try{window[store].setItem(k,v)}catch{}};const remove=(store,k)=>{try{window[store].removeItem(k)}catch{}};
 const validConsent=value=>['granted','denied'].includes(value)?value:null;
-const WEB_SESSION='lr_ph_session_v1', VERSION='web-20261217-v3';
+const WEB_SESSION='lr_ph_session_v1', VERSION='web-20261222-v4';
 const IDLE=30*60*1000, MAX_AGE=24*60*60*1000;
 let webSession=null;
 function clearContactReferences(){
@@ -55,6 +56,17 @@ function clearCampaign(){
  }catch{}
 }
 function clearMeasurementSession(){
+ offline=[];
+ // Remove both domain and host-only GA cookies, including on the privacy page.
+ if(location.hostname===productionHost){
+  try{
+   for(const key of ['_ga','_ga_C3HWDYKEJK']){
+    if(!document.cookie.split(';').some(part=>part.trim().startsWith(key+'=')))continue;
+    for(const domain of ['','; Domain='+productionHost])
+     document.cookie=key+'=; Max-Age=0; Path=/; Secure; SameSite=Lax'+domain;
+   }
+  }catch{}
+ }
  webSession=null;
  remove('sessionStorage',WEB_SESSION);
  session=null;
@@ -124,6 +136,11 @@ function sessionContext(now,event){
 }
 function send(payload){
  if(!hasConsent()||sensitive||location.hostname!==productionHost||!payload.api_key)return;
+ // Hold only attempts known not to have left this document. Never retry an ambiguous POST.
+ if(window.navigator?.onLine===false){
+  if(offline.length<50)offline.push(payload);
+  return;
+ }
  try{
   fetch('https://us.i.posthog.com/i/v0/e/',{
    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),
@@ -131,6 +148,12 @@ function send(payload){
   }).catch(()=>{});
  }catch{}
 }
+window.addEventListener('online',()=>{
+ const pending=offline;offline=[];
+ for(const payload of pending){
+  if(Date.now()-Date.parse(payload.timestamp)<IDLE)send(payload);
+ }
+});
 function transport(payload,now,sid){
  if(location.hostname!==productionHost||!payload.api_key||!hasConsent()||sensitive)return;
  const context={$host:productionHost,measurement_version:VERSION};
@@ -187,7 +210,7 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
  if(toolMilestones.has(event)&&!toolPage)return false;
  // Support links on training and diet pages are outside commercial measurement.
  if(educational&&(event==='whatsapp_open_click'||(event==='cta_interaction'&&p.action==='whatsapp')))return false;
- if(event==='utility_registration_confirmed'&&p.backend_confirmed!==true)return false;
+ if(event==='utility_registration_confirmed'&&(p.backend_confirmed!==true||p.duplicate===true))return false;
  if(recorded.has(event)){
   // A user can restart a tool in a long-lived tab after the session expires.
   // Refresh the observed path without replaying a result, registration or visit.
@@ -203,7 +226,7 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
   remove('sessionStorage',ATTR);
   clearCampaign();
  }
- const data={page,release:'lander-rio-20261221-supremacy-v1',...attribution()};
+ const data={page,release:'lander-rio-20261222-mensuracao-v1',...attribution()};
  if(event==='site_visit'){
   const channel=entryChannel();
   if(channel){
@@ -231,9 +254,14 @@ function push(event,p={}){if(!hasConsent()||sensitive||!allowed.has(event))retur
  if(!educational&&event!=='web_vital')data.contact_reference=getContactReference();if(page==='guide')data.guide=guideId;const payload={api_key:window.LR_PUBLIC_ANALYTICS_TOKEN,event,properties:{distinct_id:identity(),...data,$process_person_profile:false,$geoip_disable:true,$ip:null}};
  // Retain only event names in memory so a renewed opt-in cannot recount this document.
  if(event==='site_visit'||toolMilestones.has(event))recorded.add(event);
- events.push({event,...data});if(events.length>100)events.shift();window.dispatchEvent(new CustomEvent('lander:measurement',{detail:{event,...data}}));
+ const entry=Object.freeze({event,...data});
+ events.push(entry);
+ if(events.length>100)events.splice(events[0].event==='site_visit'?1:0,1);
+ window.dispatchEvent(new CustomEvent('lander:measurement',{detail:entry}));
  // A listener can revoke consent while handling the event.
  if(!hasConsent()){clearMeasurementSession();events=[];return false;}
+ // The two transports are independent. A blocked Google API cannot break a link.
+ try{subscriber?.(entry);}catch{}
  transport(payload,now,context?.id);
  return true;}
 function getContactReference(){if(!hasConsent()||sensitive||educational)return null;return 'LR-'+identity().replace(/[^a-z0-9]/gi,'').slice(0,12).toUpperCase();}
@@ -256,7 +284,17 @@ window.addEventListener('pageshow',event=>{
 });
 function show(){if(document.querySelector('#lr-privacy'))return;const box=document.createElement('aside');box.id='lr-privacy';box.className='privacy-bar';box.setAttribute('aria-label','Preferências de privacidade');box.innerHTML='<div class="wrap privacy-inner"><p>Podemos medir visitas, cliques e desempenho? Os dados dos formulários ficam fora dessa análise. <a href="/privacidade">Saiba mais</a>.</p><div class="privacy-actions"><button type="button" data-choice="denied">Só essenciais</button><button type="button" data-choice="granted">Permitir medição</button></div></div>';
  const footer=document.querySelector('footer');(footer||document.body).insertAdjacentElement(footer?'beforebegin':'beforeend',box);box.addEventListener('click',e=>{const b=e.target.closest('[data-choice]');if(b)choose(b.dataset.choice)});}
-window.LanderMeasurement={push,getContactReference,getAttribution:()=>({...attribution()}),getSnapshot:()=>events.map(e=>({...e})),getConsent:()=>consent,isEnabled:()=>hasConsent()&&!sensitive,showPreferences:show};
+// One bridge per document. Only entries accepted in the current consent period
+// can be drained when the deferred bridge arrives after the first interaction.
+function subscribe(callback){
+ if(subscriber||typeof callback!=='function')return;
+ subscriber=callback;
+ if(hasConsent()&&!sensitive)for(const entry of events.slice()){
+  if(!hasConsent())break;
+  callback(entry);
+ }
+}
+window.LanderMeasurement={push,subscribe,getContactReference,getAttribution:()=>({...attribution()}),getSnapshot:()=>events.map(e=>({...e})),getConsent:()=>consent,isEnabled:()=>hasConsent()&&!sensitive,showPreferences:show};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-privacy-open]');if(a){e.preventDefault();preferenceTrigger=a;show();document.querySelector('#lr-privacy button').focus({preventScroll:true});}});
 // Commerce owns anchor tracking on pages where it is present. Public
 // editorial downloads and print buttons also work without the commerce UI.
@@ -267,6 +305,7 @@ document.addEventListener('click',event=>{
 });
 window.addEventListener('lander:utility-started',()=>push('utility_started'));
 window.addEventListener('lander:utility-result',()=>push('utility_result_displayed'));
-window.addEventListener('lander:registration-confirmed',event=>{if(event.detail?.backend_confirmed===true)push('utility_registration_confirmed',{backend_confirmed:true})});
+window.addEventListener('lander:registration-confirmed',event=>{if(event.detail?.backend_confirmed===true&&event.detail.duplicate!==true)push('utility_registration_confirmed',{backend_confirmed:true})});
 if(!consent&&!sensitive)show();visit();
+window.LanderGA4?.connect?.();
 })();

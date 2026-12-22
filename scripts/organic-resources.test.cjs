@@ -8,18 +8,18 @@ test('updated article metadata names real resources and records the actual edit 
 
 test('release manifest and ancestry identify the reviewed candidate',()=>{
  const r=JSON.parse(fs.readFileSync(path.join(root,'release.json')));
- assert.equal(r.previous_version,'lander-rio-20261220-news-pt-calculadoras-rc2');
+ assert.equal(r.previous_version,'lander-rio-20261221-supremacy-v1');
  assert.equal(r.previous_release,r.previous_version);
- assert.equal(r.version,'lander-rio-20261221-supremacy-v1');
+ assert.equal(r.version,'lander-rio-20261222-mensuracao-v1');
  assert.equal(r.release,r.version);
- assert.equal(r.measurement_version,'web-20261217-v3');
+ assert.equal(r.measurement_version,'web-20261222-v4');
  assert.equal(r.manifest,'manifest-local.json');
  assert.equal(r.status,'manual-release');
  assert.equal(r.source_reconciled,true);
  assert.equal(r.historical_source_archive.file_count,339);
  assert.equal(r.historical_source_archive.sha256,'1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574');
- assert.equal(r.production_deploy_at_audit,'6b283f3fb5c4bd252aa973e9');
- assert.equal(r.source_base_commit,'ab39522a79d4bc5b90868d34e4d9b95772e3c3ca');
+ assert.equal(r.production_deploy_at_audit,'6b2a8a3a0d812a444e91a939');
+ assert.equal(r.source_base_commit,'c498a31706eb0e0915afbf02031b010b76a3c4c1');
  const manifest=JSON.parse(fs.readFileSync(path.join(root,r.manifest)));
  assert.equal(manifest.version,r.version);
  assert.equal(manifest.source_base_commit,r.source_base_commit);
@@ -55,7 +55,7 @@ test('HTML release metadata, cached assets and visit events agree',()=>{
   if(!html.includes('/'+script))continue;
   tagged++;
   assert.ok(html.includes('name="lander-release" content="'+manifest.version+'"'),f);
-  for(const asset of [script,'assets/ga4-intent.js']){
+  for(const asset of [script,'assets/ga4-intent.js','assets/ga4-config.js']){
    assert.ok(html.includes('/'+asset+'?v='+manifest.files[asset].slice(0,12)),f);
   }
  }

@@ -17,7 +17,7 @@ def main():
     destino=c.destino.resolve()
     if c.ativo != p.BASE:
         raise SystemExit('A base mudou. Conferir a versão publicada e atualizar a candidata antes de continuar.')
-    if c.manifesto_ativo != '362c277a5451365b58109b1327527566decb93d0b8e0bc91ad17000d0cab566a':
+    if c.manifesto_ativo != 'b1b588bae8f4c044a774f1db87c0be13c89a4dbc9ddfbe39a40ef1924f03ba3b':
         raise SystemExit('Manifesto remoto divergente. Conciliar a base.')
     if destino.exists() or destino.is_relative_to(p.ROOT):
         raise SystemExit('Use uma pasta nova fora do repositório.')

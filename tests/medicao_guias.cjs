@@ -31,7 +31,7 @@ function run(path,choice,wrong=false,repeat=false){
  let box;
  const timer={...bus(),querySelectorAll:()=>fields,querySelector:s=>s==='output'?out:bus()};
  const document={...bus(),referrer:'',body:{dataset:{guide},insertAdjacentElement(_,e){box=e}},
- head:{appendChild:e=>scripts.push(e.src)},querySelector:s=>s==='#lr-privacy'?box:s==='#tempo-rio'?timer:null,
+ head:{appendChild:e=>{scripts.push(e.src);e.onload()}},querySelector:s=>s==='#lr-privacy'?box:s==='#tempo-rio'?timer:null,
  createElement:()=>({...bus(),setAttribute(){},contains:()=>false,remove(){box=null}})};
  const w={...bus(),document,crypto:require('node:crypto').webcrypto,URL,URLSearchParams,CustomEvent,
  location:new URL('https://landerrio.com.br'+path+'?q=SEGREDO#SEGREDO'),localStorage:storage(),sessionStorage:storage(),

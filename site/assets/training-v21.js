@@ -129,7 +129,9 @@ leadForm.addEventListener('submit',async(e)=>{e.preventDefault();if(processing)r
   if(!response.ok)throw new Error('Não confirmado');
   const receipt=await response.json();if(receipt.ok!==true||typeof receipt.id!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(receipt.id))throw new Error('Cadastro sem confirmação válida');try{localStorage.setItem(UNLOCK,JSON.stringify({v:19,since:Date.now()}));}catch{}
   // A confirmed registration remains valid if optional measurement fails.
-  try { window.LanderAccess?.confirmed('training', true); } catch {}
+  if(receipt.duplicate!==true){
+   try { window.LanderAccess?.confirmed('training', true); } catch {}
+  }
   reveal();
  }catch(err){gateError('Não conseguimos confirmar seu cadastro agora. Seus dados continuam preenchidos. Verifique a conexão e toque novamente em “Liberar minha ficha”.');}
  finally{clearTimeout(timer);processing=false;

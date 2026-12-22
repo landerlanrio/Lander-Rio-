@@ -126,7 +126,7 @@ def check(browser,width,height,start,channel):
             for r in data:
                 if r['event'] in events:
                     d=r.get('properties',r)
-                    assert d['profile']==channel and d['contact_path']==expected and d['measurement_version']=='web-20261217-v3'
+                    assert d['profile']==channel and d['contact_path']==expected and d['measurement_version']=='web-20261222-v4'
         assert len([r for r in posts if r['event']=='utility_started'])==int(start!='90')
         assert len({r['properties']['$session_id'] for r in posts})==1
         assert not any(r['event'] in ('generate_lead','utility_registration_confirmed') for r in params()+posts)

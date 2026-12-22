@@ -14,7 +14,7 @@ function setup(pathname='/', consent='granted', search='', previousSession={}) {
   const window = {localStorage:memory({lr_measurement_consent_v20:consent}), sessionStorage:memory(previousSession),
     addEventListener(n,f){const a=listeners.get(n)||[];a.push(f);listeners.set(n,a);},
     dispatchEvent(e){for(const f of listeners.get(e.type)||[]) f(e);}};
-  const document={body:{dataset:{}},head:{appendChild:s=>scriptLoads.push(s)},createElement:()=>({}),querySelector:()=>null,addEventListener(){}};
+  const document={body:{dataset:{}},head:{appendChild:s=>{scriptLoads.push(s);s.onload()}},createElement:()=>({}),querySelector:()=>null,addEventListener(){}};
   const ctx=vm.createContext({window,document,location:{hostname:'landerrio.com.br',pathname,search}, URLSearchParams,
     crypto:{randomUUID:()=> 'synthetic-session'}, CustomEvent:class {constructor(type,options){this.type=type;this.detail=options.detail;}},
     fetch:async (url,options)=>{requests.push({url,body:JSON.parse(options.body)});return {ok:true};}});

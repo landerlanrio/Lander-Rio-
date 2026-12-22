@@ -27,7 +27,7 @@ function load({state='granted', hostname=host, pathname='/', guide, tab=storage(
     document:{
       referrer:'https://example.invalid/sentinel',
       body:{dataset:{guide},insertAdjacentElement(){}},
-      head:{appendChild:s=>scripts.push(s)},
+      head:{appendChild:s=>{scripts.push(s);s.onload()}},
       querySelector:()=>null,addEventListener(){},createElement:()=>({setAttribute(){},addEventListener(){}})
     },
     addEventListener:(k,f)=>(handlers[k]??=[]).push(f),
@@ -249,7 +249,7 @@ function verifyContact(x,journey){
     assert.equal(ph.event,name);
     for(const payload of [ga,ph.properties]){
       assert.equal(payload.contact_path,journey);
-      assert.equal(payload.measurement_version,'web-20261217-v3');
+      assert.equal(payload.measurement_version,'web-20261222-v4');
       assert.equal(payload.profile,'atacado');
       assert.doesNotMatch(JSON.stringify(payload),/sentinel|receipt|backend_confirmed/);
     }

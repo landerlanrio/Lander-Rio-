@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent.parent
-NAME = "LANDERLAN-RIO-News-Verificado-20261222.zip"
+NAME = "LANDERLAN-RIO-Mensuracao-20261222.zip"
 
 
 def build(out):
@@ -21,6 +21,12 @@ def build(out):
     files = ['site/' + name for name in manifest['files']]
     files.extend(['site/manifest-local.json', 'netlify.toml', 'scripts/verify_site.py',
                   'scripts/smoke_http.py', 'scripts/preparar_conector.py', 'scripts/publicar.py', 'scripts/test_publicar.py',
+                  'scripts/release_gate.py','scripts/monitor_mensuracao.py',
+                  'scripts/reconciliar_atendimento.py','scripts/test_monitor_mensuracao.py',
+                  'scripts/test_reconciliar_atendimento.py','tests/measurement.test.cjs',
+                  'scripts/consent-flow.test.cjs','scripts/commercial-homologation-tools/package.json',
+                  'scripts/commercial-homologation-tools/package-lock.json',
+                  'docs/MONITOR-MENSURACAO.md','docs/RECONCILIACAO-ATENDIMENTO.md',
                   'PUBLICACAO.md'])
     files.extend(['scripts/browser_qa_server.py', 'scripts/package_organic.py',
                   'tests/basico.cjs','tests/news.test.mjs','tests/automacao.test.mjs',

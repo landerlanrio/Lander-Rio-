@@ -295,7 +295,7 @@ async function postPrimaryLead(payload){
     if(!res.ok) throw new Error(`lead endpoint ${res.status}`);
     const result=await res.json();
     if(result.ok!==true || typeof result.id!=='string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(result.id)) throw new Error('lead not confirmed');
-    return true;
+    return {duplicate:result.duplicate===true};
   }finally{ clearTimeout(timer); }
 }
 async function submitLead(e){
@@ -355,7 +355,9 @@ async function submitLead(e){
     state.lead={access:true,contact_consent:consentMarketing,created_at:payload.created_at};
     remember('lead',state.lead);forgetDraft();
     // A confirmed registration remains valid if optional measurement fails.
-    try { window.LanderAccess?.confirmed('nutrition', true); } catch {}
+    if(!confirmed.duplicate){
+      try { window.LanderAccess?.confirmed('nutrition', true); } catch {}
+    }
     renderResults();
   } catch {
     error.textContent='Não foi possível confirmar o cadastro. Seus dados continuam preenchidos. Verifique a conexão e tente novamente.';

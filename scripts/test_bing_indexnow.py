@@ -355,6 +355,64 @@ class DeltaTest(unittest.TestCase):
         self.assertEqual(self.notify.call_count, 1)
         self.assertEqual(before, self.state.read_bytes())
 
+    def prepare_resume(self):
+        # Primeira etapa concluída. A edição seguinte muda dois textos adiados.
+        self.reviewed_publication()
+        initial = self.state.read_bytes()
+        ix.run(self.state, submit=True)
+        self.notify.assert_called_once_with([ix.SITE + p for p in sorted(ix.REVIEW_GUIDES)])
+        self.notify.reset_mock()
+        self.files['/'] = html('/', 'Edição do LANDER NEWS')
+        self.files['/dieta/'] = html('/dieta/', 'Arredondamento para 50 g')
+        current, _ = ix.snapshot(self.get, {})
+        reviewed = ix.REVIEW_GUIDES | ix.REVIEW_TOOLS | ix.REVIEW_OTHER
+        signature = ix.digest('\n'.join(
+            p + ' ' + current['pages'][p]['content'] for p in sorted(reviewed)).encode())
+        self.enterContext(patch.object(ix, 'RESUME_DIGEST', signature))
+        return initial
+
+    def test_resume_allows_only_eight_then_four_without_repeating_guides(self):
+        self.prepare_resume()
+        before = self.state.read_bytes()
+        ix.run(self.state)
+        self.assertEqual(self.state.read_bytes(), before)
+        self.notify.assert_not_called()
+        for group in (ix.REVIEW_TOOLS, ix.REVIEW_OTHER):
+            ix.run(self.state, submit=True)
+            self.notify.assert_called_once_with([ix.SITE + p for p in sorted(group)])
+            self.notify.reset_mock()
+        ix.run(self.state, submit=True)
+        self.notify.assert_not_called()
+
+    def test_resume_cannot_start_the_initial_batch(self):
+        before = self.prepare_resume()
+        self.state.write_bytes(before)
+        with self.assertRaisesRegex(ValueError, 'Lote amplo'):
+            ix.run(self.state, submit=True)
+        self.notify.assert_not_called()
+        self.assertEqual(self.state.read_bytes(), before)
+
+    def test_resume_blocks_unreviewed_changes_and_preserves_state(self):
+        self.prepare_resume()
+        before = self.state.read_bytes()
+        for path in ix.PATHS:
+            with self.subTest(path=path), patch.dict(self.files, {path: html(path, 'Alteração extra')}):
+                with self.assertRaisesRegex(ValueError, 'Lote amplo'):
+                    ix.run(self.state, submit=True)
+        self.notify.assert_not_called()
+        self.assertEqual(self.state.read_bytes(), before)
+
+    def test_resume_uncertain_reply_keeps_only_eight_pending(self):
+        self.prepare_resume()
+        self.notify.side_effect = TimeoutError
+        with self.assertRaises(TimeoutError):
+            ix.run(self.state, submit=True)
+        pending = json.loads(self.state.read_bytes())['pending']
+        self.assertEqual(pending, [ix.SITE + p for p in sorted(ix.REVIEW_TOOLS)])
+        with self.assertRaisesRegex(ValueError, 'incerto'):
+            ix.run(self.state, submit=True)
+        self.notify.assert_called_once()
+
     def test_reviewed_release_uncertain_reply_keeps_pending(self):
         self.reviewed_publication()
         self.notify.side_effect = TimeoutError

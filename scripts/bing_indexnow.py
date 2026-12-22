@@ -175,6 +175,11 @@ REVIEW_TOOLS = frozenset({
 REVIEW_OTHER = frozenset({'/', '/dieta/', '/ferramentas/', '/ferramentas/custo-da-proteina/'})
 REVIEW_DIGEST = 'ea7601c2a82e41e9942ca339795b42084c2f5e4f847a0840707d88b3df834d20'
 
+# 22/12: deploy 6b29bbe75c206ffe76b0c777. Mesmas 22 rotas, com a edição
+# do LANDER NEWS em / e o arredondamento em /dieta/. A execução 50679410318
+# já notificou os dez guias. A nova assinatura só permite retomar as 12 restantes.
+RESUME_DIGEST = 'debf4323c1abf0874a16b28c4d03d3b91d80875229bc3177c8ccd2e25568e167'
+
 
 def reviewed_stage(current, old, changed):
     """Apenas uma etapa conferida por execução. Preservar o histórico das demais."""
@@ -185,7 +190,9 @@ def reviewed_stage(current, old, changed):
     check(paths in (reviewed, REVIEW_TOOLS | REVIEW_OTHER), error)
     check(reviewed <= current.keys(), error)
     content = '\n'.join(p + ' ' + current[p]['content'] for p in sorted(reviewed))
-    check(digest(content.encode()) == REVIEW_DIGEST, error)
+    signature = digest(content.encode())
+    resuming = paths == (REVIEW_TOOLS | REVIEW_OTHER)
+    check(signature == REVIEW_DIGEST or (resuming and signature == RESUME_DIGEST), error)
     selected = REVIEW_GUIDES if paths == reviewed else REVIEW_TOOLS
     deferred = paths - selected
     # Nunca registrar como notificado o que ainda não saiu. Sem histórico,
@@ -195,7 +202,7 @@ def reviewed_stage(current, old, changed):
             current[path] = old[path]
         else:
             del current[path]
-    print('Revisão de 18/12. Mudanças verificadas:', len(paths), 'Adiado para nova leitura:', len(deferred))
+    print('Revisão editorial. Mudanças verificadas:', len(paths), 'Adiado para nova leitura:', len(deferred))
     return [SITE + p for p in sorted(selected)]
 
 

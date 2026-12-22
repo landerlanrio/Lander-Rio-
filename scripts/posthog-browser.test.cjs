@@ -70,10 +70,13 @@ if (process.env.LR_PH_BROWSER_QA==='1' || (process.env.GITHUB_ACTIONS==='true' &
         const sid=verify(await state(),'/');
         await page.goto(host+'/treino/?secret-param=do-not-copy');
         assert.equal(verify(await state(),'/treino/'),sid);
+        const verifyPosts=(await state()).posts;
         await open();await choose('denied');
         assert.equal(await page.evaluate(()=>window.LanderMeasurement.push('whatsapp_open_click')),false);
         assert.equal(await page.evaluate(()=>sessionStorage.getItem('lr_ph_session_v1')),null);
-        await open();await choose('granted');verify(await state(),'/treino/');
+        await open();await choose('granted');
+        // CSP impediu o SDK. A revogação deve eliminar a fila, sem repetir a visita.
+        assert.deepEqual(await state(),{posts:verifyPosts,ga:[]});
         await page.evaluate(()=>window.LanderMeasurement.push('cta_interaction'));
         assert.notEqual((await state()).posts.at(-1).properties.$session_id,sid);
         await page.goto(host+'/marcas/');assert.deepEqual(await state(),empty);
@@ -81,4 +84,9 @@ if (process.env.LR_PH_BROWSER_QA==='1' || (process.env.GITHUB_ACTIONS==='true' &
       }finally{await browser.close();}
     });
   }
+}
+
+// Reuse the job that already provisions all three engines, without a second CI workflow.
+if (process.env.GITHUB_ACTIONS==='true' && process.env.GITHUB_JOB==='isolated-commercial-review') {
+  require('../tests/measurement.test.cjs');
 }

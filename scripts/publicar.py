@@ -18,11 +18,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
 STATE = ROOT / '.lr-operacao'
 ID = '1632727b-a57d-4edb-85f7-9fc99bc98842'
-BASE = '6b29bbe75c206ffe76b0c777'
+BASE = '6b2a8a3a0d812a444e91a939'
 NAME = 'lander-rio-oficial'
 HOST = 'https://landerrio.com.br'
-VERSION = 'lander-rio-20261221-supremacy-v1'
-REVISION = 'lander-news-foco-20261222-01'
+VERSION = 'lander-rio-20261222-mensuracao-v1'
+REVISION = VERSION
 DASH = 'https://app.netlify.com/projects/' + NAME + '/deploys/'
 GAME = '466dbd38cde6c2dad5d0eafaffe110f0cf9a362c00e118cb83336fff1e98fea5'
 OFF = '<!-- LANDER RIO / Snake Rush desativado web2 -->'
@@ -64,7 +64,7 @@ def local():
     meta, release = read(mf), read(SITE / 'release.json')
     check(meta['version'] == release['version'] == release['release'] == VERSION
           and release['site_id'] == ID, 'Versão ou projeto inesperado.')
-    check(sha(mf.read_bytes())=='b1b588bae8f4c044a774f1db87c0be13c89a4dbc9ddfbe39a40ef1924f03ba3b', 'O manifesto não corresponde à versão conferida.')
+    check(sha(mf.read_bytes())=='710742a4900d4d4f7ec025056dfa56fee7c4605e6ac8180e2b4cfb079bbd5f5d', 'O manifesto não corresponde à versão conferida.')
     expected = {'site/'+n: h for n,h in meta['files'].items()}
     expected.update(SERVER)
     # The checkout also includes SQL, tests and operator tools outside the publish directory.
@@ -115,14 +115,14 @@ def health():
           and h.get('crm_sync_enabled') is False and h.get('outbound_enabled') is False,
           'Verifique a configuração comercial em produção.')
 
-def pages(host):
+def pages(host, fetch=None):
     for page in ('/calculadoras/','/calculadoras/style.css','/calculadoras/math.js','/calculadoras/app.js','/assets/lander-news/section.js','/assets/lander-news/module.css','/release.json','/manifest-local.json','/sitemap.xml','/assets/measurement-v23-2.js',
                  '/assets/commercial-request.js','/assets/commerce-v23-1.js','/assets/canais-contato.css',
                  '/assets/equipe.js','/assets/equipe.css','/dieta/app-v21.js','/meu-treino/app.js',
-                 '/assets/ga4-intent.js','/conteudos/como-ler-ficha-treino/','/conteudos/rir-o-que-significa/',
+                 '/assets/ga4-config.js','/assets/commerce-v21.js','/assets/ga4-intent.js','/conteudos/como-ler-ficha-treino/','/conteudos/rir-o-que-significa/',
                  '/conteudos/descanso-entre-series-hipertrofia/','/meu-treino/sw.js','/meu-treino/summary.js','/autenticidade/','/conteudos/calistenia-rio-de-janeiro/','/','/atacado/','/varejo/','/contato/','/conteudos/',
                  '/meu-treino/','/ferramentas/','/treino/','/dieta/','/ferramentas/ficha-de-treino-pdf/','/marcas/indufar/','/marcas/king-pharma/','/marcas/alpha-pharma/','/marcas/'):
-        data = get(host+page)
+        data = (fetch or get)(host+page)
         path = SITE / page.lstrip('/')
         if page.endswith('/'):
             path /= 'index.html'

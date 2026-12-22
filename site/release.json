@@ -1,16 +1,16 @@
 {
-  "release": "lander-rio-20261221-supremacy-v1",
-  "version": "lander-rio-20261221-supremacy-v1",
-  "prepared_on": "2026-12-21",
+  "release": "lander-rio-20261222-mensuracao-v1",
+  "version": "lander-rio-20261222-mensuracao-v1",
+  "prepared_on": "2026-12-22",
   "site_id": "1632727b-a57d-4edb-85f7-9fc99bc98842",
   "required_workout_endpoint_version": "1.1.0-contact-only-20261106",
-  "release_note": "Correções na lista de compras, no histórico do diário, na identificação da versão, na medição consentida, nas notícias e na navegação. Calculadoras com exclusão do índice preservada.",
+  "release_note": "Medição sob consentimento, controle de filas e falhas, preservação das capas do LANDER NEWS.",
   "integrated_module": "enciclopedia-bodybuilding-v1-2026-11-09",
   "status": "manual-release",
   "manifest": "manifest-local.json",
   "enciclopedia_release": "v23.9",
   "enciclopedia_status": "35 fichas com fontes. Revisão clínica independente pendente.",
-  "production_deploy_at_audit": "6b283f3fb5c4bd252aa973e9",
+  "production_deploy_at_audit": "6b2a8a3a0d812a444e91a939",
   "integration_status": {
     "rox_local": "local-intent-classifier",
     "external_ai": "no-new-activation",
@@ -61,7 +61,7 @@
     "/marcas/king-pharma/",
     "/marcas/alpha-pharma/"
   ],
-  "previous_release": "lander-rio-20261220-news-pt-calculadoras-rc2",
+  "previous_release": "lander-rio-20261221-supremacy-v1",
   "validation_scope": "Testes em cópia isolada e sem envios a clientes. Estado da publicação indicado pelo identificador ativo da hospedagem.",
   "source_commits": {
     "pr48": "6f0c1e06f78d7de43650c4ccbce8a54aef691611",
@@ -99,14 +99,14 @@
     "route": "/meu-treino/",
     "storage": "browser-local"
   },
-  "source_base_commit": "ab39522a79d4bc5b90868d34e4d9b95772e3c3ca",
+  "source_base_commit": "c498a31706eb0e0915afbf02031b010b76a3c4c1",
   "source_reconciled": true,
   "historical_source_archive": {
     "file_count": 339,
     "sha256": "1cdea807f158dd14f808f619648dd817c85794f9c4cd58a2b22ab96d93854574"
   },
-  "measurement_version": "web-20261217-v3",
-  "previous_version": "lander-rio-20261220-news-pt-calculadoras-rc2",
+  "measurement_version": "web-20261222-v4",
+  "previous_version": "lander-rio-20261221-supremacy-v1",
   "editorial_revision": "indufar-tg-70862-20261218",
   "visual_revision": "home03-frete-indufar",
   "news_revision": "capas-foco-20261222-01"

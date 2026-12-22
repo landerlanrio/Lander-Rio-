@@ -20,27 +20,11 @@ class RC10(unittest.TestCase):
    self.assertEqual(replacement['replaces_sha256']['assets/ga4-intent.js'], expected_intent)
    self.assertEqual(replacement['version'], 'commercial-capture-20261122')
    expected_intent = replacement['files']['assets/ga4-intent.js']
-  self.assertEqual(hashlib.sha256((S/'assets/ga4-config.js').read_bytes()).hexdigest(), production['ga4_config_sha256'])
-  # Preserve the historical overlay chain and independently pin the reviewed bridge.
   self.assertEqual(expected_intent, 'c1040793c1b100753bf369afcfee864f94676d1a266499aeae5408566ce353e1')
-  # Preserve the historical digest after removing the retired actions.
-  # Only the version and contact_path block differ from that earlier bridge.
-  intent = (S/'assets/ga4-intent.js').read_bytes()
-  self.assertEqual(hashlib.sha256(intent).hexdigest(), '10dae35b085a7b90c9662e52cf9c1efc86077120f9d47314d5e1bcfe502e2596')
-  # A versão ativa adicionou somente a posição do botão flutuante à lista.
-  self.assertEqual(intent.count(b"'mobile-sticky','floating','fallback'"), 1)
-  intent = intent.replace(b"'mobile-sticky','floating','fallback'", b"'mobile-sticky','fallback'", 1)
-  self.assertEqual(hashlib.sha256(intent).hexdigest(), '4ad7cca1f4767b285ea1d72168ea6c6c27ced60d5c397a454e59bc714fa83039')
-  self.assertNotIn(b'rest-challenge', intent)
-  contact = (
-   b"  if(event==='whatsapp_open_click'||event==='commercial_request_saved'){\n"
-   b"   params.contact_path=['direct','after_utility'].includes(data.contact_path)?data.contact_path:'unknown';\n"
-   b"  }\n"
-  )
-  self.assertEqual(intent.count(contact), 1)
-  prior = intent.replace(contact, b'', 1).replace(b"measurement_version:'web-20261217-v3'", b"measurement_version:'intent-0.3.2'", 1)
-  self.assertEqual(hashlib.sha256(prior).hexdigest(),
-                   '86d71ec0197ede9fd7a609d5ae45ade493f2c0d9665d41c999a9126c9d76c357')
+  # Pin the reviewed replacements independently of the generated manifest.
+  self.assertEqual(hashlib.sha256((S/'assets/ga4-config.js').read_bytes()).hexdigest(), '97230bdcfdd416e703152121abd8c9d7b7f551a535f6551e4235696804ab9f07')
+  self.assertEqual(hashlib.sha256((S/'assets/measurement-v23-2.js').read_bytes()).hexdigest(), '19bc567cd48a34526d43d0d1b961d3d7d53d60bceff0d8615ad550ab6898b277')
+  self.assertEqual(hashlib.sha256((S/'assets/ga4-intent.js').read_bytes()).hexdigest(), 'a40e12a79ff4ec72df5c136f95df761834a404322224c5bc0880fe9e82d23eee')
  def test_google_scripts_are_singletons_and_ordered(self):
   tracked=[]
   for p in S.rglob('*.html'):
@@ -61,7 +45,10 @@ class RC10(unittest.TestCase):
     self.assertIn('noindex,nofollow',s)
  def test_csp_preserves_only_captured_google_destinations(self):
   captured=json.loads((R/'docs/PRODUCTION_RECONCILIATION_RC10.json').read_text())['csp']
-  self.assertIn('Content-Security-Policy: '+captured,(S/'_headers').read_text())
+  # The active News revision adds exactly six approved image paths.
+  images='https://www.olimpiadatododia.com.br/wp-content/uploads/ https://correrporprazer.com/wp-content/uploads/ https://fitnessvolt.com/wp-content/uploads/ https://www.esportelandia.com.br/thumbor/ https://webrun.com.br/wp-content/uploads/ https://www.fitnessbrasil.com.br/wp-content/uploads/'
+  expected=captured.replace("img-src 'self' data:", "img-src 'self' data: "+images)
+  self.assertEqual(re.findall(r'Content-Security-Policy: (.+)',(S/'_headers').read_text()),[expected])
   self.assertNotIn("script-src *",captured);self.assertNotIn("'unsafe-eval'",captured)
  def test_article_reachable_sourced_and_has_no_sales_links(self):
   route='/conteudos/descanso-entre-series-hipertrofia/'

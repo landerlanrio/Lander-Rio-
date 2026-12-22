@@ -21,21 +21,21 @@ SERIES += [("banco", "protocolos_unicos", "total"), ("whatsapp", "conversas_rece
 
 def window(end, today=None):
     if end >= (today or datetime.now(RIO).date()):
-        raise ValueError("O dia final precisa estar encerrado no Rio de Janeiro.")
+        raise ValueError("O dia final precisa estar encerrado no fuso selecionado.")
     return [(end - timedelta(days=n)).isoformat() for n in range(13, -1, -1)]
 
 
-def template(days, out):
+def template(days, out, series=SERIES, zone=RIO):
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(HEADER)
     for day in days:
-        for src, metric, path in SERIES:
+        for src, metric, path in series:
             if src == "ga4" and metric == TOOLS[-1]:
                 metric = "generate_lead"
-            writer.writerow((day, HOST, RIO.key, src, metric, path, "indisponivel", ""))
+            writer.writerow((day, HOST, zone.key, src, metric, path, "indisponivel", ""))
 
 
-def read_rows(stream, days):
+def read_rows(stream, days, series=SERIES, zone=RIO):
     rows = csv.reader(stream, strict=True)
     if tuple(next(rows, ())) != HEADER:
         raise ValueError("Cabeçalho inválido. Use --modelo para obter o formato correto.")
@@ -45,14 +45,14 @@ def read_rows(stream, days):
         if len(row) != len(HEADER):
             raise ValueError(where + "Quantidade incorreta de campos.")
         day, host, tz, src, metric, path, state, qty = row
-        if day not in days or host != HOST or tz != RIO.key:
+        if day not in days or host != HOST or tz != zone.key:
             raise ValueError(where + "Período, domínio ou fuso incompatível.")
         if src == "ga4" and metric == TOOLS[-1]:
             raise ValueError(where + "O cadastro da ferramenta no GA4 usa generate_lead.")
         if src == "ga4" and metric == "generate_lead":
             metric = TOOLS[-1]
         key = (src, metric, path)
-        if key not in SERIES:
+        if key not in series:
             raise ValueError(where + "Fonte, evento ou percurso inesperado.")
         if (day, key) in records:
             raise ValueError(where + "Contagem duplicada. Use uma linha por dia e série.")

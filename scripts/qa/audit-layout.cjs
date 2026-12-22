@@ -4,7 +4,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const origin = 'http://127.0.0.1:3100';
+const port = Number(process.env.LR_QA_LAYOUT_PORT || 3100);
+assert.ok(Number.isInteger(port) && port > 0 && port < 65536);
+const origin = 'http://127.0.0.1:' + port;
 const guide = '/conteudos/descanso-entre-series-hipertrofia/';
 const sheet = '/ferramentas/ficha-de-treino-pdf/';
 const routes = ['/', '/varejo/', '/atacado/', '/treino/', '/dieta/', '/enciclopedia/', '/contato/', guide, sheet,

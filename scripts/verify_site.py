@@ -36,7 +36,7 @@ def verify_manifest():
     local = SITE/'manifest-local.json'
     if local.exists():
         snapshot = json.loads(local.read_text())
-        if snapshot['version'] != 'lander-rio-20261221-supremacy-v1':
+        if snapshot['version'] != 'lander-rio-20261222-mensuracao-v1':
             fail('bad-local-version', local.name)
         records = snapshot['files']
         manifest_files = {local.name}
@@ -220,7 +220,7 @@ def main():
     if (SITE/'manifest-website-identidade-20261210.json').is_file():
         expected_version = 'website-identidade-20261210'
     if (SITE/'manifest-local.json').exists():
-        expected_version = 'lander-rio-20261221-supremacy-v1'
+        expected_version = 'lander-rio-20261222-mensuracao-v1'
         if release.get('manifest') != 'manifest-local.json':
             fail('manifest-reference', 'release.json')
     if release.get('version') != expected_version:fail('unexpected-version',str(release.get('version')))

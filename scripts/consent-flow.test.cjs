@@ -16,7 +16,7 @@ if(process.env.LR_PH_BROWSER_QA==='1'||(process.env.GITHUB_ACTIONS==='true'&&pro
   const executablePath=process.env.LR_CONSENT_EXECUTABLE||(engine==='chromium'?process.env.CHROMIUM:undefined);
   const browser=await require('playwright')[engine].launch({executablePath,headless:true});
   t.after(()=>browser.close());
-  async function visit(url,initial='granted'){
+  async function visit(url,initial='granted',duplicate=false){
    const ctx=await browser.newContext({serviceWorkers:'block',viewport:{width:375,height:810}});
    const leads=[],errors=[];
    await ctx.route('**/*',route=>{
@@ -29,7 +29,7 @@ if(process.env.LR_PH_BROWSER_QA==='1'||(process.env.GITHUB_ACTIONS==='true'&&pro
     if(request.method()==='POST'&&['/api/nutrition/lead','/api/workout/lead'].includes(u.pathname)){
      leads.push(request.postDataJSON());
      const id='88888888-8888-4888-8888-888888888888';
-     return route.fulfill({json:leads.length<2?{ok:true}:{ok:true,id}});
+     return route.fulfill({json:leads.length<2?{ok:true}:{ok:true,id,duplicate}});
     }
     if(request.method()!=='GET')return route.abort();
     const pathname=u.pathname==='/privacidade'?'/privacidade.html':u.pathname.replace(/\/$/,'/index.html');
@@ -104,10 +104,10 @@ if(process.env.LR_PH_BROWSER_QA==='1'||(process.env.GITHUB_ACTIONS==='true'&&pro
     await finish();
    });
   }
-  for(const training of [true,false]){
+  for(const training of [true,false])for(const duplicate of [false,true]){
    const url=training?'/treino/':'/dieta/';
-   await t.test('access requires a valid receipt before result on '+url,async()=>{
-    const {page,state,finish,leads}=await visit(url+'?utm_source=ig&utm_medium=social');
+   await t.test('access requires valid receipt on '+url+' duplicate='+duplicate,async()=>{
+    const {page,state,finish,leads}=await visit(url+'?utm_source=ig&utm_medium=social','granted',duplicate);
     if(training){
      for(const [name,value] of Object.entries({idade:'34',peso:'85',altura:'186'}))await page.fill('[name='+name+']',value);
      for(let i=0;i<7&&await page.isVisible('#next-btn');i++)await page.locator('#next-btn').click();
@@ -135,8 +135,8 @@ if(process.env.LR_PH_BROWSER_QA==='1'||(process.env.GITHUB_ACTIONS==='true'&&pro
     assert.equal(leads[1].utm_source,'instagram');
     assert.equal(leads[1].consent_marketing,false);
     const events=await state();
-    assert.equal(events.ga.filter(x=>x.event==='generate_lead'&&x.lead_type==='utility_registration').length,1);
-    assert.equal(events.posts.filter(x=>x.event==='utility_registration_confirmed').length,1);
+    assert.equal(events.ga.filter(x=>x.event==='generate_lead'&&x.lead_type==='utility_registration').length,duplicate?0:1);
+    assert.equal(events.posts.filter(x=>x.event==='utility_registration_confirmed').length,duplicate?0:1);
     for(const rows of Object.values(events)){
      assert.equal(rows.filter(x=>x.event==='utility_result_displayed').length,1);
      assert.doesNotMatch(JSON.stringify(rows),/private-canary|21999990000|88888888-|contact_reference|example\.invalid|hipertrofia|omnivore/);

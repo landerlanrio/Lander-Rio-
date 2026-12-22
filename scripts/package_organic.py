@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent.parent
-NAME = "LANDERLAN-RIO-News-Capas-20261221.zip"
+NAME = "LANDERLAN-RIO-News-Verificado-20261222.zip"
 
 
 def build(out):
@@ -20,7 +20,7 @@ def build(out):
     manifest = json.loads((ROOT / 'site/manifest-local.json').read_text())
     files = ['site/' + name for name in manifest['files']]
     files.extend(['site/manifest-local.json', 'netlify.toml', 'scripts/verify_site.py',
-                  'scripts/smoke_http.py', 'scripts/publicar.py', 'scripts/test_publicar.py',
+                  'scripts/smoke_http.py', 'scripts/preparar_conector.py', 'scripts/publicar.py', 'scripts/test_publicar.py',
                   'PUBLICACAO.md'])
     files.extend(['scripts/browser_qa_server.py', 'scripts/package_organic.py',
                   'tests/basico.cjs','tests/news.test.mjs','tests/automacao.test.mjs',
@@ -43,7 +43,7 @@ def build(out):
                 src = ROOT / name
                 if not src.resolve().is_relative_to(ROOT) or '..' in src.parts or src.is_symlink():
                     raise ValueError(name)
-                item = ZipInfo(name, date_time=(2026, 12, 21, 0, 0, 0))
+                item = ZipInfo(name, date_time=(2026, 12, 22, 0, 0, 0))
                 item.create_system = 3
                 item.external_attr = 0o100644 << 16
                 z.writestr(item, src.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)

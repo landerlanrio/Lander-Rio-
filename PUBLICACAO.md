@@ -1,10 +1,14 @@
-# LANDERLAN RIO • Candidata de 22/12/2026
+# LANDERLAN RIO • Publicação manual pela conexão da Netlify
 
-A candidata lander-news-foco-20261222-01 preserva as capas e mantém o foco de Tab e Shift+Tab nos controles da matéria. A revisão `lander-news-capas-20261221-01` usa as imagens dos veículos e troca os destaques a cada oito segundos, com pausa e respeito à preferência por movimento reduzido. A versão base `lander-rio-20261221-supremacy-v1` reúne a base manual de 20/12, o LANDER NEWS, as cinco calculadoras e as correções de compatibilidade. O repositório é fonte de código. A publicação na Netlify é manual e independente. O estado publicado é determinado pelo recibo da plataforma.
+O site é landerrio.com.br. O projeto é lander-rio-oficial. A publicação usa a conexão Netlify do operador no Work. A entrada pelo GitHub no painel é independente. O GitHub guarda o código. Um push nesta linha de versões não publica o site.
 
-## Conferência sem publicação
+Em 22/12/2026 às 11h33 do Rio, o conector publicou a revisão do LANDER NEWS com foco de teclado. O recibo 6b2a8a3a0d812a444e91a939 confirma as quatro funções e a agenda. O manifesto publicado tem SHA-256 b1b588bae8f4c044a774f1db87c0be13c89a4dbc9ddfbe39a40ef1924f03ba3b. A referência de retorno anterior é 6b29bbe75c206ffe76b0c777. Esta versão já foi entregue. Não repita o envio.
 
-Usar Python 3.10 ou superior e Node 24. A raiz inclui o manifesto, a configuração e as dependências das quatro funções. Executar na raiz do projeto.
+## Procedimento
+
+1. Consulte o projeto e os últimos deploys pelo conector. Exija o domínio e o ID de projeto de scripts/publicar.py, estado pronto e nenhuma publicação concorrente. Se o manifesto coincidir com a candidata, encerre sem publicar. Confirme o saldo aplicável e a autorização antes de consumir créditos.
+2. Para uma nova versão, concilie o manifesto do domínio e o ID ativo. Atualize as referências da base, revisão e integridade nos scripts e em site/release.json e gere o manifesto. Não use uma versão antiga do repositório diretamente.
+3. Execute os testes com Node 24 e Python 3.10 ou superior na raiz da versão.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
@@ -15,18 +19,8 @@ python3 -B scripts/publicar.py --local
 python3 -B scripts/test_publicar.py
 ```
 
-Os testes do publicador simulam a CLI e o serviço HTTP. Seus identificadores não representam uma publicação. O pacote produzido por scripts/package_organic.py pode ser conferido em um diretório vazio. Para recriar o pacote a partir do repositório, use `python3 -B scripts/package_organic.py --help` para consultar as opções.
-
-## Operação
-
-Confirmar a aprovação da versão, saldo da equipe e versão atual no projeto lander-rio-oficial. Usar a CLI da Netlify autenticada. A base permitida é o upload de 21/12 às 20h53, ID 6b29bbe75c206ffe76b0c777. Mudança de base requer conciliação antes de prosseguir.
-
-A publicação explícita usa `python3 -B scripts/publicar.py --publicar`. O padrão é somente conferência local. A pasta estática sozinha omite as quatro funções. Não enviar o ZIP de código ao módulo de hospedagem de sites estáticos. Não colocar chaves ou dados de clientes no projeto.
-
-Após publicar, conferir o recibo de produção, os quatro módulos, o armazenamento comercial, a leitura pública do News em português e sua renovação no minuto 17. Conferir a versão dos eventos reais com consentimento. Manter exclusões de medição e noindex das calculadoras. Não criar contatos fictícios. Não repetir um envio se a tentativa anterior tiver resultado incerto.
-
-Se o serviço regredir, conferir o ID ativo antes de restaurar a publicação anterior no projeto correto. Manter os registros recebidos depois do envio. A restauração do site não substitui a do banco ou dos objetos. Validar as rotas principais e registrar a recuperação.
-
-## Leitura do recibo local
-
-Uma tentativa abre um registro em `.lr-operacao/` fora do site. O campo `base` aponta para a versão anterior. Após a resposta da CLI, `received` registra o novo ID antes da conferência no domínio. Um registro sem `verified: true` exige conferência no painel, mesmo que a conexão caia antes de devolver o ID. Não repetir a publicação. A rotina confere o horário de renovação no recibo e compara os arquivos de navegação, dieta e diário. Uma edição parcial ou antiga gera alerta no terminal e no registro. A aprovação das rotas não confirma a próxima renovação automática.
+4. Rode `python3 -B scripts/preparar_conector.py --ativo ID_ATIVO --manifesto-ativo SHA256_ATIVO ../envio-limpo` com os valores confirmados na Netlify e no domínio. O comando prepara uma pasta limpa e recusa uma repetição da mesma versão. Não use o repositório completo ou apenas a pasta site no upload.
+5. Confira outra vez o ID ativo e o histórico. Para a entrega autorizada, solicite ao conector Netlify a operação de publicação no projeto existente. Execute o cliente oficial @netlify/mcp com o destino temporário fornecido, somente na pasta limpa. Não registre o comando gerado, o endereço de autorização ou credenciais. Não é preciso executar netlify login nesse fluxo. Quando a conexão expirar, use a renovação oficial.
+6. Registre o ID retornado fora da pasta pública. Em caso de timeout, consulte primeiro o estado remoto. Nunca repita o envio sem comprovar que a tentativa anterior não entrou. Não faça um segundo deploy pela CLI.
+7. Valide domínio, manifesto, integridade dos recursos, funções commercial-health, commercial-lead, lander-news e lander-news-refresh, agenda de minuto 17 e saúde do armazenamento. Confira a atualização das notícias separadamente. Preserve o noindex das calculadoras, as exclusões de medição e o consentimento. Não gere cadastros ou conversões de teste em produção.
+8. Se houver regressão, confirme se a revisão afetada permanece ativa e restaure pela Netlify o deploy anterior já validado. Preserve dados e cadastros. Verifique novamente os endpoints públicos. Essa restauração não reverte o banco.

@@ -1,0 +1,29 @@
+@font-face{font-family:Mast;src:url(/assets/lander-news/mast.ttf);font-display:swap}#lander-news{--ln-cover:url(/assets/lander-news/hero.webp);isolation:isolate;display:block;position:relative;scroll-margin-top:8px}html.newsLocked,html.newsLocked body{overflow:hidden;overscroll-behavior:none}
+html{scrollbar-gutter:stable}
+#lander-news .nojs{padding:28px var(--rio-edge);background:#0b0b0b;color:#f8f6ee}
+.nojs h2{font:clamp(36px,6vw,70px)/1 Mast,Arial}.nojs h2 i{font-style:normal;color:var(--rio-gold)}
+.nojs p{margin:12px 0 18px;color:#d0c8bb;font-size:14px}
+.nojs a{display:block;color:var(--rio-white);padding:17px 0;border-bottom:1px solid #45413a;font-weight:650}
+.nojs small{display:block;font-size:13px;color:var(--rio-gold);margin:0 0 5px}
+.nojs .front{display:flex;flex-direction:column;justify-content:end;background:linear-gradient(0deg,#080808fa 5%,#08080896 37%,transparent 75%),var(--ln-cover) 76% top/cover no-repeat;min-height:330px;border-radius:12px;padding:24px;font:clamp(30px,4vw,52px)/1 "Rio Display",Georgia}
+.nojs .front small{font:600 14px/1.5 var(--rio-text)}
+#inicio .origem-texto>.origem-wa,.lr-confira a{min-height:44px}
+#site-menu summary:focus-visible,.marca-item:focus-visible{outline:3px solid #a77322}
+#brand-query,#city{font-size:16px}
+#conteudo a.lr-calcs{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:22px 0;padding:clamp(22px,3vw,42px);background:#0e0e0d linear-gradient(90deg,#0b0b0b 0%,#0b0b0bd1 39%,#09090938 100%);position:relative;isolation:isolate;overflow:hidden;border:1px solid #82704c82;color:#fbf8f1;text-decoration:none;border-radius:12px;font:400 16px/1.45 "Rio Sans",Arial,sans-serif}
+#conteudo a.lr-calcs:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b0b0b 5%,#090909db 29%,#0b0b0b0f 73%,#0b0b0bd1),url(/calculadoras/helice.webp) 74% center/auto 155% no-repeat}
+#conteudo a.lr-calcs strong{display:block;font:400 clamp(40px,5vw,68px)/1.05 "Rio Display",Georgia,serif;margin:7px 0 10px;color:#fff}
+#conteudo a.lr-calcs small{font:650 12px/1.25 "Rio Sans",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e3c586}
+#conteudo a.lr-calcs strong span{color:#e3c586}
+#conteudo a.lr-calcs b{font:700 15px/1.25 "Rio Sans",Arial,sans-serif;display:flex;align-items:center;justify-content:center;border-radius:30px;min-height:46px;padding:0 22px;background:#e4c58d;color:#161411;white-space:nowrap}
+#conteudo a.lr-calcs:hover b{background:#ffe0a5}
+@media(max-width:730px){#conteudo a.lr-calcs{align-items:start;flex-direction:column;font-size:15px}#conteudo a.lr-calcs:before{background-position:center,100% center;background-size:auto,auto 100%;opacity:.65}#conteudo a.lr-calcs>span{max-width:88%;text-shadow:0 1px 5px black}#conteudo a.lr-calcs b{font-size:14px}}
+#conteudo a.lr-calcs{grid-column:1/-1;min-width:0;flex-wrap:wrap;row-gap:18px}
+#conteudo a.lr-calcs>span{min-width:0;overflow-wrap:anywhere}
+#conteudo .lfx-tools>a.lr-calcs{margin-top:0;margin-bottom:0}
+#conteudo a.lr-calcs>span>span{display:block;max-width:38ch}
+#conteudo a.lr-calcs strong{font-size:clamp(34px,5vw,68px)}
+@media(max-width:730px){#conteudo a.lr-calcs>span{max-width:100%}#conteudo .lfx-tools>a.lr-calcs{margin-bottom:32px}}
+
+/* Conteúdo dinâmico e ferramentas precisam da geometria real desde o início. */
+main#conteudo > section:is(#lander-news,#ferramentas) { content-visibility: visible; }

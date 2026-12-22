@@ -270,7 +270,11 @@ function renderShopping(){
   countShopping();
 }
 
-function roundShopping(g){ if(g>=1000)return `${(Math.round(g/100)/10).toFixed(1).replace('.',',')} kg`; return `${Math.ceil(g/50)*50} g`; }
+function roundShopping(g){
+  const grams=Math.ceil(g/50)*50;
+  if(grams<1000)return `${grams} g`;
+  return `${(grams/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:2})} kg`;
+}
 function renderCheckins(){
   const ordered=[...state.checkins].filter(c=>Number.isFinite(+c.weight)).sort((a,b)=>new Date(a.date)-new Date(b.date));
   const last=ordered.slice(-4).reverse();

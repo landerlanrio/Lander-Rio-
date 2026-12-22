@@ -6,10 +6,10 @@ from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent.parent
-NAME = "LANDERLAN-RIO-SEO-Home-20261218.zip"
+NAME = "LANDERLAN-RIO-Site-20261221.zip"
 
 
 def build(out):
@@ -22,9 +22,20 @@ def build(out):
     files.extend(['site/manifest-local.json', 'netlify.toml', 'scripts/verify_site.py',
                   'scripts/smoke_http.py', 'scripts/publicar.py', 'scripts/test_publicar.py',
                   'PUBLICACAO.md'])
-    files.extend(f'netlify/functions/commercial-{name}.mjs' for name in ('health', 'lead'))
+    files.extend(['scripts/browser_qa_server.py', 'scripts/package_organic.py',
+                  'tests/basico.cjs','tests/news.test.mjs','tests/automacao.test.mjs',
+                  'tests/calculos-independentes.cjs','tests/limite-decimal.cjs'])
+    files.extend('scripts/browser-qa/' + n for n in (
+        'AXE-LICENSE','axe.min.js','diamond-runner.js','diamond-visual.html',
+        'diamond.html','index.html','probe.js','routes.json','runner.js','visual.html'))
+    files.extend(['package.json', 'package-lock.json', '.nvmrc', 'news/edition.mjs', 'news/rss.mjs'])
+    files.extend(f'netlify/functions/{name}.mjs' for name in
+                 ('commercial-health', 'commercial-lead', 'lander-news', 'lander-news-refresh'))
     files.extend(f'commercial-capture/{name}.mjs' for name in
                  ('core', 'edge-bridge', 'production-edge', 'staging-edge', 'supabase-store'))
+    for check in ('verify_site.py','publicar.py'):
+        subprocess.run([sys.executable, 'scripts/'+check, *(['--local'] if check == 'publicar.py' else [])],
+                       cwd=ROOT, check=True)
     with TemporaryDirectory(dir=out) as tmp:
         archive = Path(tmp) / NAME
         with ZipFile(archive, 'x', compression=ZIP_DEFLATED, compresslevel=9) as z:
@@ -32,7 +43,10 @@ def build(out):
                 src = ROOT / name
                 if not src.resolve().is_relative_to(ROOT) or '..' in src.parts or src.is_symlink():
                     raise ValueError(name)
-                z.write(src, name)
+                item = ZipInfo(name, date_time=(2026, 12, 21, 0, 0, 0))
+                item.create_system = 3
+                item.external_attr = 0o100644 << 16
+                z.writestr(item, src.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
         with ZipFile(archive) as z:
             if z.testzip() or len(z.namelist()) != len(set(files)):
                 raise ValueError('Invalid archive')

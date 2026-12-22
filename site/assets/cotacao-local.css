@@ -1,0 +1,66 @@
+/* Guia de fornecedores • comparação e modelo de cotação */
+.ba-prose .cotacao,
+.ba-prose .cotacao-modelo {
+  margin: 1.35rem 0 2rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border-block: 1px solid #d9bf894d;
+  background: #191a19;
+  color: #f7f5ef;
+  font: 500 1rem/1.5 "DM Sans", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.cotacao [hidden], .cotacao[hidden], .cotacao-modelo [hidden] { display: none }
+.cotacao-linhas { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem }
+.cotacao fieldset { border: 0; margin: 0; padding: 0; min-width: 0 }
+.cotacao legend {
+  padding: 0;
+  color: #e1c385;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.cotacao label { display: block; margin-top: .8rem; font-size: .95rem }
+.cotacao input {
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  margin: .25rem 0 0;
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #92918b;
+  border-radius: 4px;
+  background: #0d0e0d;
+  color: #fff;
+  padding: .55rem .8rem;
+}
+.cotacao input[aria-invalid=true] { border-color: #ffa79b }
+.cotacao-acoes { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.35rem }
+.ba-prose .cotacao-botao {
+  appearance: none;
+  min-height: 46px;
+  padding: .65rem 1rem;
+  border-radius: 4px;
+  font: 700 1rem/1.4 "DM Sans", sans-serif;
+  background: #e1c385;
+  border: 1px solid #e1c385;
+  color: #131414;
+  cursor: pointer;
+}
+.ba-prose .cotacao-botao[type=reset] { color: #eee9dd; background: transparent; border-color: #aaa399 }
+.ba-prose .cotacao-botao:hover { background: #fff9ee; color: #101111 }
+.cotacao input:focus-visible, .ba-prose .cotacao-botao:focus-visible { outline: 3px solid #f6d698; outline-offset: 3px }
+.ba-prose .cotacao small, .ba-prose .cotacao-modelo small { display: block; color: #dad7ce; font-size: .9rem; line-height: 1.55 }
+.cotacao small { margin-bottom: 1.25rem }
+.cotacao-modelo small:not(:empty) { margin-top: .8rem }
+.ba-prose #cotacao-texto { margin: 0 0 1rem; color: #f7f5ef; font-size: 1rem; line-height: 1.6; user-select: all }
+.cotacao output { display: block; margin-top: 1.5rem; border-top: 1px solid #ffffff30; padding-top: 1.2rem; overflow-wrap: anywhere }
+.cotacao output:empty { display: none }
+.cotacao output strong { display: block; color: #e1c385; margin-bottom: .7rem; font-size: 1.15rem }
+.cotacao output span { display: block; margin: .35rem 0 }
+.cotacao output.erro { color: #ffa79b }
+@media(max-width: 600px) {
+  .cotacao-linhas { grid-template-columns: minmax(0, 1fr) }
+  .cotacao-acoes button { flex-grow: 1 }
+  .ba-prose .cotacao-modelo button { width: 100% }
+}

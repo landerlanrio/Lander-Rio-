@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LANDER NEWS | Verificação local</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#f4f2ed;font:16px system-ui;display:flex;align-items:flex-start;gap:18px;padding:12px;flex-wrap:wrap}iframe{width:390px;max-width:100%;height:844px;border:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.45 monospace;flex:1;min-width:min(330px,100%);margin:0}
+</style>
+<pre id="resultado" role="status">{"estado":"carregando"}</pre>
+<iframe title="Página inicial em teste" id="pagina"></iframe>
+<script>
+'use strict'
+const frame=document.querySelector('iframe'),out=document.querySelector('pre')
+const params=new URLSearchParams(location.search)
+const width=Number(params.get('largura'))
+if (width>=280 && width<=1920) {frame.style.width=width+'px';frame.style.maxWidth='none'}
+const testados=[],falhas=[],observacoes=[],dados={}
+let etapa='inicialização'
+function escrever(estado){
+ const resultado={estado,aprovados:testados.length,reprovados:falhas.length,dados,testados,falhas,observacoes}
+ out.textContent=JSON.stringify(resultado,null,2)
+ out.dataset.estado=estado
+ document.title='LANDER NEWS | '+estado
+}
+function conferir(teste,condicao,detalhe){
+ if(condicao)testados.push(teste)
+ else falhas.push({teste,detalhe:detalhe||'Condição não atendida'})
+}
+const esperar=n=>new Promise(ok=>setTimeout(ok,n))
+async function aguardar(verifica,limite=4000){
+ const inicio=performance.now()
+ while(!verifica()){
+  if(performance.now()-inicio>limite)throw Error('Tempo excedido em '+etapa)
+  await esperar(40)
+ }
+}
+const normal=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').toLowerCase().trim()
+const ativo=el=>el?.getAttribute('aria-pressed')==='true'
+function visivel(el){return !!el?.getClientRects().length&&!el.closest('[hidden]')&&el.ownerDocument.defaultView.getComputedStyle(el).visibility!=='hidden'}
+async function teste(){
+ const w=frame.contentWindow,d=frame.contentDocument
+ if(!d||!w)throw Error('A página deve ser servida na mesma origem deste teste')
+ const host=d.getElementById('lander-news')
+ await aguardar(()=>host?.shadowRoot?.querySelector('#grid .read'))
+ if(d.fonts)await d.fonts.ready
+ const root=host.shadowRoot,q=s=>root.querySelector(s),todos=s=>[...root.querySelectorAll(s)]
+ const clicar=el=>{
+   if(typeof el==='string')el=q(el)
+   if(!el||!visivel(el)||el.disabled)throw Error('Controle ausente ou indisponível em '+etapa)
+   el.focus({preventScroll:true});el.click()
+ }
+ const grade=()=>todos('#grid .read').filter(visivel)
+ const titulo=b=>b.querySelector('.name')?.textContent.trim()||b.textContent.trim()
+ const itemId=b=>b.getAttribute('data-open')||titulo(b)
+ const cards=()=>grade().map(itemId)
+ const marca=b=>b.closest('article')?.querySelector('[data-save],.book')
+ const entrada=valor=>{const t=q('#term');t.value=valor;t.dispatchEvent(new w.Event('input',{bubbles:true,composed:true}))}
+ const filtro=nome=>todos('#filters button').find(b=>normal(b.dataset.filter||b.textContent)===normal(nome))
+ const indice=()=>todos('#dots button').findIndex(b=>b.getAttribute('aria-current')==='true')
+ const cabecalho=()=>q('#openHero .headline[aria-hidden="false"] .heroTitle')?.textContent||q('#openHero')?.getAttribute('aria-label')||q('#openHero')?.innerText||''
+ const errosJanela=[]
+ w.addEventListener('error',e=>errosJanela.push(String(e.message)))
+ w.addEventListener('unhandledrejection',e=>errosJanela.push(String(e.reason)))
+ await esperar(350)
+ dados.largura=w.innerWidth
+ const sections=[...d.querySelectorAll('main > section')].filter(visivel).map(s=>s.id)
+ dados.ordem=sections
+ conferir('Após marcas e antes das ferramentas',sections.indexOf('marcas')>=0&&sections.indexOf('marcas')+1===sections.indexOf(host.id)&&sections.indexOf('ferramentas')>sections.indexOf(host.id))
+ conferir('Sem rolagem horizontal na página',d.documentElement.scrollWidth<=d.documentElement.clientWidth+1,[d.documentElement.scrollWidth,d.documentElement.clientWidth])
+ conferir('Carrossel disponível',visivel(q('#hero'))&&!!cabecalho())
+ etapa='carrossel'
+ const n=todos('#dots button').length,origem=indice(),lidos=new Set()
+ dados.destaques=n
+ conferir('Indicador de posição único',n>1&&origem>=0&&todos('#dots [aria-current="true"]').length===1)
+ for(let i=0;i<n;i++){
+  lidos.add(normal(cabecalho()))
+  clicar('#next')
+ }
+ conferir('Avanço circular pelos destaques',indice()===origem&&lidos.size===n,{titulos:lidos.size,botoes:n})
+ clicar('#prev')
+ conferir('Retorno circular',indice()===(origem+n-1)%n)
+ clicar('#next')
+ const fontes=new Set()
+ async function dialogo(botao,esperado){
+  clicar(botao);await aguardar(()=>q('#modal')?.open,1200)
+  const modal=q('#modal'),tituloModal=q('#heading')?.textContent?.trim(),fonte=q('#inside a[href]')
+  let url
+  try{url=new URL(fonte.href)}catch{}
+  const valido=!!tituloModal&&(!esperado||normal(tituloModal)===normal(esperado))&&visivel(fonte)&&url?.protocol==='https:'&&url.host!==w.location.host&&!url.username&&!url.password&&(!fonte.target||fonte.target!=='_blank'||fonte.relList.contains('noopener')||fonte.relList.contains('noreferrer'))
+  if(url)fontes.add(url.hostname)
+  clicar('#modal .close')
+  await aguardar(()=>!modal.open,1200)
+  await esperar(40)
+  return {valido,fechado:!modal.open&&!d.documentElement.classList.contains('newsLocked'),foco:root.activeElement===botao}
+ }
+ etapa='leitura do destaque'
+ const capa=await dialogo(q('#readHero'))
+ conferir('Destaque abre com fonte externa HTTPS e fecha',capa.valido&&capa.fechado,capa)
+ conferir('Foco retorna ao botão da capa',capa.foco)
+ etapa='expansão da grade'
+ const curto=cards()
+ dados.iniciais=curto.length
+ if(visivel(q('#more'))){
+  clicar('#more')
+  conferir('Expansão preserva a ordem inicial',grade().length>curto.length&&curto.every((v,i)=>cards()[i]===v)&&q('#more').getAttribute('aria-expanded')==='true')
+ }else observacoes.push('Não houve conteúdos excedentes para testar a expansão.')
+ const todas=cards()
+ dados.total=todas.length
+ conferir('Grade sem itens duplicados',todas.length>0&&new Set(todas).size===todas.length)
+ let abertos=0,fechados=0,focados=0
+ for(const [i,id] of todas.entries()){
+  etapa='leitura da matéria '+(i+1)
+  const botao=grade().find(b=>itemId(b)===id)
+  if(!botao)continue
+  const a=await dialogo(botao,titulo(botao))
+  if(a.valido)abertos++
+  if(a.fechado)fechados++
+  if(a.foco)focados++
+ }
+ dados.fontes=[...fontes].sort()
+ dados.abertas=abertos
+ conferir('Todas as matérias abrem com título correto e link HTTPS externo',abertos===todas.length,abertos)
+ conferir('Fechamento libera a página',fechados===todas.length,fechados)
+ conferir('Foco volta ao item lido',focados===todas.length,focados)
+ etapa='recolhimento'
+ if(visivel(q('#more'))&&q('#more').getAttribute('aria-expanded')==='true'){
+   clicar('#more')
+   conferir('Recolhimento da lista',JSON.stringify(cards())===JSON.stringify(curto)&&q('#more').getAttribute('aria-expanded')==='false')
+ }
+ etapa='busca'
+ const alvo=grade()[0],idBusca=itemId(alvo),txt=normal(titulo(alvo))
+ clicar('#search')
+ conferir('A busca recebe foco',visivel(q('#term'))&&root.activeElement===q('#term'))
+ entrada(txt)
+ conferir('Busca sem acentos encontra a matéria',cards().includes(idBusca)&&q('#empty').hidden)
+ entrada('__sem_resultado_'+Date.now()+'__')
+ conferir('Pesquisa sem ocorrência mostra estado vazio',grade().length===0&&visivel(q('#empty')))
+ clicar('#clear')
+ conferir('Fechar busca restaura a grade e o foco',!visivel(q('#term'))&&root.activeElement===q('#search')&&grade().length===curto.length)
+ etapa='filtros'
+ dados.filtros={}
+ for(const nome of ['Brasil','Mundo','Todas']){
+  const b=filtro(nome);clicar(b)
+  const ids=cards()
+  dados.filtros[nome]=ids.length
+  conferir('Filtro '+nome,ativo(b)&&todos('#filters [aria-pressed="true"]').length===1&&ids.every(id=>todas.includes(id))&&(ids.length>0||visivel(q('#empty'))))
+ }
+ conferir('Todas recupera a grade inicial',JSON.stringify(cards())===JSON.stringify(curto))
+ etapa='favoritos'
+ const candidato=grade().find(b=>marca(b)&&!ativo(marca(b)))||grade()[0]
+ const identificador=itemId(candidato),anterior=ativo(marca(candidato))
+ const localizar=()=>grade().find(b=>itemId(b)===identificador)
+ const voltar=()=>{if(ativo(q('#saved')))clicar('#saved')}
+ try{
+  if(anterior)clicar(marca(candidato))
+  clicar(marca(localizar()))
+  conferir('Marcar notícia',ativo(marca(localizar())))
+  clicar('#saved')
+  conferir('Salva aparece na lista pessoal',ativo(q('#saved'))&&!!localizar())
+  clicar(marca(localizar()))
+  conferir('Desfazer remove da lista pessoal',!localizar())
+  voltar()
+  conferir('Estado desmarcado confirmado na grade',!!localizar()&&!ativo(marca(localizar())))
+ }finally{
+   voltar()
+   if(localizar()&&ativo(marca(localizar()))!==anterior)clicar(marca(localizar()))
+ }
+ conferir('Estado original do marcador restaurado',!!localizar()&&ativo(marca(localizar()))===anterior)
+ conferir('Sem erros observados durante os testes',!errosJanela.length,errosJanela)
+}
+frame.addEventListener('load',async()=>{
+ try{await teste()}catch(e){falhas.push({teste:etapa,detalhe:e.message})}
+ escrever(falhas.length?'reprovado':'aprovado')
+},{once:true})
+frame.src='/index.html#lander-news'
+</script>
+</html>

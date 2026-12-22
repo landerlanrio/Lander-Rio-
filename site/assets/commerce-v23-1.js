@@ -4,24 +4,30 @@
 if(window.LanderCommerceBound)return;
 window.LanderCommerceBound=true;
 const PHONE='5521920043538',body=document.body,menu=document.querySelector('.menu-toggle');
-const profiles={geral:'',varejo:'no varejo',atacado:'como revendedor no atacado'};
-const subjects={consulta:'Podem me informar disponibilidade e condições de atendimento?',orcamento:'Como posso solicitar um orçamento?',envio:'Gostaria de confirmar as possibilidades de entrega ou envio.',suporte:'Preciso de suporte sobre um atendimento.'};
+const profiles={geral:'',varejo:'no varejo',atacado:'no atacado'};
+function enquiry(p,topic){
+ const channel = profiles[p] ? ' ' + profiles[p] : '';
+ const intro = 'Olá! Vim pelo site da LANDERLAN RIO. ';
+ switch(topic){
+  case 'orcamento':
+   return intro + 'Quero um orçamento' + channel + '. ' + (p === 'atacado' ?
+    'Podem informar o pedido mínimo, o valor por quantidade e o frete?' :
+    'Podem confirmar o valor com frete e o prazo de entrega?');
+  case 'envio': return intro + 'Quero consultar o frete e o prazo de entrega' + channel + '.';
+  case 'suporte': return intro + 'Preciso de ajuda com um atendimento' + channel + '.';
+  default: return intro + 'Gostaria de consultar a disponibilidade' + channel + ' e as condições de atendimento.';
+ }
+}
 const select=document.querySelector('#profile-select'),subject=document.querySelector('#subject-select'),city=document.querySelector('#city-input'),volume=document.querySelector('#reseller-volume-select');
 let profile=body.dataset.profile||'geral';
 const track=(name,params)=>window.LanderMeasurement?.push(name,params);
 const preview = document.querySelector('#message-preview');
-const initialMessage = preview?.textContent.trim();
 function message(p = profile){
  const place = (city?.value || '').trim().replace(/[\r\n\u0000-\u001f]/g,' ').slice(0,60);
  const amount = p === 'atacado' && volume?.value;
- if(p === body.dataset.profile && subject.value === 'consulta' && initialMessage && !place && !amount){
-   return initialMessage;
- }
- let msg = 'Olá! Vim pelo site da LANDERLAN RIO.';
- if(profiles[p])msg += ' Quero atendimento ' + profiles[p] + '.';
- msg += ' ' + (subjects[subject.value] || subjects.consulta);
+ let msg = enquiry(p,subject?.value);
  if(place)msg += ' Minha cidade: ' + place + '.';
- if(amount)msg += ' Volume estimado para revenda: ' + amount + '.';
+ if(amount)msg += ' Quantidade estimada: ' + amount + '.';
  return msg;
 }
 const request = document.querySelector('[data-commercial-request]');
@@ -39,7 +45,10 @@ function update(){
    link.dataset.profile = profile;
  });
  const label = document.querySelector('[data-wa-label]');
- if(label)label.textContent = channel ? 'WhatsApp do ' + channel : 'Falar pelo WhatsApp';
+ if(label){
+   const action = {orcamento:'Pedir orçamento',consulta:'Ver disponibilidade',envio:'Consultar entrega',suporte:'Pedir suporte'}[subject.value];
+   label.textContent = action + (channel && channel !== body.dataset.profile ? ' no ' + channel : ' pelo WhatsApp');
+ }
  const heading = document.querySelector('[data-wa-heading]');
  if(heading)heading.textContent = channel ? 'Fale com o ' + channel : 'Fale com a equipe';
  if(preview)preview.textContent = text;

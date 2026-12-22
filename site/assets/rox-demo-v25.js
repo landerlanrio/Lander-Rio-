@@ -12,7 +12,7 @@ if(/\b(ozempic|mounjaro|wegovy|semaglutid[ae]|tirzena|tirzec|lipoless|retagen|hc
 if(/(\b\d+\s*(mg|ml|ui)\b|dose|dosagem|posologia|anabol|esteroid|hormon|insulin|tirzepat|retatrut|testosterona|medicamento)/.test(x))return 'medical';
 if(/(atendente|humano|equipe|whatsapp|suporte|contato|falar com)/.test(x))return 'human';
 if(/(revend|atacado|distribui|lojista|volume de compra)/.test(x))return 'wholesale';
-if(/(varejo|pessoa fisica|para mim|cliente final)/.test(x))return 'retail';
+if(/(varejo|pessoa fisica|para mim|cliente final)|^(?:(?:quero )?comprar? )?(?:(?:para|pra) uso(?: proprio| pessoal)?|uso (?:proprio|pessoal)|compra individual)[.!? ]*$/.test(x))return 'retail';
 if(/(parcer|influenc|colaborac|divulg)/.test(x))return 'partners';
 if(/(preco|valor|estoque|orcamento|disponibil|pedido|frete|envio|pagamento|entrega)/.test(x))return 'commerce';
 if(/(ficha|treino|exercicio|musculac|academia|hipertrofia|forca)/.test(x))return 'training';
@@ -28,8 +28,8 @@ return 'unknown';}
 const answers={
 medical:'Temos conteúdos educativos sobre ciência e saúde, mas não indicamos doses, uso, aquisição ou tratamento de medicamentos. Para questões clínicas, procure um profissional habilitado.',
 human:'Posso abrir o WhatsApp oficial. A equipe precisa confirmar informações comerciais; nenhuma mensagem é enviada automaticamente por mim.',
-wholesale:'A LANDERLAN RIO tem atendimento específico para revendedores. Confira /atacado/; quantidade, disponibilidade e condições são confirmadas diretamente com a equipe.',
-retail:'Para consultas individuais, há um caminho próprio em /varejo/. A equipe confirma quais solicitações pode atender e as condições aplicáveis.',
+wholesale:'No Atacado, a equipe confirma a quantidade mínima, a disponibilidade e as condições de atendimento. Consulte /atacado/.',
+retail:'Para atendimento no Varejo, consulte /varejo/. A equipe confirma quais solicitações pode atender e as condições aplicáveis.',
 partners:'Para propor uma parceria, apresente sua atuação e proposta pelo canal de contato da LANDERLAN RIO. Não posso prometer aprovação ou condições.',
 commerce:'Preço, estoque, condições, pagamento, prazo e envio exigem confirmação humana. Posso preparar um encaminhamento para o WhatsApp oficial, sem enviar por você.',
 training:'Você pode começar pela ferramenta gratuita de treino em /treino/. Ela organiza uma ficha educativa conforme dados informados, sem substituir orientação profissional.',
@@ -39,7 +39,7 @@ science:'Consulte os guias para tirar dúvidas sobre a rotina de treino. Na Enci
 privacy:'Este ROX de demonstração não transmite nem armazena o texto digitado. Confira os termos em /privacidade para conhecer as práticas gerais do site.',
 aboutrox:'Sou o ROX, guia da LANDERLAN RIO. Nesta versão, respondo com textos predefinidos e indico páginas do site.',
 brand:'LANDERLAN RIO — PERFORMANCE CULTURE reúne conteúdo sobre musculação e ciência da performance, ferramentas gratuitas e atendimento por caminhos separados.',
-hello:'Olá! Sou o ROX. Quer saber sobre treino, dieta, ciência, varejo, revenda ou atendimento?',
+hello:'Olá! Sou o ROX. Quer saber sobre treino, dieta, ciência, Atacado, Varejo ou atendimento?',
 thanks:'À disposição. Quer explorar alguma ferramenta ou falar com nossa equipe?',
 unknown:'Posso indicar uma ferramenta, uma leitura ou o contato da equipe. Qual você prefere?'};
 function append(text,who){const el=document.createElement('div');el.className='v25-rox-msg';el.dataset.who=who;el.textContent=text;log.appendChild(el);log.scrollTop=log.scrollHeight;return el;}
@@ -59,7 +59,7 @@ function appendActions(message,kind,mode,destination){
  const nav=document.createElement('nav');nav.className='lr-rox-actions';nav.setAttribute('aria-label','Caminhos sugeridos');
  links.forEach(([label,href])=>{const link=document.createElement('a');link.textContent=label;link.href=href;nav.appendChild(link)});message.appendChild(nav);log.scrollTop=log.scrollHeight;
 }
-function setHandoff(kind){const category={human:'atendimento humano',wholesale:'atacado e revenda',retail:'atendimento individual',partners:'parcerias',commerce:'informações comerciais'}[kind];if(!category)return;handoff.hidden=false;handoff.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá! Vim pelo ROX no site da LANDERLAN RIO e gostaria de orientação sobre '+category+'.');handoff.dataset.profile=kind==='wholesale'?'atacado':kind==='retail'?'varejo':'geral';}
+function setHandoff(kind){const category={human:'atendimento humano',wholesale:'Atacado',retail:'Varejo',partners:'parcerias',commerce:'informações comerciais'}[kind];if(!category)return;handoff.hidden=false;handoff.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá! Vim pelo ROX no site da LANDERLAN RIO e gostaria de orientação sobre '+category+'.');handoff.dataset.profile=kind==='wholesale'?'atacado':kind==='retail'?'varejo':'geral';}
 function ask(raw){
  if(turns>=MAX)return;
  const value=String(raw||'').trim().slice(0,240);

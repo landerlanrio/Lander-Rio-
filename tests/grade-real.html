@@ -1,0 +1,40 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Verificação de layout LANDER NEWS</title>
+<style>body{font:16px system-ui}iframe{border:none;display:block;max-width:none;margin:12px 0}pre{font-size:15px}</style>
+<h1>LANDER NEWS · conferência de layout</h1>
+<pre id="out">largura | excedente horizontal da página | excedente do bloco | controles abaixo de 44 × 44 | imagens inválidas | marcas | matérias | espaço entre marcas e seção | espaço até seção seguinte | excedente no cartão | arquivos verificados | destaques | excedente slides | falhas</pre>
+<div id="frames"></div>
+<script>
+const out=document.getElementById('out'),ver=new URLSearchParams(location.search).get('base')?'antes.html':'index.html';
+async function inspect(w){
+  let f=document.createElement('iframe');f.style.position='fixed';f.style.left='0';f.style.top='0';f.style.margin=0;f.width=w;f.height=810;f.title='Tela '+w;const done=new Promise(r=>f.onload=r);f.src=ver;document.getElementById('frames').append(f);await done;
+  const d=f.contentDocument, page=d.documentElement, host=d.getElementById('lander-news'),s=host.shadowRoot;
+  await d.fonts.ready;
+  host.scrollIntoView({behavior:'instant',block:'start'});
+  const urls=new Set([...d.querySelectorAll('img[src],source[srcset],img[srcset]')].flatMap(img=>[img.getAttribute('src'),...(img.getAttribute('srcset')||'').split(',').map(e=>e.trim().split(' ')[0])]).filter(u=>u&&u.startsWith('/')));
+  for(const src of ["/assets/flagship-hero-desktop-rc2.avif", "/assets/flagship-hero-desktop-rc2.jpg", "/assets/flagship-hero-desktop-rc2.webp", "/assets/flagship-hero-mobile-rc2.avif", "/assets/flagship-hero-mobile-rc2.jpg", "/assets/flagship-hero-mobile-rc2.webp", "/assets/flagship-hero-v25.webp", "/assets/home/emblema.webp", "/assets/home/home-hero-mobile-rc2-756.avif", "/assets/lander-news/atlas1.webp", "/assets/lander-news/atlas2.webp", "/assets/logos/alpha-pharma-384.webp", "/assets/logos/alpha-pharma.webp", "/assets/logos/alpha-x-prime-rc5-384.webp", "/assets/logos/alpha-x-prime-rc5.webp", "/assets/logos/cooper-pharma-rc5-384.webp", "/assets/logos/cooper-pharma-rc5.webp", "/assets/logos/eminence-labs-rc5-384.webp", "/assets/logos/eminence-labs-rc5.webp", "/assets/logos/eticos-rc5-384.webp", "/assets/logos/eticos-rc5.webp", "/assets/logos/geniqs-pharma-rc5-384.webp", "/assets/logos/geniqs-pharma-rc5.webp", "/assets/logos/indufar-rc5-384.webp", "/assets/logos/indufar-rc5.webp", "/assets/logos/king-pharma-384.webp", "/assets/logos/king-pharma.webp", "/assets/logos/landerlan-rc5-384.webp", "/assets/logos/landerlan-rc5.webp", "/assets/logos/life-peptideos-rc5-384.webp", "/assets/logos/life-peptideos-rc5.webp", "/assets/logos/muscle-labs-india-rc5-384.webp", "/assets/logos/muscle-labs-india-rc5.webp", "/assets/logos/oxygen-kw-pharma-rc5-384.webp", "/assets/logos/oxygen-kw-pharma-rc5.webp", "/assets/logos/quimfa-rc5-384.webp", "/assets/logos/quimfa-rc5.webp", "/assets/logos/synedica-rc5-384.webp", "/assets/logos/synedica-rc5.webp", "/assets/logos/topharma-rc5-384.webp", "/assets/logos/topharma-rc5.webp", "/assets/logos/zphc-rc5-384.webp", "/assets/logos/zphc-rc5.webp", "/assets/maison/treino-1320.avif", "/assets/maison/treino-1320.webp", "/assets/maison/treino-840.avif", "/assets/maison/treino-840.webp", "/assets/social/inicio-6a690747.jpg", "/assets/training-640-v20.webp"])urls.add(src);
+  for(const file of ['hero.webp','atlas1.webp','atlas2.webp'])urls.add('/assets/lander-news/'+file)
+  urls.add('/calculadoras/helice.webp');urls.add('/calculadoras/emblema.webp')
+  const broken=[];
+  await Promise.all([...urls].map(async src=>{const img=new Image();img.src=src;try{await img.decode();if(!img.naturalWidth)broken.push(src)}catch{broken.push(src)}}))
+  const wire=s.querySelector('#dots');
+  const visible=[...d.images].filter(i=>i.complete&&i.currentSrc&&i.getBoundingClientRect().top<f.height&&i.getBoundingClientRect().bottom>0&&i.isConnected)
+  for(const img of visible){if(!img.naturalWidth){try{await img.decode()}catch{}if(!img.naturalWidth&&img.isConnected)broken.push(img.currentSrc)}}
+  const card=d.querySelector('.lr-calcs');
+  
+  const dim=e=>e.getBoundingClientRect();
+  const active=[...s.querySelectorAll('button')].filter(b=>dim(b).width>0);
+  const small=active.filter(b=>dim(b).width<43.99||dim(b).height<43.99);
+  let floor=[...new Set(small.map(b=>b.className||b.parentNode.id))].join(',');
+  const start=dim(host).top-dim(d.querySelector('#marcas')).bottom,end=dim(d.querySelector('#movimento')).top-dim(host).bottom;
+  const live=s.querySelector('#openHero');
+  let maxExtra=0
+  for(let i=0;i<wire.children.length;i++){
+   const title=live.querySelector('[aria-hidden="false"] .heroTitle');
+   maxExtra=Math.max(maxExtra,live.scrollWidth-live.clientWidth,title.scrollWidth-title.clientWidth)
+   s.querySelector('#next').click()
+  }
+  const row=[w,page.scrollWidth-page.clientWidth,host.scrollWidth-host.clientWidth,small.length+'/'+active.length,broken.length,d.querySelectorAll('.marca-item').length,s.querySelectorAll('.item').length,start,end,card.scrollWidth-card.clientWidth,urls.size,wire.children.length,maxExtra,broken.join(),floor].join(' | ');
+  f.remove();return row;
+}
+(async()=>{for(let w of [320,360,375,390,414,430,600,730,731,768,820,980,1024,1111,1280,1440])out.textContent+='\n'+await inspect(w);out.textContent+='\nFim';})()
+</script></html>

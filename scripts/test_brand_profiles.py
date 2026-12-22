@@ -78,13 +78,17 @@ class Brands(unittest.TestCase):
                 # Each source is linked directly in the guidance and listed in the bibliography.
                 self.assertEqual(sum(tag == 'a' and attrs.get('href') == url
                                      for tag, attrs in Document(page).tags),
-                                 (4 if url.endswith('contacto') else 3) if page == rendered else 2)
+                                 4 if url.endswith('contacto') and page == rendered else 2)
             graph = json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>',
                                          page, re.S).group(1))['@graph']
-            modified = '2026-12-14' if page == rendered else brand['verified_on']
+            modified = '2026-12-18' if page == rendered else brand['verified_on']
             self.assertEqual(graph[0]['dateModified'], modified)
             self.assertIn(f'<time datetime="{modified}">', page)
-            self.assertIn(f'<time datetime="{brand["verified_on"]}">', page)
+            if page == rendered:
+                self.assertEqual(page.count(f'<time datetime="{modified}">'), 2)
+                self.assertGreaterEqual(page.count('href="https://www.indufar.com.py/blog/76"'), 3)
+            else:
+                self.assertIn(f'<time datetime="{brand["verified_on"]}">', page)
             self.assertNotIn('wa.me', page)
 
     def test_all_original_routes_still_exist(self):
@@ -94,7 +98,9 @@ class Brands(unittest.TestCase):
     def test_profiles_match_their_brand_and_own_logo(self):
         for b in DATA:
             s=(SITE/'marcas'/b['slug']/'index.html').read_text();d=Document(s)
-            title = 'Indufar CISA' if b['slug'] == 'indufar' else b['name']
+            title = 'T.G. 15 mg <br><em>Nova embalagem</em>' if b['slug'] == 'indufar' else b['name']
+            if b['slug'] == 'indufar':
+                self.assertIn('<h2 id="about-title">Indufar CISA</h2>',s)
             self.assertIn('<h1 id="brand-title">'+title+'</h1>',s)
             self.assertIn(b['image']['src'],s)
             self.assertEqual(sum(t=='h1' for t,a in d.tags),1)

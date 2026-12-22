@@ -21,7 +21,16 @@ class Flagship(unittest.TestCase):
         for t,a in self.p.tags:
             if a.get('href','').startswith('#'):self.assertIn(a['href'][1:],ids)
             for key in ['aria-controls','aria-labelledby']:
-                for id in a.get(key,'').split():self.assertIn(id,ids)
+                for id in a.get(key,'').split():
+                    # The news reader inserts its labelled heading before showModal.
+                    if (t, a.get('id'), key, id) == ('dialog', 'modal', 'aria-labelledby', 'heading'):
+                        self.assertIn('inside', ids)
+                        news=(SITE/'assets/lander-news/section.js').read_text()
+                        read=news.split('function read(id){',1)[1].split('function released()',1)[0]
+                        self.assertLess(read.index("$('inside').innerHTML="), read.index('<h2 id="heading">'))
+                        self.assertLess(read.index('<h2 id="heading">'), read.index("$('modal').showModal()"))
+                    else:
+                        self.assertIn(id,ids)
     def test_commercial_precedes_tools(self):
         # The commercial profiles moved to hero links. #perfis is the editorial methodology.
         order=['inicio','marcas','movimento','ferramentas','universo','ciencia','perfis','rox','atendimento']
@@ -45,6 +54,7 @@ class Flagship(unittest.TestCase):
     def test_original_routes_preserved(self):
         pages={p.relative_to(SITE).as_posix() for p in SITE.rglob('*.html')}
         additions = {
+            'calculadoras/index.html',
             'marcas/king-pharma/index.html',
             'marcas/alpha-pharma/index.html',
             'conteudos/calistenia-rio-de-janeiro/index.html',

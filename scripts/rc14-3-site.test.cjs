@@ -19,7 +19,7 @@ test('the homepage has a direct WhatsApp link and keeps both service paths', () 
   assert.equal(target.origin, 'https://wa.me');
   assert.equal(target.pathname, '/5521920043538');
   assert.match(target.searchParams.get('text'), /Vim pelo site da LANDERLAN RIO/);
-  assert.match(label, /Falar pelo WhatsApp/i);
+  assert.match(label, /Pedir orçamento pelo WhatsApp/i);
   for (const attr of ['data-wa=""', 'data-placement="hero"', 'data-profile="geral"']) {
     assert.ok(first.includes(attr));
   }

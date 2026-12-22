@@ -1,8 +1,8 @@
 {
   "origin": "https://landerrio.com.br",
-  "baseline_commit": "7075885bd80fbd62eaf93f221c03a6e27978e7bb",
-  "reviewed_on": "2026-12-18",
-  "policy_note": "Base da main de 17/12. Inclusão do guia de calistenia na candidata local. Mantidos os bloqueios editoriais e de privacidade.",
+  "baseline_commit": "1cb73f8ea2de0c998de995b44ff668f4efece6e0",
+  "reviewed_on": "2026-12-21",
+  "policy_note": "Base conferida em 21/12. Inclusão das calculadoras com noindex e manutenção das 62 rotas do mapa.",
   "pages": [
     {
       "path": "404.html",
@@ -37,6 +37,12 @@
       "canonical": "https://landerrio.com.br/business-desk/recebido/",
       "indexable": false,
       "reason": "utility_or_error_page"
+    },
+    {
+      "path": "calculadoras/index.html",
+      "canonical": "https://landerrio.com.br/calculadoras/",
+      "indexable": false,
+      "reason": "private_local_calculators"
     },
     {
       "path": "contato/index.html",

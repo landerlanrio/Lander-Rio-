@@ -167,7 +167,7 @@
       text(value, x, 1587, 59, 800, ivory, 305, a);
     });
     rule(1650);
-    text('@landerriobrasil', 88, 1722, 34, 600, gold);
+    text('LANDERLAN RIO', 88, 1722, 34, 600, gold, 425);
     text('landerrio.com.br', 992, 1722, 32, 500, dim, 425, 'right');
   }
 

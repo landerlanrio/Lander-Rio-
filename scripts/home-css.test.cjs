@@ -12,7 +12,8 @@ test('home serves reviewed styles in order, with a cache key for each revision',
   assert.deepEqual(links.map(url => url.split('?')[0]), [
     '/assets/edicao/capa-organic.css',
     '/assets/otimiza/rio-608cbd82682b.css',
-    '/assets/rio-leitura-1412.css'
+    '/assets/rio-leitura-1412.css',
+    '/assets/equipe.css'
   ]);
   for (const url of links) {
     const filename = url.slice(1).split('?')[0];
